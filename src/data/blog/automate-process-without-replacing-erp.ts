@@ -9,12 +9,12 @@ const post: BlogPost = {
   metaTitle: 'Automate Without Replacing Your ERP | Fiji Solutions',
   excerpt: 'Automation sits between the tools you already pay for and connects them, so your ERP or accounting software stays in place.',
   publishedAt: '2026-10-29',
-  updatedAt: '2026-10-29',
+  updatedAt: '2026-11-03',
   readingTime: 4,
   tags: ['process automation', 'ERP', 'accounting software', 'business automation'],
   hero: 'automate-process-without-replacing-erp-between-tools',
   body: [
-    {type: 'paragraph', text: ['No. Automating a process does not mean replacing your accounting software or your ERP.']},
+    {type: 'paragraph', text: ['You can automate a process and keep your accounting software and your ERP.']},
     {
       type: 'paragraph',
       text: [
@@ -37,7 +37,7 @@ const post: BlogPost = {
     {
       type: 'paragraph',
       text: [
-        'That is true whether the automation is a simple set of steps or an AI agent: it sits between the systems you already use and makes them work together.',
+        'A simple set of steps and an AI agent both sit between the systems you already use and make them work together.',
       ],
     },
     {type: 'heading', text: 'Who handles the connecting, retrying and logging'},
@@ -84,7 +84,7 @@ const post: BlogPost = {
     {
       type: 'paragraph',
       text: [
-        'Write down where the process starts, what has to happen in the middle, and where it ends. You do not need to touch your ERP or accounting software to do this. The automation sits on top of the process you already follow, next to the tools you already pay for.',
+        'Write down where the process starts, what has to happen in the middle, and where it ends. The automation sits on top of the process you already follow, next to the tools you already pay for.',
       ],
     },
     {
@@ -96,12 +96,6 @@ const post: BlogPost = {
     {type: 'paragraph', text: ['You do not have to decide alone which process to start with.']},
     {type: 'heading', text: 'What happens on a scoping call'},
     {type: 'paragraph', text: ['You bring three candidate processes, and we tell you which one pays back fastest.']},
-    {
-      type: 'paragraph',
-      text: [
-        'You do not need to prepare a technical description of each process beforehand. Naming the three processes you are weighing is enough to start the conversation.',
-      ],
-    },
     {type: 'heading', text: 'When a process runs by itself'},
     {type: 'paragraph', text: ['We automate one process you pick, and it runs by itself two weeks from the kickoff workshop.']},
     {

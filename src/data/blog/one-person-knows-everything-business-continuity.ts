@@ -9,7 +9,7 @@ const post: BlogPost = {
   metaTitle: 'Keep your company running on holiday | Fiji Solutions',
   excerpt: 'Write down what your key person knows, find which process to fix first, and let it run without them.',
   publishedAt: '2026-10-20',
-  updatedAt: '2026-10-20',
+  updatedAt: '2026-11-03',
   readingTime: 6,
   tags: ['business continuity', 'process documentation', 'process automation', 'small business'],
   hero: 'one-person-knows-everything-business-continuity-two-paths',
@@ -17,7 +17,7 @@ const post: BlogPost = {
     {
       type: 'paragraph',
       text: [
-        'Your company keeps running by turning what that one person knows into written steps that anyone on your team can follow, and, where a process is stable enough, into something that runs by itself. The goal is the same either way: the business no longer depends on one person\'s memory and availability.',
+        'Your company keeps running when you turn what that one person knows into written steps that anyone on your team can follow, and, where a process is stable enough, into something that runs by itself.',
       ],
     },
     {
@@ -39,12 +39,6 @@ const post: BlogPost = {
         'None of that gets written anywhere, because there is no moment where it feels necessary. The person doing the work already knows it, and the work gets done. Over time, that person learns every exception and every shortcut on the job and keeps it in their head, and nobody else has the same picture of how the process actually runs.',
       ],
     },
-    {
-      type: 'paragraph',
-      text: [
-        'If you do this task yourself for long enough, or watch one of your team do it, you will see the same thing: the task and the person who handles it become hard to separate.',
-      ],
-    },
     {type: 'heading', text: 'What actually breaks when that person goes on holiday'},
     {
       type: 'paragraph',
@@ -55,13 +49,13 @@ const post: BlogPost = {
     {
       type: 'paragraph',
       text: [
-        'The moment that person is unreachable, every one of those small, unwritten steps becomes a question with no one to ask.',
+        'The moment that person is unreachable, each of those small, unwritten steps raises a question that only they could answer.',
       ],
     },
     {
       type: 'paragraph',
       text: [
-        'The work stalls a piece at a time, wherever the next unwritten step happens to be, and it starts again only when the person is back or someone reconstructs the step from scratch.',
+        'Each unwritten step holds the work up where it sits, until the person is back or someone works the step out again from scratch.',
       ],
     },
     {type: 'heading', text: 'Turning what they know into written steps anyone can follow'},
@@ -80,7 +74,7 @@ const post: BlogPost = {
     {
       type: 'paragraph',
       text: [
-        'That documentation is what lets someone other than the original owner understand the process, check on it, and act on it, without having to ask the person who used to carry it in their head.',
+        'Anyone who reads that documentation can see what the process does, what it connects to and what to do when a step breaks.',
       ],
     },
     {type: 'heading', text: 'Which processes are stable enough to run by themselves'},
@@ -126,7 +120,7 @@ const post: BlogPost = {
     {
       type: 'paragraph',
       text: [
-        'From that point, the process no longer waits on one person\'s calendar. It runs on its own, with written documentation of what it does, what it connects to and what to do when a step breaks.',
+        'From that point, the process runs on its own, with written documentation of what it does, what it connects to and what to do when a step breaks.',
       ],
     },
     {
