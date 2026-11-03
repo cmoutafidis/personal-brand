@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect x="23" y="24" width="230" height="116" rx="14" stroke="#cbd5e1" stroke-width="3" fill="#fff"/>
+<text x="138.0" y="75" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">Webhook</text>
+<text x="138.0" y="105" text-anchor="middle" font-size="24" font-weight="400" fill="#475569">notifications</text>
+<rect x="285" y="24" width="230" height="116" rx="14" stroke="#0086ff" stroke-width="3" fill="#edfaff"/>
+<text x="400.0" y="75" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Ingest function</text>
+<text x="400.0" y="105" text-anchor="middle" font-size="24" font-weight="400" fill="#475569">on AWS Lambda</text>
+<rect x="547" y="24" width="230" height="116" rx="14" stroke="#0086ff" stroke-width="3" fill="#edfaff"/>
+<text x="662.0" y="75" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">PostgreSQL</text>
+<text x="662.0" y="105" text-anchor="middle" font-size="24" font-weight="400" fill="#475569">stored data</text>
+<rect x="547" y="192" width="230" height="116" rx="14" stroke="#0086ff" stroke-width="3" fill="#edfaff"/>
+<text x="662.0" y="224" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Background</text>
+<text x="662.0" y="254" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">jobs build</text>
+<text x="662.0" y="284" text-anchor="middle" font-size="24" font-weight="400" fill="#475569">aggregates</text>
+<rect x="285" y="192" width="230" height="116" rx="14" stroke="#0086ff" stroke-width="3" fill="#edfaff"/>
+<text x="400.0" y="243" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">REST and</text>
+<text x="400.0" y="273" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">WebSocket API</text>
+<rect x="23" y="192" width="230" height="116" rx="14" stroke="#0086ff" stroke-width="3" fill="#edfaff"/>
+<text x="138.0" y="243" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">Web app</text>
+<text x="138.0" y="273" text-anchor="middle" font-size="24" font-weight="400" fill="#475569">Angular</text>
+<rect x="23" y="360" width="230" height="116" rx="14" stroke="#0086ff" stroke-width="3" fill="#edfaff"/>
+<text x="138.0" y="392" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">Mobile app</text>
+<text x="138.0" y="422" text-anchor="middle" font-size="24" font-weight="400" fill="#475569">Expo, wraps</text>
+<text x="138.0" y="452" text-anchor="middle" font-size="24" font-weight="400" fill="#475569">the web app</text>
+<rect x="285" y="360" width="230" height="116" rx="14" stroke="#cbd5e1" stroke-width="3" fill="#fff"/>
+<text x="400.0" y="411" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">App Store and</text>
+<text x="400.0" y="441" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Google Play</text>
+<path d="M253 82.0L282 82.0" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M515 82.0L544 82.0" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M662 140L662 189" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M547 250.0L518 250.0" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M285 250.0L256 250.0" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M138 308L138 357" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M253 418.0L282 418.0" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+</svg>

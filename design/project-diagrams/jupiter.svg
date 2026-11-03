@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect x="532" y="20" width="250" height="222" rx="14" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+<g stroke-width="3">
+<rect x="18" y="32" width="210" height="90" rx="14" fill="#edfaff" stroke="#0086ff"/>
+<rect x="18" y="140" width="210" height="90" rx="14" fill="#fff" stroke="#cbd5e1"/>
+<rect x="276" y="32" width="210" height="90" rx="14" fill="#edfaff" stroke="#0086ff"/>
+<rect x="276" y="140" width="210" height="90" rx="14" fill="#edfaff" stroke="#0086ff"/>
+<rect x="546" y="32" width="222" height="90" rx="14" fill="#fff" stroke="#cbd5e1"/>
+<rect x="546" y="140" width="222" height="90" rx="14" fill="#fff" stroke="#cbd5e1"/>
+<rect x="18" y="292" width="220" height="190" rx="14" fill="#edfaff" stroke="#0086ff"/>
+<rect x="290" y="292" width="220" height="190" rx="14" fill="#fff" stroke="#cbd5e1"/>
+<rect x="562" y="292" width="220" height="190" rx="14" fill="#fff" stroke="#cbd5e1"/>
+</g>
+<g stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)">
+<path d="M230 77H272"/><path d="M230 185H272"/>
+<path d="M488 77H542"/><path d="M488 185H542"/>
+<path d="M657 245V288"/>
+<path d="M240 387H286"/><path d="M560 387H514"/>
+</g>
+<g fill="#0f172a" font-size="26" font-weight="700" text-anchor="middle">
+<text x="123" y="86">Python SDK</text>
+<text x="123" y="194">Rust SDK</text>
+<text x="381" y="68">CI</text>
+<text x="381" y="176">CI</text>
+<text x="657" y="86">PyPI</text>
+<text x="657" y="194">crates.io</text>
+<text x="128" y="378">Python<tspan x="128" dy="1.2em">examples</tspan></text>
+<text x="672" y="378">Community<tspan x="672" dy="1.2em">developers</tspan></text>
+<text x="400" y="330" font-size="28">APIs</text>
+</g>
+<g fill="#475569" font-size="24" font-weight="400" text-anchor="middle">
+<text x="381" y="101">tests, publish</text>
+<text x="381" y="209">tests, publish</text>
+<text x="400" y="364" fill="#0f172a">Ultra, Swap,<tspan x="400" dy="29">Trigger,</tspan><tspan x="400" dy="29">Recurring</tspan></text>
+<text x="400" y="456">on Solana</text>
+<text x="645" y="274" text-anchor="end">pip, cargo</text>
+</g>
+</svg>

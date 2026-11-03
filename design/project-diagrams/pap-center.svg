@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+<rect x="18" y="18" width="220" height="214" rx="14" fill="#edfaff" stroke="#0086ff" stroke-width="3"/>
+<text x="128" y="62" text-anchor="middle" font-size="28" font-weight="700" fill="#0f172a">Web CRM</text>
+<text x="128" y="98" text-anchor="middle" font-size="24" fill="#475569">Next.js<tspan x="128" dy="30">on Vercel</tspan></text>
+<path d="M38 146H218" stroke="#cbd5e1" stroke-width="2"/>
+<text x="128" y="180" text-anchor="middle" font-size="24" font-weight="600" fill="#0f172a">Sign-in:<tspan x="128" dy="30" font-weight="400" fill="#475569">Amazon Cognito</tspan></text>
+<rect x="268" y="18" width="514" height="284" rx="14" fill="#fff" stroke="#0086ff" stroke-width="3" stroke-dasharray="10 7"/>
+<text x="290" y="52" font-size="26" font-weight="700" fill="#0f172a">AWS</text>
+<rect x="288" y="66" width="220" height="220" rx="14" fill="#edfaff" stroke="#0086ff" stroke-width="3"/>
+<text x="398" y="106" text-anchor="middle" font-size="28" font-weight="700" fill="#0f172a">Backend</text>
+<text x="398" y="142" text-anchor="middle" font-size="24" fill="#475569">Bun, Elysia,<tspan x="398" dy="30">Drizzle ORM</tspan></text>
+<path d="M308 194H488" stroke="#cbd5e1" stroke-width="2"/>
+<text x="398" y="230" text-anchor="middle" font-size="24" font-weight="600" fill="#0f172a">Viewer, writer,<tspan x="398" dy="30">admin roles</tspan></text>
+<path d="M238 100H282" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<rect x="544" y="66" width="218" height="80" rx="14" fill="#edfaff" stroke="#cbd5e1" stroke-width="3"/>
+<text x="653" y="114" text-anchor="middle" font-size="24" font-weight="600" fill="#0f172a">PostgreSQL</text>
+<rect x="544" y="160" width="218" height="126" rx="14" fill="#edfaff" stroke="#cbd5e1" stroke-width="3"/>
+<text x="653" y="198" text-anchor="middle" font-size="24" font-weight="600" fill="#0f172a">Private S3<tspan x="653" dy="30" font-weight="400" fill="#475569">photos,</tspan><tspan x="653" dy="30" font-weight="400" fill="#475569">receipts</tspan></text>
+<path d="M508 106H538" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M508 170H538" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="20" y="340" font-size="24" font-weight="600" fill="#475569">How changes ship</text>
+<rect x="18" y="354" width="220" height="128" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="3"/>
+<text x="128" y="394" text-anchor="middle" font-size="24" fill="#475569">Each decision<tspan x="128" dy="30">becomes a</tspan><tspan x="128" dy="30" font-weight="600" fill="#0f172a">Jira ticket</tspan></text>
+<rect x="290" y="354" width="220" height="128" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="3"/>
+<text x="400" y="394" text-anchor="middle" font-size="24" font-weight="600" fill="#0f172a">AI agents<tspan x="400" dy="30" font-weight="400" fill="#475569">implement</tspan><tspan x="400" dy="30" font-weight="400" fill="#475569">and review</tspan></text>
+<rect x="562" y="354" width="220" height="128" rx="14" fill="#edfaff" stroke="#0086ff" stroke-width="3"/>
+<text x="672" y="394" text-anchor="middle" font-size="24" font-weight="600" fill="#0f172a">GitHub Actions<tspan x="672" dy="30" font-weight="400" fill="#475569">staging, then</tspan><tspan x="672" dy="30" font-weight="400" fill="#475569">production</tspan></text>
+<path d="M238 418H284" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<path d="M510 418H556" stroke="#334155" stroke-width="3" fill="none" marker-end="url(#a)"/>
+</svg>

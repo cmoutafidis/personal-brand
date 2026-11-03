@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#fff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <g font-size="24" fill="#0f172a" text-anchor="middle">
+    <rect x="24" y="20" width="224" height="110" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="136" y="66" font-weight="600">Oracle source<tspan x="136" dy="36" font-weight="400" fill="#475569">CSV export</tspan></text>
+    <rect x="288" y="20" width="224" height="110" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="400" y="66" font-weight="600">Azure Blob<tspan x="400" dy="36" font-weight="400" fill="#475569">Storage staging</tspan></text>
+    <rect x="552" y="20" width="224" height="110" rx="14" fill="#edfaff" stroke="#0086ff" stroke-width="3"/>
+    <text x="664" y="68" font-size="28" font-weight="700">Snowflake<tspan x="664" dy="36" font-size="24" font-weight="400" fill="#475569">access by role</tspan></text>
+    <rect x="552" y="170" width="224" height="110" rx="14" fill="#edfaff" stroke="#0086ff" stroke-width="3"/>
+    <text x="664" y="218" font-size="28" font-weight="700">Snowpark<tspan x="664" dy="36" font-size="24" font-weight="400" fill="#475569">XGBoost model</tspan></text>
+    <rect x="288" y="170" width="224" height="110" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="400" y="216" font-weight="600">Results<tspan x="400" dy="36">summary</tspan></text>
+    <line x1="24" y1="308" x2="776" y2="308" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8 8"/>
+    <text x="28" y="346" text-anchor="start" fill="#475569" font-weight="600">Separately, on the factory floor</text>
+    <rect x="24" y="366" width="224" height="110" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="136" y="429" font-weight="600">Machine PLCs</text>
+    <rect x="288" y="366" width="224" height="110" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="400" y="412" font-weight="600">Small service<tspan x="400" dy="36" font-weight="400" fill="#475569">reads over S7</tspan></text>
+    <rect x="552" y="366" width="224" height="110" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="664" y="412" font-weight="600">MQTT and<tspan x="664" dy="36">AWS IoT</tspan></text>
+  </g>
+  <g stroke="#334155" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <line x1="250" y1="75" x2="285" y2="75"/>
+    <line x1="514" y1="75" x2="549" y2="75"/>
+    <line x1="664" y1="132" x2="664" y2="167"/>
+    <line x1="550" y1="225" x2="515" y2="225"/>
+    <line x1="250" y1="421" x2="285" y2="421"/>
+    <line x1="514" y1="421" x2="549" y2="421"/>
+  </g>
+</svg>

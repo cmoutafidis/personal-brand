@@ -159,7 +159,7 @@ export function ProjectDetail({lang, project: p}: {lang: Language; project: Proj
   const links = linksOf(p, lang);
   const related = relatedOf(p, lang);
   const reviews = reviewsOfProject(p.slug);
-  const gallery = p.images.filter((img) => (img.mockData || img.publicPage) && (!img.locale || img.locale === lang));
+  const gallery = p.images.filter((img) => (img.mockData || img.publicPage || img.diagram) && (!img.locale || img.locale === lang));
   const sections: {heading: string; body: string[]}[] = [
     {heading: c.situation, body: pc.situation},
     {heading: c.built, body: pc.built},

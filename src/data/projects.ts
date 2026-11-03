@@ -21,6 +21,9 @@ import type {ServiceKey} from '@/data/services';
 // src/data/clients.ts (BR-G25). Ο Τόπος Μου says "on staging" until its production site switches (read
 // 2026-10-22: otoposmou.gr still runs the old Joomla site). Hapimag's page is written from his context of
 // 2026-10-22 (BR-G28, offer-os BR-D34), never in his words, and never names the employer of that time.
+// 2026-11-03 (offer-os gtm/seo-plan-2026-10 IMG-6, D-142): a third kind, `diagram: true`, is a drawn picture of what
+// was built, made only from the facts this page already states (no client screen, data, name or figure; the D10
+// diagram style, D-115). One English drawing serves every locale; its alt text is per locale.
 //
 // `lastmod` is the ship date; set it to the deploy date if BR-G08 lands on a later day (src/lib/routes.ts reads it).
 //
@@ -51,7 +54,7 @@ export type Project = {
   /** ISO months, only dates on file. `end` for work that has finished. */
   period?: {start: string; live?: string; end?: string};
   /** `locale` limits an image to one locale's page (a screenshot of the Greek site on the Greek page, IMG-7). */
-  images: {src: string; alt: Record<Language, string>; mockData: boolean; publicPage?: boolean; locale?: Language}[];
+  images: {src: string; alt: Record<Language, string>; mockData: boolean; publicPage?: boolean; diagram?: boolean; locale?: Language}[];
   /** Public places to see the work. `liveLabel` replaces the host name as the live link's text; `more` holds any
    *  further link with its own label (Jupiter's Rust SDK). */
   links: {
@@ -149,6 +152,8 @@ const both = (s: string): Record<Language, string> => ({en: s, el: s});
 
 // The ship date of the first pages was 2026-10-23. The D2 rewrite of every project page from the D1 facts (offer-os seo-plan D2, 2026-10-29).
 const D2_SHIP = '2026-10-29';
+// The six pages that gained an image on 2026-11-03 (offer-os seo-plan-2026-10 IMG-6, D-142).
+const IMG6_SHIP = '2026-11-03';
 
 // Each project's sentences, per locale, before the facts strip is assembled.
 type ProjectText = Omit<Project['copy'][Language], 'facts' | 'sector'>;
@@ -181,7 +186,19 @@ export const PROJECTS: readonly Project[] = [
     services: ['custom-software'],
     relatedOffer: 'offers/sheet-to-app',
     period: {start: '2026-07', live: '2026-09'},
-    images: [],
+    images: [
+      // Drawn diagram of what was built, every label from this page's own text, English in every locale (his answer of
+      // 2026-11-03, IMG-6, D-142); source design/project-diagrams/pap-center.svg, rendered at 1440 by 900.
+      {
+        src: '/diagrams/pap-center-architecture.webp',
+        alt: {
+          en: 'Diagram of the CRM: a Next.js web app on Vercel with Amazon Cognito sign-in calls a backend on AWS with viewer, writer and admin roles, PostgreSQL and private S3. Changes go from a Jira ticket to AI agents, then staging and production.',
+          el: 'Διάγραμμα του CRM: η web εφαρμογή σε Next.js στο Vercel, με σύνδεση μέσω Amazon Cognito, καλεί backend στο AWS με ρόλους viewer, writer και admin, PostgreSQL και ιδιωτικό S3. Οι αλλαγές πάνε από Jira σε AI agents, μετά σε staging και production.',
+        },
+        mockData: false,
+        diagram: true,
+      },
+    ],
     links: {},
     sector: {en: 'Hair loss and hair prosthetics', el: 'Τριχόπτωση και προσθετική μαλλιών'},
     factSource: 'offer-os companies/fiji-solutions/proof/2026-10-pap-center-crm.md, F-D20, D77; rewritten from the D1 facts in offer-os seo-plan D2 (D-87 to D-91)',
@@ -244,7 +261,7 @@ export const PROJECTS: readonly Project[] = [
         ],
       },
     },
-    lastmod: D2_SHIP,
+    lastmod: IMG6_SHIP,
   }),
   project({
     slug: 'catalytics-apps',
@@ -256,7 +273,19 @@ export const PROJECTS: readonly Project[] = [
     permission: {kind: 'his-decision', date: '2026-10-21', source: 'His answer: "we did the software for them" (offer-os broad home WHO-WE-WORKED-WITH.md, BR-D26)', scope: ['name']},
     services: ['apps'],
     period: {start: '2024-10'},
-    images: [],
+    images: [
+      // Drawn diagram of what was built, every label from this page's own text, English in every locale (his answer of
+      // 2026-11-03, IMG-6, D-142); source design/project-diagrams/catalytics.svg, rendered at 1440 by 900.
+      {
+        src: '/diagrams/catalytics-architecture.webp',
+        alt: {
+          en: 'Diagram of the data path: webhook notifications go to an ingest function on AWS Lambda and into PostgreSQL; background jobs build aggregates for a REST and WebSocket API that serves the Angular web app and the Expo mobile app.',
+          el: 'Διάγραμμα της ροής δεδομένων: οι ειδοποιήσεις webhook πάνε σε συνάρτηση στο AWS Lambda και στην PostgreSQL· εργασίες παρασκηνίου φτιάχνουν συγκεντρωτικά για ένα REST και WebSocket API, που εξυπηρετεί την εφαρμογή web σε Angular και την εφαρμογή Expo.',
+        },
+        mockData: false,
+        diagram: true,
+      },
+    ],
     // catalytics.pro moved here from the footer's Projects column, which BR-G04 removed.
     links: {
       live: 'https://catalytics.pro/',
@@ -319,7 +348,7 @@ export const PROJECTS: readonly Project[] = [
         ],
       },
     },
-    lastmod: D2_SHIP,
+    lastmod: IMG6_SHIP,
   }),
   project({
     slug: 'new-era-learning-platform',
@@ -331,7 +360,19 @@ export const PROJECTS: readonly Project[] = [
     permission: {kind: 'verbal', date: '2026-10-07', source: 'The client agreed to be named, per Charis (offer-os F-D22)', scope: ['name']},
     services: ['custom-software', 'data'],
     relatedService: 'services/snowflake-consulting-greece',
-    images: [],
+    images: [
+      // Drawn diagram of what was built, every label from this page's own text, English in every locale (his answer of
+      // 2026-11-03, IMG-6, D-142); source design/project-diagrams/new-era-learning.svg, rendered at 1440 by 900.
+      {
+        src: '/diagrams/new-era-learning-architecture.webp',
+        alt: {
+          en: 'Diagram: data from PostgreSQL, PostHog and ClickHouse flows into derived tables in Snowflake and on to Streamlit dashboards; a translation tool moves lesson videos between Cloudflare and HeyGen AI translation and keeps a copy in Google Drive.',
+          el: 'Διάγραμμα: δεδομένα από PostgreSQL, PostHog και ClickHouse περνούν σε πίνακες του Snowflake και σε dashboards Streamlit· ένα εργαλείο μετάφρασης μεταφέρει τα βίντεο μαθημάτων ανάμεσα σε Cloudflare και HeyGen και κρατά αντίγραφο στο Google Drive.',
+        },
+        mockData: false,
+        diagram: true,
+      },
+    ],
     links: {},
     sector: {en: 'Online education company', el: 'Εταιρεία διαδικτυακής εκπαίδευσης'},
     factSource: 'offer-os companies/fiji-solutions/proof/2026-10-new-era-learning.md, F-D22, F-D30, F-D154; rewritten from the D1 facts in offer-os seo-plan D2 (D-87 to D-91)',
@@ -387,7 +428,7 @@ export const PROJECTS: readonly Project[] = [
         ],
       },
     },
-    lastmod: D2_SHIP,
+    lastmod: IMG6_SHIP,
   }),
   project({
     slug: 'jupiter-developer-relations',
@@ -399,7 +440,19 @@ export const PROJECTS: readonly Project[] = [
     permission: {kind: 'his-decision', date: '2026-10-21', source: "His answer: he and a partner created Jupiter's developer relations, and Jupiter counts as a client (BR-D26)", scope: ['name']},
     services: ['custom-software'],
     period: {start: '2025-02', end: '2025-11'},
-    images: [],
+    images: [
+      // Drawn diagram of what was built, every label from this page's own text, English in every locale (his answer of
+      // 2026-11-03, IMG-6, D-142); source design/project-diagrams/jupiter.svg, rendered at 1440 by 900.
+      {
+        src: '/diagrams/jupiter-architecture.webp',
+        alt: {
+          en: 'Diagram of the developer tools: the Python SDK and the Rust SDK each pass through CI with tests and publishing to PyPI and crates.io; developers install them with pip or cargo and call the Ultra, Swap, Trigger and Recurring APIs on Solana.',
+          el: 'Διάγραμμα των εργαλείων για developers: το Python SDK και το Rust SDK περνούν από CI με δοκιμές και δημοσίευση σε PyPI και crates.io· οι developers τα εγκαθιστούν με pip ή cargo και καλούν τα APIs Ultra, Swap, Trigger και Recurring στο Solana.',
+        },
+        mockData: false,
+        diagram: true,
+      },
+    ],
     links: {
       live: 'https://pypi.org/project/jup-python-sdk/',
       liveLabel: {en: 'Python SDK on PyPI', el: 'Το Python SDK στο PyPI'},
@@ -461,7 +514,7 @@ export const PROJECTS: readonly Project[] = [
         ],
       },
     },
-    lastmod: D2_SHIP,
+    lastmod: IMG6_SHIP,
   }),
   project({
     slug: 'alumil-snowflake-poc',
@@ -474,7 +527,19 @@ export const PROJECTS: readonly Project[] = [
     services: ['data'],
     relatedService: 'services/snowflake-consulting-greece',
     period: {start: '2025-09', end: '2025-12'},
-    images: [],
+    images: [
+      // Drawn diagram of what was built, every label from this page's own text, English in every locale (his answer of
+      // 2026-11-03, IMG-6, D-142); source design/project-diagrams/alumil.svg, rendered at 1440 by 900.
+      {
+        src: '/diagrams/alumil-architecture.webp',
+        alt: {
+          en: 'Diagram: an Oracle CSV export is staged in Azure Blob Storage and loaded into Snowflake with access by role; Snowpark trains an XGBoost model for a results summary. Separately, a small service reads machine PLCs over S7 into MQTT and AWS IoT.',
+          el: 'Διάγραμμα: εξαγωγή CSV από Oracle περνά από Azure Blob Storage στο Snowflake με πρόσβαση ανά ρόλο· το Snowpark εκπαιδεύει μοντέλο XGBoost για μια σύνοψη αποτελεσμάτων. Χωριστά, μια μικρή υπηρεσία διαβάζει τα PLC μέσω S7 προς MQTT και AWS IoT.',
+        },
+        mockData: false,
+        diagram: true,
+      },
+    ],
     links: {},
     sector: {en: 'Aluminium systems manufacturing', el: 'Βιομηχανία συστημάτων αλουμινίου'},
     factSource: 'WHO-WE-WORKED-WITH.md row 4 and his "yes" of 2026-10-21; rewritten from the D1 facts in offer-os seo-plan D2 (D-87 to D-91)',
@@ -532,7 +597,7 @@ export const PROJECTS: readonly Project[] = [
         ],
       },
     },
-    lastmod: D2_SHIP,
+    lastmod: IMG6_SHIP,
   }),
   project({
     slug: 'o-topos-mou-archive-rebuild',
@@ -708,9 +773,21 @@ export const PROJECTS: readonly Project[] = [
     homeCard: false,
     attribution: 'company',
     client: {name: 'Hapimag'},
-    permission: {kind: 'his-decision', date: '2026-10-22', source: 'His decision (BR-D26) and his context of 2026-10-22 (BR-D34), written in our words; the employer of that time is never named', scope: ['name', 'logo']},
+    permission: {kind: 'his-decision', date: '2026-10-22', source: 'His decision (BR-D26) and his context of 2026-10-22 (BR-D34), written in our words; the employer of that time is never named; his yes of 2026-11-03 for a public-page capture (offer-os seo-plan IMG-6, D-142)', scope: ['name', 'logo', 'screenshot']},
     services: ['custom-software'],
-    images: [],
+    images: [
+      // The public resort page for Cannero, captured 2026-11-03 by headless Chrome at 1440 by 900, signed out, cookies
+      // refused, and read before commit: no person, no price, no member area (his yes of 2026-11-03, IMG-6, D-142).
+      {
+        src: '/screenshots/hapimag-online-platform.webp',
+        alt: {
+          en: 'The Cannero resort page on hapimag.com: photos of the resort on Lake Maggiore, its activity tags and the search for dates and guests',
+          el: 'Η σελίδα του θερέτρου Cannero στο hapimag.com: φωτογραφίες του θερέτρου στη λίμνη Ματζόρε, οι δραστηριότητές του και η αναζήτηση ημερομηνιών και ατόμων',
+        },
+        mockData: false,
+        publicPage: true,
+      },
+    ],
     links: {live: 'https://www.hapimag.com'},
     sector: {en: 'Holiday apartment sharing', el: 'Κοινή χρήση διαμερισμάτων διακοπών'},
     factSource: 'His context of 2026-10-22 (offer-os BR-D34); hapimag.com, read 2026-10-26; rewritten from the D1 facts in offer-os seo-plan D2 (D-87 to D-91)',
@@ -762,7 +839,7 @@ export const PROJECTS: readonly Project[] = [
         result: ['Η πλατφόρμα λειτουργεί στο hapimag.com, όπως ελέγξαμε στις 29 Οκτωβρίου 2026. Μέσα από αυτήν τα μέλη κλείνουν διαμερίσματα για τις διακοπές τους, και οι σελίδες των θερέτρων είναι ανοιχτές σε όλους.'],
       },
     },
-    lastmod: D2_SHIP,
+    lastmod: IMG6_SHIP,
   }),
 ];
 

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#334155"/></marker></defs>
+<g fill="#0f172a" text-anchor="middle" font-size="24">
+<rect x="20" y="40" width="220" height="160" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="130" y="94" font-weight="600">PostgreSQL<tspan x="130" dy="1.25em">PostHog</tspan><tspan x="130" dy="1.25em">ClickHouse</tspan></text>
+<rect x="290" y="40" width="220" height="160" rx="14" fill="#edfaff" stroke="#0086ff" stroke-width="3"/>
+<text x="400" y="110" font-size="28" font-weight="700">Snowflake<tspan x="400" dy="1.3em" font-size="24" font-weight="400" fill="#475569">derived tables</tspan></text>
+<rect x="560" y="40" width="220" height="160" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="670" y="110" font-weight="600">Streamlit<tspan x="670" dy="1.25em">dashboards</tspan></text>
+<path d="M242 120H286" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+<path d="M512 120H556" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+<rect x="20" y="290" width="220" height="170" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="130" y="362" font-weight="600">Cloudflare<tspan x="130" dy="1.25em" font-weight="400" fill="#475569">lesson videos</tspan></text>
+<rect x="290" y="290" width="220" height="170" rx="14" fill="#edfaff" stroke="#0086ff" stroke-width="3"/>
+<text x="400" y="336" font-size="28" font-weight="700">Translation<tspan x="400" dy="1.15em">tool</tspan><tspan x="400" dy="1.35em" font-size="24" font-weight="400" fill="#475569">copy in</tspan><tspan x="400" dy="1.2em" font-size="24" font-weight="400" fill="#475569">Google Drive</tspan></text>
+<rect x="560" y="290" width="220" height="170" rx="14" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="670" y="350" font-weight="600">HeyGen AI<tspan x="670" dy="1.25em">translation</tspan><tspan x="670" dy="1.25em" font-weight="400" fill="#475569">sent by hand</tspan></text>
+<path d="M242 350H286" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+<path d="M288 400H244" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+<path d="M512 350H556" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+<path d="M558 400H514" stroke="#334155" stroke-width="3" marker-end="url(#a)"/>
+</g>
+</svg>
