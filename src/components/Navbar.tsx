@@ -87,9 +87,12 @@ const Navbar: React.FC = () => {
     setMobileMenuOpen(!mobileMenuOpen);
   };
 
-  // Single-goal landing pages (src/lib/landing.ts, added 2026-09-30): the logo, unlinked, and the
-  // theme toggle. No menu, no language switch, nothing that leads off the page.
+  // Single-goal landing pages (src/lib/landing.ts, added 2026-09-30): the logo and the theme toggle.
+  // No menu and no language switch. 2026-11-06: the logo links to the page's home, as on every other
+  // page; visitors reported clicking it and nothing happening. The locale comes from the path, since
+  // every landing path starts with /en or /el.
   if (isLandingPath(pathname)) {
+    const landingHome = pathname?.startsWith('/el') ? '/el' : '/en';
     return (
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
@@ -99,7 +102,7 @@ const Navbar: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-          <div className="flex items-center space-x-2">
+          <Link href={landingHome} className="flex items-center space-x-2">
             <img
               src="/fiji-solutions-logo.webp"
               alt=""
@@ -111,7 +114,7 @@ const Navbar: React.FC = () => {
             <span className="text-xl font-bold text-gray-900 dark:text-white">
               Fiji Solutions
             </span>
-          </div>
+          </Link>
           <button
             onClick={toggleDarkMode}
             className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
