@@ -71,7 +71,7 @@ const post: BlogPost = {
     {
       type: 'paragraph',
       text: [
-        'Think about the processes you run again and again, the ones where the steps are always the same. A process like this is a good place to start, because it does not call for a judgment call at each step.',
+        'Think about the processes you run again and again, the ones where the steps are always the same. A process like this is a good place to start.',
       ],
     },
     {
@@ -100,7 +100,7 @@ const post: BlogPost = {
     {
       type: 'cta',
       heading: 'Ready to see which process pays back fastest?',
-      text: 'Bring three candidate processes to a scoping call and we will tell you which one to automate first.',
+      text: 'Bring three candidate processes to a scoping call and we will tell you which one pays back fastest.',
       label: 'Book your scoping call',
       href: '/en/offers/process-automation',
     },
