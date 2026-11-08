@@ -18,7 +18,7 @@ const post: BlogPost = {
     {
       type: 'paragraph',
       text: [
-        'Our AI agents, and most of the process automation work we do, sit between the tools a business already pays for. Your accounting software or ERP stays exactly where it is, doing exactly what it already does.',
+        'Our AI agents, and most of the process automation work we do, sit between the tools a business already pays for.',
       ],
     },
     {type: 'heading', text: 'An automation sits between the tools you already pay for'},
@@ -46,25 +46,13 @@ const post: BlogPost = {
     {
       type: 'paragraph',
       text: [
-        'If part of your workflow still runs through a shared spreadsheet next to your ERP, that spreadsheet is where the automation connects in.',
-      ],
-    },
-    {
-      type: 'paragraph',
-      text: [
-        'Your ERP keeps its role as the system of record for the data it already holds. The automation adds the step that moves information between it and the rest of your workflow.',
+        'The automation adds the step that moves information between the ERP and the rest of your workflow.',
       ],
     },
     {
       type: 'paragraph',
       text: [
         'This matters if you picked your ERP or accounting software after a careful comparison, trained your team on it, or linked it to other tools you rely on. That work stays in place.',
-      ],
-    },
-    {
-      type: 'paragraph',
-      text: [
-        'The question becomes which process around that system still runs by hand, and whether that process is worth automating on its own.',
       ],
     },
     {type: 'heading', text: 'Picking the first process to automate'},
