@@ -34,20 +34,13 @@ const post: BlogPost = {
         'It connects to your accounting software or ERP from the outside, the same way it connects to every other tool already in that process: a form, a spreadsheet, an inbox, a scheduling tool. The automation\'s job is to make those tools talk to each other, picking up what one tool holds and placing it where the next tool needs it.',
       ],
     },
-    {
-      type: 'paragraph',
-      text: [
-        'A simple set of steps and an AI agent both sit between the systems you already use and make them work together.',
-      ],
-    },
-    {type: 'heading', text: 'Who handles the connecting, retrying and logging'},
+    {type: 'heading', text: 'The platform does the connecting, retrying and logging'},
     {
       type: 'paragraph',
       text: [
         'We build process automations on automation platforms that already handle the connecting, the retrying and the logging.',
       ],
     },
-    {type: 'paragraph', text: ['The platform underneath the automation handles that work.']},
     {type: 'heading', text: 'Keeping the system you already run'},
     {type: 'paragraph', text: ['A business that already runs industry software or an ERP keeps it.']},
     {
