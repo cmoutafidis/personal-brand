@@ -21,8 +21,10 @@ import type {Offer} from '@/components/OfferLanding';
 // reader could not enforce. If you edit one locale's guarantee bullets, edit the other in the same
 // commit; the two must promise the identical thing.
 //
-// Keyword separation: the sibling page /offers/website-google-ads is offer M and sells the same
-// rebuild with a paid campaign on top. Both would otherwise chase "website" purchase intent and
+// ~~Keyword separation: the sibling page /offers/website-google-ads is offer M and sells the same
+// rebuild with a paid campaign on top.~~ (struck 2026-11-30, offer-os gtm/smb-go-to-2026-12 D34, D62: offer M is
+// retired and its URL 308s here; this page has no sibling now, offerLinks.ts SIBLING_OFFER. The rest of this paragraph
+// is the record of why the two pages split the intent.) Both would otherwise chase "website" purchase intent and
 // split it. This page owns the ORGANIC intent, the "more leads from search without paying for
 // ads" phrasing, and offer M owns the paid one. The /services/* pages keep "custom software
 // development Greece"; nothing here goes near it. Two pages chasing one keyword is how the sister
@@ -181,8 +183,9 @@ const websiteSeo: Offer = {
       fitNotFor: [
         'You want a ranking guaranteed. We do not sell that, and neither does anyone honest.',
         'Nobody internally can say what the business sells and to whom. The workshop needs an answer.',
-        'You want the site live next week. Three weeks from the workshop is the shortest honest answer.',
-        'You need paid traffic tomorrow. That is the Website and Google Ads offer, on its own page.'
+        'You want the site live next week. Three weeks from the workshop is the shortest honest answer.'
+        // 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34, D62; legacy-replacement QA round 1, H8): the line pointing to the
+        // Website and Google Ads offer is deleted; that offer is retired and its page redirects here.
       ],
 
       faqTitle: 'The questions we get asked',
@@ -380,8 +383,8 @@ const websiteSeo: Offer = {
       fitNotFor: [
         'Θέλεις εγγυημένη θέση στα αποτελέσματα. Δεν την πουλάμε, ούτε την πουλάει κανείς σοβαρός.',
         'Κανείς εσωτερικά δεν μπορεί να πει τι πουλάει η επιχείρηση και σε ποιον. Η συνάντηση χρειάζεται απάντηση.',
-        'Θέλεις την ιστοσελίδα στον αέρα την άλλη εβδομάδα. Τρεις εβδομάδες από την εναρκτήρια συνάντηση είναι η πιο σύντομη ειλικρινής απάντηση.',
-        'Χρειάζεσαι πληρωμένη επισκεψιμότητα από αύριο. Αυτό είναι η προσφορά Ιστοσελίδα και Google Ads, σε δική της σελίδα.'
+        'Θέλεις την ιστοσελίδα στον αέρα την άλλη εβδομάδα. Τρεις εβδομάδες από την εναρκτήρια συνάντηση είναι η πιο σύντομη ειλικρινής απάντηση.'
+        // 2026-11-30 (D34, D62, H8): the line about the retired Website and Google Ads offer is deleted, as en.
       ],
 
       localTitle: 'Πού θα μας βρεις',

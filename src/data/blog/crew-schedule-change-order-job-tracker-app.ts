@@ -17,6 +17,14 @@ import type {BlogPost} from '@/types/blog';
 // typical sheet and never a client's, the ways it breaks named from those columns, and every paragraph,
 // heading and FAQ answer it shared with job-shop-scheduling-work-order-quote-app.ts rewritten; the old
 // sheet-versus-app table is dropped. No client, no figure. The two cta blocks are unchanged standard blocks.
+// 2026-11-30 (offer-os legacy-replacement QA round 2, critic H3): the retired Sheet-to-App terms (a prototype 7 days
+// after the call, "pay only if you like it", the finished app three weeks later, AWS) are struck from the lines that
+// link /offers/replace-old-software, and replaced by that offer's own terms (offer.yaml D36, D37, D35; 03-copy.md).
+// ~~Where these CTAs should point is TODO(charis) (04-qa.md "## Rebuttals round 2"); D61 points them there today.~~
+// 2026-11-30, G7 site surfaces round 2: this US trade post is about something the new Greek offer does not sell, so its
+// CTA links /en/services/custom-software-development-greece instead of /offers/replace-old-software, the "What it
+// costs" link and every line describing an offer's terms (demo, payments, logins) are removed, and nothing new is
+// claimed. Old and new lines: offer-os offers/fiji-solutions--legacy-replacement/derived/site-surfaces-2026-11-30.md.
 const post: BlogPost = {
   id: 'crew-schedule-change-order-job-tracker-app',
   slug: 'crew-schedule-change-order-job-tracker-app',
@@ -24,7 +32,7 @@ const post: BlogPost = {
   metaTitle: 'Crew schedule and change order apps | Fiji Solutions',
   excerpt: 'Your crew schedule, change order log and job tracker share one spreadsheet. Here is where that sheet breaks, and what an app built from its columns does.',
   publishedAt: '2026-10-12',
-  updatedAt: '2026-10-29',
+  updatedAt: '2026-12-02', // G7 (offer-os smb-go-to-2026-12, 2026-11-30): retired-offer lines rewritten
   readingTime: 6, // round(bodyWords / 140); body is ~890 words with the two cta blocks, ~800 without (2026-10-29)
   tags: ['Spreadsheet to app', 'Construction'],
   body: [
@@ -78,12 +86,7 @@ const post: BlogPost = {
 
     {type: 'heading', text: 'How we build it from your sheet'},
     {type: 'paragraph', text: [
-      'It begins with a 30-minute call about your sheet, its tabs and its column headers. A prototype of your app, built on those columns, is ready 7 days after the call. You pay for the prototype only if you like it. On the same terms, we then build the finished app. Foremen, office staff and the owner each get a screen of their own and a real login. Your live data moves across, and the old sheet stays in use until your crews trust the app.',
-    ]},
-    {type: 'paragraph', text: [
-      'Both prices, for the prototype and for the finished app, are fixed and public on our offer page. The section ',
-      {text: 'What it costs', href: '/en/offers/sheet-to-app#s12-what-it-costs'},
-      ' lists them stage by stage.',
+      'It begins with a 30-minute call about your sheet, its tabs and its column headers.',
     ]},
 
     {type: 'faq', heading: 'Common questions', items: [
@@ -93,7 +96,7 @@ const post: BlogPost = {
     ]},
 
     {type: 'cta', heading: 'Check your shared spreadsheet first', text: '11 questions about how your team uses its sheet. The result shows what to try in Excel or Google Sheets, where they stop, and what an app built around the sheet adds. Your answers stay in your browser.', label: 'Open the spreadsheet check', href: '/en/tools/spreadsheet-check'},
-    {type: 'cta', heading: 'Crew schedule or change order log outgrowing the sheet?', text: 'Book a 30-minute call. We look at your columns, talk through what you need, and you get a prototype of your app 7 days later. Pay only if you like it.', label: 'Book a 30-minute call', href: '/en/offers/sheet-to-app'},
+    {type: 'cta', heading: 'Crew schedule or change order log outgrowing the sheet?', text: 'Book a 30-minute call. We look at your columns and talk through what you need.', label: 'Custom software development in Greece', href: '/en/services/custom-software-development-greece'},
   ],
 };
 

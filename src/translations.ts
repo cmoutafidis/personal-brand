@@ -54,6 +54,8 @@ import {REPLY_SLA} from '@/lib/offer';
 //     `challenges.*` and every `solutions.*` key are deleted, the priced box with them, so the exception
 //     for those strings above is spent. The broad home's copy is src/data/home.ts. `local.website.description`
 //     is broad in both locales, from the same contract.
+//     2026-11-30 (offer-os gtm/smb-go-to-2026-12 D62): `local.website.ads` is deleted in both locales with the
+//     retired website-google-ads offer, and `local.website.description` keeps only its first clause (94 keys each after it, as translation-parity.py counts).
 //     2026-10-22 (BR-G07): `contact.title`, `contact.subtitle1`, `contact.subtitle3` and
 //     `contact.form.message.placeholder` are broad, and `services.title` and `services.subtitle` name the six
 //     kinds of work, all from offer-os `companies/fiji-solutions/site/03-copy-home.md`, "Contact" and
@@ -100,9 +102,8 @@ export const translations: Record<Language, Record<string, string>> = {
     'local.title': 'Software company in Thessaloniki',
     'local.subtitle': 'Our office is in Thessaloniki.',
     'local.website.title': 'If a website is what you need',
-    'local.website.description': 'We build websites made to be found in search, and Google Ads campaigns that bring people to them. Each has its own page.',
+    'local.website.description': 'We build websites made to be found in search.',
     'local.website.seo': 'Website build and SEO',
-    'local.website.ads': 'Website promotion with Google Ads',
     'local.map': 'See us on the map',
 
     // Contact
@@ -233,9 +234,8 @@ export const translations: Record<Language, Record<string, string>> = {
     'local.title': 'Εταιρεία λογισμικού στη Θεσσαλονίκη',
     'local.subtitle': 'Η έδρα μας είναι στη Θεσσαλονίκη και δουλεύουμε με επιχειρήσεις σε όλη την Ελλάδα.',
     'local.website.title': 'Αν αυτό που χρειάζεσαι είναι η ιστοσελίδα',
-    'local.website.description': 'Φτιάχνουμε ιστοσελίδες που βρίσκονται στην αναζήτηση, και καμπάνιες στο Google Ads που φέρνουν κόσμο σε αυτές. Η καθεμία έχει τη δική της σελίδα.',
+    'local.website.description': 'Φτιάχνουμε ιστοσελίδες που βρίσκονται στην αναζήτηση.',
     'local.website.seo': 'Κατασκευή ιστοσελίδων και SEO',
-    'local.website.ads': 'Προώθηση ιστοσελίδων με Google Ads',
     'local.map': 'Δες μας στον χάρτη',
 
     // Contact

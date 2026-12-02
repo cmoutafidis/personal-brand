@@ -1,16 +1,18 @@
 import type {Offer} from '@/components/OfferLanding';
 import type {Language} from '@/types/language';
 
-import sheetToApp from '@/data/offers/sheet-to-app';
-import softwarePrototype from '@/data/offers/software-prototype';
-import aiPrototype from '@/data/offers/ai-prototype';
+import replaceOldSoftware from '@/data/offers/replace-old-software';
 import processAutomation from '@/data/offers/process-automation';
-import aiAgent from '@/data/offers/ai-agent';
-import aiDevelopmentSprint from '@/data/offers/ai-development-sprint';
 import websiteSeo from '@/data/offers/website-seo';
-import websiteGoogleAds from '@/data/offers/website-google-ads';
 
-// The internal link graph for the eight /offers/* pages, in ONE file, because the rule it
+// ⚠️ 2026-11-30 (offer-os gtm/smb-go-to-2026-12, DECISIONS.md D34, D61, D62, goal G7): SIX OFFERS RETIRED, ONE
+// ADDED. sheet-to-app, software-prototype, ai-prototype, ai-development-sprint, ai-agent and website-google-ads left
+// this graph; their routes and data files are deleted and their URLs redirect (next.config.ts): the first five to
+// /offers/replace-old-software, website-google-ads to /offers/website-seo. Every site link to the six was re-pointed
+// the same day (D61). The graph is now three offers: replace-old-software, process-automation and website-seo.
+// Comments below that name the six are history, kept for the record; the code is the graph.
+//
+// The internal link graph for the ~~eight~~ (three since 2026-11-30) /offers/* pages, in ONE file, because the rule it
 // implements is a rule about the whole graph, and a rule about the whole graph cannot be checked
 // if it is scattered across nine components.
 //
@@ -53,9 +55,11 @@ import websiteGoogleAds from '@/data/offers/website-google-ads';
 // nicety. With the unions below, a typo, a leading slash or a forgotten offer is a compile error.
 
 /**
- * What the graph needs from an offer: its route and its anchor text. The seven workbook offers are
+ * What the graph needs from an offer: its route and its anchor text. ~~The seven workbook offers are
  * `Offer`s rendered by OfferLanding; /offers/sheet-to-app (added 2026-09-30, G19) has its own
- * layout, SheetToAppLanding, and carries the same two fields, so both fit here.
+ * layout, SheetToAppLanding, and carries the same two fields, so both fit here.~~ Since 2026-11-30 (D34):
+ * process-automation and website-seo are `Offer`s rendered by OfferLanding; /offers/replace-old-software has its
+ * own layout, ReplaceOldSoftwareLanding, and carries the same two fields, so both fit here.
  */
 export type LinkedOffer = {slug: string; copy: Record<Language, {eyebrow: string}>};
 
@@ -64,15 +68,12 @@ export type ServiceSlug =
   | 'services/data-analysis-greece'
   | 'services/snowflake-consulting-greece';
 
+// 2026-11-30 (D34): sheet-to-app, software-prototype, ai-prototype, ai-agent, ai-development-sprint and
+// website-google-ads left the union with their pages; replace-old-software joined.
 export type OfferSlug =
-  | 'offers/sheet-to-app'
-  | 'offers/software-prototype'
-  | 'offers/ai-prototype'
+  | 'offers/replace-old-software'
   | 'offers/process-automation'
-  | 'offers/ai-agent'
-  | 'offers/ai-development-sprint'
-  | 'offers/website-seo'
-  | 'offers/website-google-ads';
+  | 'offers/website-seo';
 
 /** Anchor text for a link TO a service page: that page's own target phrase, per locale. */
 export const SERVICE_LABEL: Record<ServiceSlug, Record<Language, string>> = {
@@ -110,32 +111,29 @@ export const SERVICE_LABEL: Record<ServiceSlug, Record<Language, string>> = {
  *  snowflake-consulting-greece — nothing. An earlier draft put ai-development-sprint here and the
  *  review refuted it: a software-release sprint is not a way to buy Snowflake implementation,
  *  migration or cost tuning. The tree tolerates an empty branch; a padded one is the catalogue.
+ *
+ *  2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34, D61; 02-architecture.md of
+ *  offers/fiji-solutions--legacy-replacement): custom-software-development-greece now carries process-automation and
+ *  replace-old-software, the new offer's one parent ("Internal tools built around your process" is exactly what it
+ *  builds). data-analysis-greece is EMPTY since the same day: its one offer, ai-prototype, retired, and
+ *  replace-old-software is not an honest fixed-scope way to buy data analysis; making it a second parent would break
+ *  the one-parent rule above. The snowflake branch is the precedent. Open for Charis: a prose in-edge there instead.
  */
 export const OFFERS_BY_SERVICE: Record<ServiceSlug, LinkedOffer[]> = {
-  'services/custom-software-development-greece': [
-    processAutomation,
-    aiAgent,
-    softwarePrototype,
-    sheetToApp,
-    aiDevelopmentSprint
-  ],
-  'services/data-analysis-greece': [aiPrototype],
+  'services/custom-software-development-greece': [processAutomation, replaceOldSoftware],
+  'services/data-analysis-greece': [],
   'services/snowflake-consulting-greece': []
 };
 
 /**
- * The reverse edge, offer → its one parent service page. `Partial` on purpose: website-seo and
- * website-google-ads have NO parent — this site has no website service page, and adding one is a
+ * The reverse edge, offer → its one parent service page. `Partial` on purpose: website-seo ~~and
+ * website-google-ads~~ (retired 2026-11-30) has NO parent — this site has no website service page, and adding one is a
  * decision about what Fiji sells, not a linking decision. TypeScript therefore types every lookup
  * as `ServiceSlug | undefined`, which forces the `{parent && …}` guard in OfferLanding.
  */
 export const PARENT_SERVICE: Partial<Record<OfferSlug, ServiceSlug>> = {
   'offers/process-automation': 'services/custom-software-development-greece',
-  'offers/ai-agent': 'services/custom-software-development-greece',
-  'offers/software-prototype': 'services/custom-software-development-greece',
-  'offers/sheet-to-app': 'services/custom-software-development-greece',
-  'offers/ai-development-sprint': 'services/custom-software-development-greece',
-  'offers/ai-prototype': 'services/data-analysis-greece'
+  'offers/replace-old-software': 'services/custom-software-development-greece'
 };
 
 /**
@@ -144,16 +142,13 @@ export const PARENT_SERVICE: Partial<Record<OfferSlug, ServiceSlug>> = {
  * at the top of website-seo.ts; this makes that navigable.
  * 2026-09-30 (G19): sheet-to-app took the retired app-prototype's place in the software-prototype
  * pair, so the pairing stays reciprocal with eight offers.
+ * 2026-11-30 (D34, D61, D62): three offers, one pair. process-automation and replace-old-software are siblings
+ * (process-automation's sibling was ai-agent). website-seo has NO sibling: its pair, website-google-ads, retired and
+ * redirects to it. `Partial` since that day, which forces the `{sibling && …}` guard in both layouts.
  */
-export const SIBLING_OFFER: Record<OfferSlug, LinkedOffer> = {
-  'offers/process-automation': aiAgent,
-  'offers/ai-agent': processAutomation,
-  'offers/software-prototype': sheetToApp,
-  'offers/sheet-to-app': softwarePrototype,
-  'offers/ai-prototype': aiDevelopmentSprint,
-  'offers/ai-development-sprint': aiPrototype,
-  'offers/website-seo': websiteGoogleAds,
-  'offers/website-google-ads': websiteSeo
+export const SIBLING_OFFER: Partial<Record<OfferSlug, LinkedOffer>> = {
+  'offers/process-automation': replaceOldSoftware,
+  'offers/replace-old-software': processAutomation
 };
 
 /**
@@ -179,7 +174,8 @@ export const SIBLING_OFFER: Record<OfferSlug, LinkedOffer> = {
  * website service page; that is Charis's decision about what Fiji sells, and until he makes it
  * these two in-edges are what keeps the two highest-demand pages on the site from being orphans.
  */
-export const WEBSITE_OFFERS: Offer[] = [websiteSeo, websiteGoogleAds];
+// 2026-11-30 (D62): website-google-ads retired and redirects to website-seo, so the block links one offer.
+export const WEBSITE_OFFERS: Offer[] = [websiteSeo];
 
 /**
  * The offer the audit page links for a reader whose work runs through one shared spreadsheet.
@@ -188,7 +184,9 @@ export const WEBSITE_OFFERS: Offer[] = [websiteSeo, websiteGoogleAds];
  * AFTER the audit form, so the audit stays the page's one conversion. Its parent is still
  * custom-software-development-greece; this is an in-edge from a page body and adds no parent.
  */
-export const SPREADSHEET_OFFERS: LinkedOffer[] = [sheetToApp];
+// 2026-11-30 (D61): re-pointed from the retired sheet-to-app to replace-old-software, whose S06 names the same
+// work («σε Excel, σε σημειώσεις και σε μηνύματα»). Still an in-edge from a page body, so it adds no parent.
+export const SPREADSHEET_OFFERS: LinkedOffer[] = [replaceOldSoftware];
 
 /**
  * One line per offer: what you get, and when. The "when" is always anchored to the kickoff
@@ -204,38 +202,24 @@ export const SPREADSHEET_OFFERS: LinkedOffer[] = [sheetToApp];
  * from its 03-copy.md (en: CTA block 2; el: CTA block 1), so the blurb and the page say the same.
  */
 export const OFFER_BLURB: Record<OfferSlug, Record<Language, string>> = {
+  // 2026-11-30 (D34): the new offer's S19 heading, verbatim from offer-os
+  // offers/fiji-solutions--legacy-replacement/03-copy.md, per locale: what you get, and when, with the anchor.
+  // Re-synced the same day after D65: ~~"live within about a month of the build starting"~~ / ~~«σε λειτουργία μέσα
+  // σε περίπου έναν μήνα»~~ is now "the first version live within 1 month of the build starting".
+  'offers/replace-old-software': {
+    en: 'Your own program in place of the old one, and our commitment: the first version live within 1 month of the build starting.',
+    el: 'Ένα δικό σου πρόγραμμα στη θέση του παλιού. Δεσμευόμαστε ότι η πρώτη έκδοση μπαίνει σε λειτουργία μέσα σε 1 μήνα από την έναρξη της κατασκευής.'
+  },
   'offers/process-automation': {
     en: 'One process you name, mapped, automated and handed over working, two weeks from the kickoff workshop.',
     el: 'Μία διαδικασία που τη διαλέγεις εσύ: χαρτογραφημένη, αυτοματοποιημένη και παραδομένη να δουλεύει, δύο εβδομάδες από την εναρκτήρια συνάντηση.'
   },
-  'offers/ai-agent': {
-    en: 'The same thing in a week, when the process lives in an inbox and an agent can run it.',
-    el: 'Το ίδιο σε μία εβδομάδα, όταν η διαδικασία ζει μέσα σε ένα inbox και μπορεί να την τρέχει ένας AI agent.'
-  },
-  'offers/software-prototype': {
-    en: 'The tool running instead of specified, two weeks from the kickoff workshop, with the source code and the documentation.',
-    el: 'Το εργαλείο να τρέχει αντί να περιγράφεται, δύο εβδομάδες από την εναρκτήρια συνάντηση, με τον πηγαίο κώδικα και την τεκμηρίωση.'
-  },
-  'offers/sheet-to-app': {
-    en: 'Your column headers become a prototype of your app 7 days after the audit call.',
-    el: 'Στην πρώτη κλήση συζητάμε τι χρειάζεσαι από το Excel σου, και 7 μέρες μετά εξετάζεις το πρωτότυπο της εφαρμογής σου.'
-  },
-  'offers/ai-prototype': {
-    en: 'One use case built on your own data and measured against what that work costs you today, two weeks from the kickoff workshop.',
-    el: 'Μία περίπτωση χρήσης χτισμένη πάνω στα δικά σου δεδομένα και μετρημένη απέναντι σε αυτό που σου κοστίζει σήμερα η ίδια δουλειά, δύο εβδομάδες από την εναρκτήρια συνάντηση.'
-  },
-  'offers/ai-development-sprint': {
-    en: 'One release, written down with you and built in ten working days, back and running fifteen days from the kickoff workshop.',
-    el: 'Μία έκδοση, γραμμένη μαζί σου και χτισμένη σε δέκα εργάσιμες, πίσω σε λειτουργία δεκαπέντε ημέρες από την εναρκτήρια συνάντηση.'
-  },
   'offers/website-seo': {
     en: 'The site rebuilt or optimised, the SEO done and the Google Business Profile sorted, three weeks from the kickoff workshop.',
     el: 'Η ιστοσελίδα ξαναχτισμένη ή βελτιστοποιημένη, η προώθησή της στην αναζήτηση και το Google Business Profile τακτοποιημένο, τρεις εβδομάδες από την εναρκτήρια συνάντηση.'
-  },
-  'offers/website-google-ads': {
-    en: 'The same site with a Google Ads campaign live beside it, inside your own ads account, three weeks from the kickoff workshop.',
-    el: 'Η ίδια ιστοσελίδα με καμπάνια Google Ads στον αέρα δίπλα της, μέσα στον δικό σου λογαριασμό, τρεις εβδομάδες από την εναρκτήρια συνάντηση.'
   }
+  // Removed 2026-11-30 with their offers (D34): ai-agent, software-prototype, sheet-to-app, ai-prototype,
+  // ai-development-sprint and website-google-ads. Their lines are in git history.
 };
 
 /**
@@ -245,31 +229,21 @@ export const OFFER_BLURB: Record<OfferSlug, Record<Language, string>> = {
  * (src/data/services.ts), and Atlas keeps its own band. The link text is the eyebrow, as everywhere in
  * this graph; the card heading and line live in src/data/home.ts, keyed on these slugs.
  */
-export type HomeStartSlug =
-  | 'offers/sheet-to-app'
-  | 'offers/software-prototype'
-  | 'offers/ai-prototype'
-  | 'offers/ai-development-sprint'
-  | 'offers/website-google-ads';
+// 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D61): the row shrinks from five to three: the new offer, process
+// automation and website + SEO, in that order. All three offers of the graph are on it, so it is every offer.
+export type HomeStartSlug = OfferSlug;
 
 export const HOME_START: readonly {slug: HomeStartSlug; offer: LinkedOffer}[] = [
-  {slug: 'offers/sheet-to-app', offer: sheetToApp},
-  {slug: 'offers/software-prototype', offer: softwarePrototype},
-  {slug: 'offers/ai-prototype', offer: aiPrototype},
-  {slug: 'offers/ai-development-sprint', offer: aiDevelopmentSprint},
-  {slug: 'offers/website-google-ads', offer: websiteGoogleAds}
+  {slug: 'offers/replace-old-software', offer: replaceOldSoftware},
+  {slug: 'offers/process-automation', offer: processAutomation},
+  {slug: 'offers/website-seo', offer: websiteSeo}
 ];
 
 /** The offer each slug names, for a link built from an OfferSlug alone (the "What we build" cards). */
 export const OFFER_BY_SLUG: Record<OfferSlug, LinkedOffer> = {
-  'offers/sheet-to-app': sheetToApp,
-  'offers/software-prototype': softwarePrototype,
-  'offers/ai-prototype': aiPrototype,
+  'offers/replace-old-software': replaceOldSoftware,
   'offers/process-automation': processAutomation,
-  'offers/ai-agent': aiAgent,
-  'offers/ai-development-sprint': aiDevelopmentSprint,
-  'offers/website-seo': websiteSeo,
-  'offers/website-google-ads': websiteGoogleAds
+  'offers/website-seo': websiteSeo
 };
 
 /** Heading and intro for the two block variants. Shared component, so the locales cannot drift. */
@@ -296,18 +270,30 @@ export const OFFER_LINKS_COPY: Record<OfferLinksVariant, Record<Language, {headi
       intro: 'Ο έλεγχος χαρτογραφεί πώς τρέχει η δουλειά μέσα στην επιχείρησή σου. Αν αυτό που σου κοστίζει είναι ότι δεν σε βρίσκει κανείς εξαρχής, αυτή είναι άλλη δουλειά, και ορίζεται με τον ίδιο τρόπο:'
     }
   },
+  // 2026-11-30 (D61): this block now links replace-old-software. Its heading still reads true for that offer, which
+  // takes work out of Excel and messages; its intro described sheet-to-app's column-header start and is struck.
+  // `intro` is optional since that day, and an empty intro renders no line. ~~TODO(charis): an intro line for this
+  // block from offer-os 03-copy~~ closed 2026-11-30: the heading is now the offer's own S06 heading, which says what
+  // the block is about, so the block needs no intro.
   // 2026-09-30 (G19). The English heading follows the sheet-to-app page's English S03 heading. The
   // Greek heading and both intros were written in G19, appear in no 03-copy file, and ~~await
   // Charis's approval~~ were approved by him with the local build on 2026-09-30 (offer-os
   // gtm/sheet-to-app-rollout/PLAN.md D117); live since the G19 push of 2026-10-04.
   spreadsheet: {
     en: {
-      heading: 'If your whole week runs through one shared spreadsheet',
-      intro: 'We turn that sheet into an app, starting from its column headers:'
+      // ~~'If your whole week runs through one shared spreadsheet'~~ (sheet-to-app's audience) 2026-11-30 (D61): the
+      // linked offer's S06 heading, verbatim from its 03-copy.md.
+      heading: 'From the old program, the Excel and the messages to one program of your own',
+      // ~~'We turn that sheet into an app, starting from its column headers:'~~ struck 2026-11-30 (D61)
+      intro: ''
     },
     el: {
-      heading: 'Αν όλη σου η βδομάδα περνάει από ένα κοινό Excel',
-      intro: 'Φτιάχνουμε από αυτό το Excel μια εφαρμογή, ξεκινώντας από τα ονόματα των στηλών του:'
+      // ~~«Αν όλη σου η βδομάδα περνάει από ένα κοινό Excel»~~ 2026-11-30 (D61): the S06 heading, as en. Re-synced the
+      // same day to the greek-copy round 3 S06 heading (~~«Από το παλιό πρόγραμμα, το Excel και τα μηνύματα, σε ένα δικό
+      // σου πρόγραμμα»~~, read as an English "From X to Y" frame).
+      heading: 'Αφήνεις το παλιό πρόγραμμα, το Excel και τα μηνύματα για ένα δικό σου πρόγραμμα',
+      // ~~'Φτιάχνουμε από αυτό το Excel μια εφαρμογή, ξεκινώντας από τα ονόματα των στηλών του:'~~ struck 2026-11-30 (D61)
+      intro: ''
     }
   }
 };

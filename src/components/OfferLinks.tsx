@@ -37,7 +37,8 @@ export default function OfferLinks({
     <section className="border-t border-gray-200 bg-white py-16 dark:border-gray-800 dark:bg-gray-900 md:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <h2 className="text-2xl font-bold text-gray-950 dark:text-white md:text-3xl">{c.heading}</h2>
-        <p className="mt-4 text-lg leading-8 text-gray-700 dark:text-gray-300">{c.intro}</p>
+        {/* 2026-11-30: an empty intro renders no line (the spreadsheet block, offerLinks.ts). */}
+        {c.intro && <p className="mt-4 text-lg leading-8 text-gray-700 dark:text-gray-300">{c.intro}</p>}
         <ul className="mt-6 space-y-4">
           {offers.map((offer) => (
             <li key={offer.slug} className="text-base leading-7 text-gray-700 dark:text-gray-300 md:text-lg">

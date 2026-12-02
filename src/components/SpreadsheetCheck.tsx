@@ -25,7 +25,13 @@ import {
 //
 // Nothing leaves the browser (SL-D53). There is no form and no endpoint call. The one event is the
 // existing cta_click on the link to the offer page, with cta_location "spreadsheet_check" and
-// offer_slug "sheet-to-app" (SL-D65), which GA4 already reports.
+// offer_slug ~~"sheet-to-app" (SL-D65)~~ "replace-old-software" since 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34,
+// D61: sheet-to-app retired and the link goes to the new entry offer), which GA4 already reports.
+// ~~TODO(charis): `ctaText` and the "In an app built around your sheet" findings still describe the retired sheet-to-app
+// setup~~ closed 2026-11-30 (offer-os legacy-replacement, G7 site surfaces round 2): every app-lane finding whose F-fiji
+// fact was struck (F-fiji-060 to 077, D34) is either replaced by a sentence copied verbatim from the new offer's
+// 03-copy.md or deleted where that file has no sentence for it, and `ctaText` is two verbatim 03-copy.md sentences.
+// The record of each line, old and new: offer-os offers/fiji-solutions--legacy-replacement/derived/site-surfaces-2026-11-30.md.
 //
 // The offer link's href and anchor text come from the route as props: the anchor is the offer's own
 // eyebrow (CLAUDE.md, the offer link rule), and passing it in keeps the offer's data file out of
@@ -63,12 +69,23 @@ const COPY: Record<string, Text> = {
   reset: {en: 'Reset answers', el: 'Καθάρισε τις απαντήσεις'},
   ctaH2: {en: 'Talk through your sheet with us', el: 'Συζήτησε μαζί μας πώς δουλεύει το Excel σου'},
   ctaText: {
-    en: 'We read your column headers before the audit call, a 30-minute call where we talk through how your sheet runs today and what your team needs. 7 days after the audit call you get a prototype of your app, and you pay only if you like it.',
-    el: 'Διαβάζουμε τα ονόματα των στηλών σου πριν από την πρώτη κλήση, μια κλήση 30 λεπτών όπου συζητάμε πώς δουλεύει σήμερα το Excel σου και τι χρειάζεται η ομάδα σου. 7 μέρες μετά την πρώτη κλήση έχεις ένα πρωτότυπο της εφαρμογής σου, και πληρώνεις μόνο αν σου αρέσει.',
+    // 2026-11-30 (offer-os legacy-replacement QA round 2, critic H3): the retired terms (a prototype 7 days after the
+    // call, "pay only if you like it") are struck. Same day, G7 site surfaces round 2: ~~"We start with the audit call,
+    // ... Then you click through your own demo, and you pay for it only if you accept it."~~ is now two sentences copied
+    // verbatim from the linked offer's 03-copy.md (S18 CTA block 1, first sentence; S18 CTA block 2), no new wording.
+    // 2026-11-30 (offer-os SMB plan D80): the verb follows the offer page, ~~"accept"~~ "approve" / ~~«δεχτείς»~~
+    // «εγκρίνεις» (03-copy.md S18 CTA block 2 and the form microcopy).
+    // 2026-11-30 (legacy-replacement QA round 7, critic F14): re-synced to the D78-trimmed S18 CTA block 1, which struck
+    // ~~", and by the end you know whether this fits"~~ / ~~«, και στο τέλος ξέρεις αν σου ταιριάζει»~~.
+    en: 'On the 30-minute call you show us where the work lives today. You pay nothing before you approve your demo.',
+    el: 'Στην κλήση των 30 λεπτών μας δείχνεις πού γίνεται σήμερα η δουλειά. Δεν πληρώνεις τίποτα πριν εγκρίνεις το demo σου.',
   },
+  // ~~en 'More on the prototype and the finished app:', el «Περισσότερα για το πρωτότυπο και την τελική εφαρμογή:»~~
+  // 2026-11-30 (D61): the link now goes to /offers/replace-old-software, so the line above it is that page's H1,
+  // verbatim from its 03-copy.md.
   offerBefore: {
-    en: 'More on the prototype and the finished app:',
-    el: 'Περισσότερα για το πρωτότυπο και την τελική εφαρμογή:',
+    en: 'Replace your old program with one of your own. See your demo before you pay a cent.',
+    el: 'Το δικό σου πρόγραμμα, αντί για το παλιό. Βλέπεις το demo σου πριν πληρώσεις οτιδήποτε.',
   },
   sourcesH2: {en: 'Sources', el: 'Πηγές'},
   sourcesNote: {
@@ -257,7 +274,7 @@ export default function SpreadsheetCheck({
           <Link
             href={offerHref}
             onClick={() =>
-              trackEvent(CTA_CLICK_EVENT, {cta_location: 'spreadsheet_check', locale: language, offer_slug: 'sheet-to-app'})
+              trackEvent(CTA_CLICK_EVENT, {cta_location: 'spreadsheet_check', locale: language, offer_slug: 'replace-old-software'})
             }
             className="mt-6 inline-block rounded-lg bg-primary-700 px-6 py-3 font-medium text-white transition hover:bg-primary-800 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
           >
