@@ -11,6 +11,19 @@ import type {BlogPost} from '@/types/blog';
 // Done 2026-10-27 (seo-plan-2026-10 B3, D-12, D-27, D-28, C-21): the byline, the author box after the body
 // and the Article JSON-LD author come from BLOG_AUTHOR in src/lib/person.ts, "Charis Moutafidis" linked to
 // /en/about; this file's `author` field is no longer read.
+// 2026-11-30 (offer-os legacy-replacement QA round 2, critic H3): the retired Sheet-to-App terms (a prototype 7 days
+// after the call, "pay only if you like it", the finished app three weeks later, AWS) are struck from the lines that
+// link /offers/replace-old-software, and replaced by that offer's own terms (offer.yaml D36, D37, D35; 03-copy.md).
+// ~~Where these CTAs should point is TODO(charis) (04-qa.md "## Rebuttals round 2"); D61 points them there today.~~
+// 2026-11-30, G7 site surfaces round 2: this post keeps the link to /offers/replace-old-software, and every line that
+// describes that offer is now a sentence copied verbatim from its 03-copy.md (en), so the post makes no claim the page
+// does not (D65 "the first version live within 1 month" replaced "about a month"). Old and new lines: offer-os
+// offers/fiji-solutions--legacy-replacement/derived/site-surfaces-2026-11-30.md.
+// 2026-11-30, G7 site surfaces round 3 (offer-os gtm/smb-go-to-2026-12 DECISIONS.md D79): ~~this post keeps the link to
+// /offers/replace-old-software~~. That page sells one Greek-SMB offer, so this English post no longer links it or quotes
+// its terms (the Two-Yes Build, the demo, the 1-month commitment, "What it costs"). The CTA links
+// /en/services/custom-software-development-greece, as the two US trade posts do, and our table column now says only what that page says
+// (fixed fee for an agreed scope, written before work starts; who owns what agreed in writing; care after launch). No new claim. Old and new lines: the same site-surfaces file, "Round 3".
 const post: BlogPost = {
   id: 'appsheet-glide-or-a-developer',
   slug: 'appsheet-glide-or-a-developer',
@@ -18,7 +31,7 @@ const post: BlogPost = {
   metaTitle: 'AppSheet, Glide or a developer? | Fiji Solutions',
   excerpt: 'Three ways to turn a shared spreadsheet into an app: a no-code tool, a developer, or a service that builds it for you. When each one fits.',
   publishedAt: '2026-10-12',
-  updatedAt: '2026-10-29',
+  updatedAt: '2026-12-02',
   readingTime: 7, // round(bodyWords / 140); body is ~1028 words since the D5 table (2026-10-29)
   tags: ['Spreadsheet to app', 'No-code tools'],
   hero: 'appsheet-glide-or-a-developer-three-routes',
@@ -51,7 +64,7 @@ const post: BlogPost = {
       'A service takes the whole job off your plate and hands you a working app. This fits an owner who wants it built, wants a price set up front, and wants to see it work before paying.',
     ]},
     {type: 'paragraph', text: [
-      'This is what we do. We start from the column headers of your sheet and build a prototype of your app in 7 days, with a screen for each role. You look at it on a short call, and you pay only if you like it. The finished app follows on the same terms. It runs on AWS, with backups and security updates handled for you. If the price is your main question, we wrote a separate guide on ',
+      'This is what we do. If the price is your main question, we wrote a separate guide on ',
       {text: 'what it costs to turn a spreadsheet into an app', href: '/en/blog/how-much-does-it-cost-to-turn-a-spreadsheet-into-an-app'},
       '.',
     ]},
@@ -60,22 +73,23 @@ const post: BlogPost = {
     {type: 'list', items: [
       ['You have someone in-house who will build and run it, and the app is simple: a no-code tool.'],
       ['You know exactly what you want, you can brief it tightly, and you want to run the build: a freelance developer.'],
-      ['You want it built for you, at a set price, and you want to try it before you pay: a service like ours.'],
+      ['You want it built for you, at a set price: a service like ours.'],
     ]},
 
     // CONT-9 (2026-10-29, offer-os gtm/seo-plan-2026-10 D5): the comparison matrix the results page for this query
-    // carries. No money figure (D-08): the cost row names the model, and our column links the priced offer.
+    // carries. No money figure (D-08): the cost row names the model. ~~our column links the priced offer~~ 2026-11-30 (D79):
+// our column quotes /en/services/custom-software-development-greece only, and links nothing.
     {type: 'paragraph', text: [
       'An agency is a fourth route. Here is how all four compare.',
     ]},
     {type: 'table', caption: 'Four ways to turn a spreadsheet into an app.', head: ['Compared on', 'No-code tool', 'Freelancer', 'Agency', 'Our fixed-price service'], rows: [
-      [[{text: 'Cost model', strong: true}], ['A monthly subscription, often priced per user'], ['By the hour or by the project, moving with the scope'], ['A project fee for the build, often with a monthly retainer for support'], ['A set price for each stage, published before you start. You pay only if you like it. After delivery, a care plan is billed monthly. ', {text: 'What it costs', href: '/en/offers/sheet-to-app#s12-what-it-costs'}]],
-      [[{text: 'Who builds', strong: true}], ['You, or whoever on your team takes it on'], ['The developer. You carry the project, from deciding what goes in to testing that it works.'], ['A team, with a process behind it'], ['We do, and you talk to the engineer who builds your app']],
-      [[{text: 'Who maintains', strong: true}], ['The person who built it. When they leave, the app tends to stall.'], ['Set by your agreement: ask in writing who keeps it running, before the work starts'], ['Often the agency, on a monthly retainer'], ['We do, on a monthly care plan: hosting on AWS, backups and security updates. Or, once the app is paid, you take the code and host it yourself.']],
-      [[{text: 'Logins and roles', strong: true}], ['Real logins, where each person sees only their own screen, get hard to do and harder to maintain'], ['Built to your brief. Real accounts add work.'], ['Built to your brief. Real accounts add work.'], ['A screen for each role in the prototype. In the finished app, each person logs in to their own screen.']],
-      [[{text: 'Integrations', strong: true}], ['Custom links to your accounting or email get hard to do and harder to maintain'], ['Built to your brief. Each connection adds to the price.'], ['Built to your brief. Each connection adds to the price.'], ['In the finished app, the connections we agree on the audit call, such as your accounting and email']],
-      [[{text: 'Code ownership', strong: true}], ['Ask the vendor what you can take with you if you leave'], ['Set by your contract: ask for it in writing'], ['Set by your contract: ask for it in writing'], ['Yours on request once the app is paid, with a spreadsheet export']],
-      [[{text: 'How long it takes', strong: true}], ['Fast to start, and it can be faster for something simple'], ['Moves with the scope'], ['Can run for months on something large'], ['A prototype 7 days after the 30-minute audit call, once your column headers arrive. The finished app about three weeks after you go ahead.']],
+      [[{text: 'Cost model', strong: true}], ['A monthly subscription, often priced per user'], ['By the hour or by the project, moving with the scope'], ['A project fee for the build, often with a monthly retainer for support'], ['A fixed fee for an agreed scope, written down before work starts']],
+      [[{text: 'Who builds', strong: true}], ['You, or whoever on your team takes it on'], ['The developer. You carry the project, from deciding what goes in to testing that it works.'], ['A team, with a process behind it'], ['We do']],
+      [[{text: 'Who maintains', strong: true}], ['The person who built it. When they leave, the app tends to stall.'], ['Set by your agreement: ask in writing who keeps it running, before the work starts'], ['Often the agency, on a monthly retainer'], ['Once it is live, we keep it running for you, or you take it over on the terms we agreed in writing.']],
+      [[{text: 'Logins and roles', strong: true}], ['Real logins, where each person sees only their own screen, get hard to do and harder to maintain'], ['Built to your brief. Real accounts add work.'], ['Built to your brief. Real accounts add work.'], ['Built to the scope we agree in writing before the work starts.']],
+      [[{text: 'Integrations', strong: true}], ['Custom links to your accounting or email get hard to do and harder to maintain'], ['Built to your brief. Each connection adds to the price.'], ['Built to your brief. Each connection adds to the price.'], ['Built to the scope we agree in writing before the work starts.']],
+      [[{text: 'Code ownership', strong: true}], ['Ask the vendor what you can take with you if you leave'], ['Set by your contract: ask for it in writing'], ['Set by your contract: ask for it in writing'], ['We put it in writing with you before the build starts: who owns the code, the data and the accounts.']],
+      [[{text: 'How long it takes', strong: true}], ['Fast to start, and it can be faster for something simple'], ['Moves with the scope'], ['Can run for months on something large'], ['Moves with the scope. A larger build takes longer.']],
     ]},
 
     {type: 'faq', heading: 'Common questions', items: [
@@ -91,7 +105,7 @@ const post: BlogPost = {
       {label: 'Airtable, product site', url: 'https://www.airtable.com/'},
     ]},
 
-    {type: 'cta', heading: 'Want it built for you?', text: 'Book a 30-minute call. We look at your columns, talk through what you need, and you get a prototype of your app 7 days later. Pay only if you like it.', label: 'Book a 30-minute call', href: '/en/offers/sheet-to-app'},
+    {type: 'cta', heading: 'Want it built for you?', text: 'Book a 30-minute call. We look at your columns and talk through what you need.', label: 'Custom software development in Greece', href: '/en/services/custom-software-development-greece'},
   ],
 };
 

@@ -184,7 +184,9 @@ export const PROJECTS: readonly Project[] = [
     client: {name: 'PAP Center'},
     permission: {kind: 'written', date: '2026-10', source: "The owner's written yes, kept by Charis (offer-os F-D20)", scope: ['name']},
     services: ['custom-software'],
-    relatedOffer: 'offers/sheet-to-app',
+    // ~~'offers/sheet-to-app'~~ 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34, D61): the new entry offer, whose S09
+    // tells this project's story.
+    relatedOffer: 'offers/replace-old-software',
     period: {start: '2026-07', live: '2026-09'},
     images: [
       // Drawn diagram of what was built, every label from this page's own text, English in every locale (his answer of
@@ -261,7 +263,8 @@ export const PROJECTS: readonly Project[] = [
         ],
       },
     },
-    lastmod: IMG6_SHIP,
+    // 2026-11-30 (offer-os smb-go-to-2026-12 G7): the related-offer link now names /offers/replace-old-software.
+    lastmod: '2026-12-02',
   }),
   project({
     slug: 'catalytics-apps',
@@ -611,11 +614,12 @@ export const PROJECTS: readonly Project[] = [
     relatedOffer: 'offers/website-seo',
     period: {start: '2026-07', end: '2026-08'},
     images: [],
-    // The staging host is not linked until production switches. The rescued archive is public (D2, 2026-10-29).
-    links: {
-      live: 'https://otoposmou.fijisolutions.net/',
-      liveLabel: {en: 'The rescued archive', el: 'Το αρχείο που ανακτήσαμε'},
-    },
+    // The staging host is not linked until production switches. ~~The rescued archive is public (D2, 2026-10-29).~~
+    // 2026-11-30 (offer-os legacy-replacement QA round 10, critic HS1): https://otoposmou.fijisolutions.net/ answered 301
+    // to https://otoposmou.gr/ on 2026-11-30, so the link ~~'The rescued archive' / 'Το αρχείο που ανακτήσαμε'~~ no longer
+    // reached the archive, and otoposmou.gr is the new site the proof file bars calling live until Charis confirms the
+    // cutover (TODO(charis) in proof/2026-10-o-topos-mou.md). No link until then.
+    links: {},
     sector: {en: 'Volunteer group, local community website', el: 'Εθελοντική ομάδα, τοπική ιστοσελίδα'},
     factSource: 'offer-os companies/fiji-solutions/proof/2026-10-o-topos-mou.md (D1 facts), his "yes" of 2026-10-21, D-91; rewritten in offer-os seo-plan D2',
     facts: [
@@ -633,7 +637,7 @@ export const PROJECTS: readonly Project[] = [
         cardLine: 'We rescued the group\'s article archive as a public, searchable site and rebuilt its website on Joomla, now on staging.',
         situation: [
           'Ο Τόπος Μου is an open citizens\' volunteer group in Pieria, founded in September 2007. By its own description it has no board, no offices and no budget. Its actions, from forest fire-watch shifts to a summer cinema in Katerini, are all on one Greek-language website, otoposmou.gr.',
-          'That website runs on Joomla 3, a version that no longer gets support. The group asked for a new site that would keep its old content.',
+          'That website ran on Joomla 3, a version that no longer gets support. The group asked for a new site that would keep its old content.',
           'The oldest part of that content, articles from 2004 to 2020, survived only in an old database backup. The original image files were not in the backup and could not be recovered.',
         ],
         built: [
@@ -644,8 +648,9 @@ export const PROJECTS: readonly Project[] = [
           'We built the archive in July 2026 and the new site in August.',
         ],
         result: [
-          'The old site\'s text archive is back and public at otoposmou.fijisolutions.net. Search engines can index it, and anyone can download it in full. On 29 October 2026 it held 1,824 published articles (1,873 including unpublished ones) and 16 polls.',
-          'The new site runs on staging with the archive imported. The domain otoposmou.gr still serves the old site, and the switch to the new one is pending.',
+          // 2026-11-30 (QA round 10, critic HS1): dated and past, since the address now redirects (see links above).
+          'On 29 October 2026 the old site\'s text archive was back and public at otoposmou.fijisolutions.net. Search engines could index it, and anyone could download it in full. It then held 1,824 published articles (1,873 including unpublished ones) and 16 polls.',
+          'On 29 October 2026 the new site ran on staging with the archive imported, and the domain otoposmou.gr still served the old site.',
         ],
       },
       el: {
@@ -655,7 +660,7 @@ export const PROJECTS: readonly Project[] = [
         cardLine: 'Σώσαμε το αρχείο άρθρων της παλιάς ιστοσελίδας και το ανεβάσαμε δημόσια, με αναζήτηση. Η νέα ιστοσελίδα σε Joomla είναι σε δοκιμαστικό περιβάλλον.',
         situation: [
           'Ο Τόπος Μου είναι μια ανοιχτή εθελοντική κίνηση πολιτών στην Πιερία, που ιδρύθηκε τον Σεπτέμβριο του 2007. Όπως γράφει η ίδια, δεν έχει διοικητικό συμβούλιο, γραφεία ή προϋπολογισμό. Όλες οι δράσεις της, από τις βάρδιες πυροφύλαξης στο δάσος ως το θερινό σινεμά στον Καπνικό Σταθμό της Κατερίνης, βρίσκονται σε μία ιστοσελίδα στα ελληνικά, το otoposmou.gr.',
-          'Η ιστοσελίδα αυτή είναι φτιαγμένη σε Joomla 3, μια έκδοση που δεν υποστηρίζεται πια. Η ομάδα ζήτησε μια νέα ιστοσελίδα που να κρατά το παλιό της περιεχόμενο.',
+          'Η ιστοσελίδα αυτή ήταν φτιαγμένη σε Joomla 3, μια έκδοση που δεν υποστηρίζεται πια. Η ομάδα ζήτησε μια νέα ιστοσελίδα που να κρατά το παλιό της περιεχόμενο.',
           'Το παλαιότερο κομμάτι του, τα άρθρα από το 2004 ως το 2020, είχε σωθεί μόνο σε ένα παλιό αντίγραφο ασφαλείας της βάσης δεδομένων. Τα αρχεία των εικόνων δεν υπήρχαν στο αντίγραφο και δεν μπόρεσαν να ανακτηθούν.',
         ],
         built: [
@@ -666,12 +671,14 @@ export const PROJECTS: readonly Project[] = [
           'Το αρχείο το φτιάξαμε τον Ιούλιο του 2026 και τη νέα ιστοσελίδα τον Αύγουστο.',
         ],
         result: [
-          'Το αρχείο κειμένων της παλιάς ιστοσελίδας είναι ξανά διαθέσιμο, δημόσια, στο otoposmou.fijisolutions.net. Οι μηχανές αναζήτησης μπορούν να το ευρετηριάσουν και ο καθένας μπορεί να το κατεβάσει ολόκληρο. Στις 29 Οκτωβρίου 2026 είχε 1.824 δημοσιευμένα άρθρα (1.873 μαζί με τα μη δημοσιευμένα) και 16 δημοσκοπήσεις.',
-          'Η νέα ιστοσελίδα τρέχει σε δοκιμαστικό περιβάλλον, με το αρχείο ήδη περασμένο. Στο otoposmou.gr λειτουργεί ακόμη η παλιά ιστοσελίδα, και η μετάβαση στη νέα εκκρεμεί.',
+          'Στις 29 Οκτωβρίου 2026 το αρχείο κειμένων της παλιάς ιστοσελίδας ήταν ξανά διαθέσιμο, δημόσια, στο otoposmou.fijisolutions.net. Οι μηχανές αναζήτησης μπορούσαν να το ευρετηριάσουν και ο καθένας μπορούσε να το κατεβάσει ολόκληρο. Είχε τότε 1.824 δημοσιευμένα άρθρα (1.873 μαζί με τα μη δημοσιευμένα) και 16 δημοσκοπήσεις.',
+          'Στις 29 Οκτωβρίου 2026 η νέα ιστοσελίδα έτρεχε σε δοκιμαστικό περιβάλλον, με το αρχείο ήδη περασμένο, και στο otoposmou.gr λειτουργούσε ακόμη η παλιά ιστοσελίδα.',
         ],
       },
     },
-    lastmod: D2_SHIP,
+    // 2026-11-30 (G7, legacy-replacement QA): the result lines dated (29 October 2026), past tense for Joomla 3; QA round 10
+    // the same day: the archive line past and dated, its link removed.
+    lastmod: '2026-12-02',
   }),
   project({
     slug: 'seaflows-direct-booking',

@@ -37,7 +37,8 @@ export interface Finding {
   lane: LaneId;
   effect: Effect;
   text: Text;
-  /** Keys of SOURCES, or an F-fiji id for a fact about how we work. */
+  /** Keys of SOURCES, an F-fiji id for a fact about how we work, or (since 2026-11-30) `legacy-replacement:<section>`
+   *  for a sentence copied verbatim from offer-os offers/fiji-solutions--legacy-replacement/03-copy.md. */
   src: string[];
   /** Ids of the options of the first question ('where') this finding applies to. Absent: every answer. */
   platforms?: string[];
@@ -120,34 +121,25 @@ const G_RESTORE: Finding = {
   platforms: ['gsheets'],
 };
 
-const SCREEN_PER_ROLE: Finding = {
+// 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34, D61; legacy-replacement G7 site surfaces round 2): the app-lane facts
+// F-fiji-060 to 077 described the retired 7-Day Sheet-to-App Prototype and are struck in offer-os
+// gtm/seo-loop-2026-10/facts/fiji.md. Each finding that used one is replaced by a sentence copied verbatim from the new
+// offer's 03-copy.md, or deleted where that file has no sentence for it:
+// ~~SCREEN_PER_ROLE~~ ("The prototype gives each role its own screen ...", F-fiji-064, 076) -> OWN_PROGRAM (S06 "After");
+// ~~OWN_LOGIN~~ ("The finished app gives each person their own login and moves your real sheet in, formulas
+// included.", F-fiji-072) -> OWN_PROGRAM on the copies question, deleted on the private-columns question;
+// ~~FORMULAS_LATER~~ ("Formulas and macros stay out of the 7 day prototype ...", F-fiji-074) -> deleted (no new-offer
+// sentence on formulas or macros).
+const OWN_PROGRAM: Finding = {
   lane: 'app',
   effect: 'adds',
   text: {
-    en: 'The prototype gives each role its own screen, built around the columns your team already uses, so nobody has to change how they work.',
-    el: 'Το πρωτότυπο δίνει σε κάθε ρόλο τη δική του οθόνη, χτισμένη γύρω από τις στήλες που ήδη χρησιμοποιεί η ομάδα σου, ώστε κανείς να μη χρειαστεί να αλλάξει τον τρόπο που δουλεύει.',
+    en: 'Your staff open one program, built around the way your business already works.',
+    // 2026-11-30 (greek-copy round 3 drift check of the linked offer's S06 «Μετά»): ~~«φτιαγμένο γύρω από τον τρόπο»~~
+    // read as a calque of "built around"; verbatim from its 03-copy.md again.
+    el: 'Οι υπάλληλοί σου ανοίγουν ένα πρόγραμμα φτιαγμένο για τον τρόπο που δουλεύει ήδη η επιχείρησή σου.',
   },
-  src: ['F-fiji-064', 'F-fiji-076'],
-};
-
-const OWN_LOGIN: Finding = {
-  lane: 'app',
-  effect: 'adds',
-  text: {
-    en: 'The finished app gives each person their own login and moves your real sheet in, formulas included.',
-    el: 'Στην τελική εφαρμογή ο καθένας μπαίνει με τον δικό του λογαριασμό, και το πραγματικό σου αρχείο περνά μέσα της μαζί με τους τύπους του.',
-  },
-  src: ['F-fiji-072'],
-};
-
-const FORMULAS_LATER: Finding = {
-  lane: 'app',
-  effect: 'note',
-  text: {
-    en: 'Formulas and macros stay out of the 7 day prototype. They come into the finished app when we agree them on the audit call.',
-    el: 'Οι τύποι και οι μακροεντολές μένουν έξω από τις 7 μέρες του πρωτοτύπου. Μπαίνουν στην τελική εφαρμογή όταν τα συμφωνήσουμε στην πρώτη κλήση.',
-  },
-  src: ['F-fiji-074'],
+  src: ['legacy-replacement:S06'],
 };
 
 export const QUESTIONS: Question[] = [
@@ -213,7 +205,7 @@ export const QUESTIONS: Question[] = [
       en: 'Search your mailbox and the shared folders for the file’s name. Every other file with that name, or with a date added to it, is a copy.',
       el: 'Ψάξε στο email και στους κοινόχρηστους φακέλους το όνομα του αρχείου. Κάθε άλλο αρχείο με το ίδιο όνομα, ή με μια ημερομηνία δίπλα του, είναι αντίγραφο.',
     },
-    options: [yes([COAUTHOR, OWN_LOGIN]), no(), unsure()],
+    options: [yes([COAUTHOR, OWN_PROGRAM]), no(), unsure()],
   },
   {
     id: 'broken',
@@ -238,7 +230,7 @@ export const QUESTIONS: Question[] = [
         },
         MS_VERSIONS,
         G_RESTORE,
-        SCREEN_PER_ROLE,
+        OWN_PROGRAM, // ~~SCREEN_PER_ROLE~~ 2026-11-30
       ]),
       no(),
       unsure(),
@@ -295,7 +287,7 @@ export const QUESTIONS: Question[] = [
           src: ['g-protect'],
           platforms: ['gsheets'],
         },
-        OWN_LOGIN,
+        // ~~OWN_LOGIN~~ deleted 2026-11-30: the new offer's 03-copy.md has no sentence on who sees which columns.
       ]),
       no(),
       unsure(),
@@ -417,15 +409,8 @@ export const QUESTIONS: Question[] = [
           src: ['g-importrange'],
           platforms: ['gsheets'],
         },
-        {
-          lane: 'app',
-          effect: 'adds',
-          text: {
-            en: 'The finished app adds a database, connections to accounting, email or CRM, and automations.',
-            el: 'Η τελική εφαρμογή προσθέτει βάση δεδομένων, σύνδεση με το λογιστικό, το email ή το CRM, και αυτοματισμούς.',
-          },
-          src: ['F-fiji-073'],
-        },
+        // ~~'The finished app adds a database, connections to accounting, email or CRM, and automations.' (F-fiji-073)~~
+        // deleted 2026-11-30: struck fact, and the new offer's 03-copy.md has no sentence for it.
       ]),
       no(),
       unsure(),
@@ -446,11 +431,13 @@ export const QUESTIONS: Question[] = [
         {
           lane: 'app',
           effect: 'note',
+          // ~~'A business that already runs an ERP or industry software keeps it. The prototype is for the spreadsheet that
+          // still sits next to it.' (F-fiji-077)~~ 2026-11-30: the new offer's S15 FAQ 2 answer, its last sentence, verbatim.
           text: {
-            en: 'A business that already runs an ERP or industry software keeps it. The prototype is for the spreadsheet that still sits next to it.',
-            el: 'Αν έχεις ήδη ERP ή λογισμικό του κλάδου σου, το κρατάς. Το πρωτότυπο είναι για το Excel που έχεις ακόμα δίπλα του.',
+            en: 'The new system sits next to the one you keep, and invoicing and myDATA stay with it.',
+            el: 'Το νέο πρόγραμμα μπαίνει δίπλα σε αυτό που έχεις, και η τιμολόγηση και το myDATA μένουν εκεί.',
           },
-          src: ['F-fiji-077'],
+          src: ['legacy-replacement:S15'],
         },
       ]),
       no(),
@@ -481,7 +468,7 @@ export const QUESTIONS: Question[] = [
             },
             src: ['g-quotas'],
           },
-          FORMULAS_LATER,
+          // ~~FORMULAS_LATER~~ deleted 2026-11-30 (struck F-fiji-074).
         ],
       },
       {
@@ -497,7 +484,7 @@ export const QUESTIONS: Question[] = [
             },
             src: ['ms-coauthor'],
           },
-          FORMULAS_LATER,
+          // ~~FORMULAS_LATER~~ deleted 2026-11-30 (struck F-fiji-074).
         ],
       },
       {id: 'none', label: {en: 'Neither', el: 'Τίποτα από τα δύο'}},
@@ -545,15 +532,7 @@ export const QUESTIONS: Question[] = [
           },
           src: ['ms-limits', 'g-limits'],
         },
-        {
-          lane: 'app',
-          effect: 'adds',
-          text: {
-            en: 'The finished app adds a database.',
-            el: 'Η τελική εφαρμογή προσθέτει βάση δεδομένων.',
-          },
-          src: ['F-fiji-073'],
-        },
+        // ~~'The finished app adds a database.' (F-fiji-073)~~ deleted 2026-11-30: struck fact, no new-offer sentence for it.
       ]),
       no(),
       unsure(),
@@ -575,16 +554,9 @@ export const QUESTIONS: Question[] = [
         id: 'ask',
         label: {en: 'They ask the person who keeps the sheet', el: 'Ρωτά αυτόν που κρατά το αρχείο'},
         findings: [
-          {
-            lane: 'app',
-            effect: 'note',
-            text: {
-              en: 'On the audit call we agree in writing 3 to 5 lines, each a screen, a role and an action, and the prototype is built from that list.',
-              el: 'Στην πρώτη κλήση συμφωνούμε γραπτώς 3 έως 5 σημεία, το καθένα μια οθόνη, ένας ρόλος και μια ενέργεια, και το πρωτότυπο χτίζεται από αυτή τη λίστα.',
-            },
-            src: ['F-fiji-060'],
-          },
-          SCREEN_PER_ROLE,
+          // ~~'On the audit call we agree in writing 3 to 5 lines, each a screen, a role and an action, and the prototype is
+          // built from that list.' (F-fiji-060)~~ deleted 2026-11-30: struck fact (sheet-to-app's scope list).
+          OWN_PROGRAM,
         ],
       },
       unsure(),

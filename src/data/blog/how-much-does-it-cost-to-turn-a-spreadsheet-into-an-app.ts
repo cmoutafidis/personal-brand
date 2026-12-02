@@ -2,8 +2,8 @@ import type {BlogPost} from '@/types/blog';
 
 // The first English blog post. Written for F20 of offer-os gtm/followups-and-search (F-D173, F-D176),
 // from the approved draft in offer-os offers/fiji-solutions--sheet-to-app/derived/articles/ARTICLE-COST.md.
-// No money figure appears: the prices live on the offer page, and this post links its "What it costs"
-// section (#s12-what-it-costs) for them (CLAUDE.md rule 7, F-D173). ~~No person is named;~~ the post speaks as
+// No money figure appears: ~~the prices live on the offer page, and this post links its "What it costs"
+// section (#s12-what-it-costs) for them~~ (link removed 2026-11-30, D79) (CLAUDE.md rule 7, F-D173). ~~No person is named;~~ the post speaks as
 // "we" ~~(D13), so author is omitted and the schema author falls back to the Organization publisher.~~
 // Superseded 2026-10-26 (offer-os gtm/seo-plan-2026-10 D-12, replacing D13): every blog post shows
 // "Charis Moutafidis" as author, linked to the About page. ~~Goal B3 carries it out; until then this post~~
@@ -11,6 +11,19 @@ import type {BlogPost} from '@/types/blog';
 // Done 2026-10-27 (seo-plan-2026-10 B3, D-12, D-27, D-28, C-21): the byline, the author box after the body
 // and the Article JSON-LD author come from BLOG_AUTHOR in src/lib/person.ts, "Charis Moutafidis" linked to
 // /en/about; this file's `author` field is no longer read.
+// 2026-11-30 (offer-os legacy-replacement QA round 2, critic H3): the retired Sheet-to-App terms (a prototype 7 days
+// after the call, "pay only if you like it", the finished app three weeks later, AWS) are struck from the lines that
+// link /offers/replace-old-software, and replaced by that offer's own terms (offer.yaml D36, D37, D35; 03-copy.md).
+// ~~Where these CTAs should point is TODO(charis) (04-qa.md "## Rebuttals round 2"); D61 points them there today.~~
+// 2026-11-30, G7 site surfaces round 2: this post keeps the link to /offers/replace-old-software, and every line that
+// describes that offer is now a sentence copied verbatim from its 03-copy.md (en), so the post makes no claim the page
+// does not (D65 "the first version live within 1 month" replaced "about a month"). Old and new lines: offer-os
+// offers/fiji-solutions--legacy-replacement/derived/site-surfaces-2026-11-30.md.
+// 2026-11-30, G7 site surfaces round 3 (offer-os gtm/smb-go-to-2026-12 DECISIONS.md D79): ~~this post keeps the link to
+// /offers/replace-old-software~~. That page sells one Greek-SMB offer, so this English post no longer links it or quotes
+// its terms (the Two-Yes Build, the demo, the 1-month commitment, "What it costs"). The CTA links
+// /en/services/custom-software-development-greece, as the two US trade posts do, and "How we price it" is now that page's
+// own pricing sentence, verbatim. No new claim. Old and new lines: the same site-surfaces file, "Round 3".
 const post: BlogPost = {
   id: 'how-much-does-it-cost-to-turn-a-spreadsheet-into-an-app',
   slug: 'how-much-does-it-cost-to-turn-a-spreadsheet-into-an-app',
@@ -18,7 +31,7 @@ const post: BlogPost = {
   metaTitle: 'Cost to turn a spreadsheet into an app | Fiji Solutions',
   excerpt: 'What drives the price of turning a shared spreadsheet into an app, the ways you can be charged, and how to read any quote you get.',
   publishedAt: '2026-10-12',
-  updatedAt: '2026-10-12',
+  updatedAt: '2026-12-02',
   readingTime: 6, // round(bodyWords / 140); body is ~783 words
   tags: ['Spreadsheet to app', 'Pricing'],
   hero: 'how-much-does-it-cost-to-turn-a-spreadsheet-into-an-app-what-moves-the-price',
@@ -60,7 +73,7 @@ const post: BlogPost = {
 
     {type: 'subheading', text: 'A fixed-price service'},
     {type: 'paragraph', text: [
-      'The price for each stage is set and published before you start, so you know the number up front. This is how we work, and the prices are on our offer page.',
+      'The price for each stage is set and published before you start, so you know the number up front.',
     ]},
 
     {type: 'heading', text: 'Why nobody can quote it blind'},
@@ -70,18 +83,16 @@ const post: BlogPost = {
 
     {type: 'heading', text: 'How we price it'},
     {type: 'paragraph', text: [
-      'We turn your shared spreadsheet into a prototype of your app, built from the column headers you already use. The price of the prototype and the price of the finished app are both set and published on our offer page, and you pay only if you like what you see. You can read the exact figures, stage by stage, in ',
-      {text: 'What it costs', href: '/en/offers/sheet-to-app#s12-what-it-costs'},
-      ' on that page.',
+      'Every project has a fixed fee for an agreed scope, written down before work starts. We quote it in writing once the scope is agreed, against what your process actually needs.',
     ]},
 
     {type: 'faq', heading: 'Common questions', items: [
       {q: 'Can I just use a no-code tool and skip the cost of a developer?', a: 'Yes, if someone on your team will build the app and keep it running. A no-code tool is the cheapest way in by cash. When you would rather have it built for you, connected to your other tools and handed over working, that is paid work.'},
       {q: 'Does turning a spreadsheet into an app have ongoing costs?', a: 'Usually yes. However it is built, an app needs hosting, backups and security updates, so there is a running monthly cost on top of the build. Ask about it before you start, so the first number is no surprise.'},
-      {q: 'How long does it take?', a: 'With us, you get a prototype of your app 7 days after a 30-minute call, and the finished app follows about three weeks later. A no-code build you do yourself can be faster for something simple, and an agency project can run for months on something large.'},
+      {q: 'How long does it take?', a: 'It moves with the scope. A no-code build you do yourself can be quick for something simple, and an agency project can run for months on something large.'},
     ]},
 
-    {type: 'cta', heading: 'Want a price for your own sheet?', text: 'Book a 30-minute call. We look at your columns, talk through what you need, and you get a prototype of your app 7 days later. Pay only if you like it.', label: 'Book a 30-minute call', href: '/en/offers/sheet-to-app'},
+    {type: 'cta', heading: 'Want a price for your own sheet?', text: 'Book a 30-minute call. We look at your columns and talk through what you need.', label: 'Custom software development in Greece', href: '/en/services/custom-software-development-greece'},
   ],
 };
 

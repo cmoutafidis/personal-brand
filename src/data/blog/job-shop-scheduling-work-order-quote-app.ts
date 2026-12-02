@@ -16,6 +16,14 @@ import type {BlogPost} from '@/types/blog';
 // shop schedule with made-up rows, never a client's), the ways that sheet breaks named from its columns, and
 // every paragraph, heading and FAQ answer reworded so no sentence is shared with the construction post. No
 // client and no figure claimed.
+// 2026-11-30 (offer-os legacy-replacement QA round 2, critic H3): the retired Sheet-to-App terms (a prototype 7 days
+// after the call, "pay only if you like it", the finished app three weeks later, AWS) are struck from the lines that
+// link /offers/replace-old-software, and replaced by that offer's own terms (offer.yaml D36, D37, D35; 03-copy.md).
+// ~~Where these CTAs should point is TODO(charis) (04-qa.md "## Rebuttals round 2"); D61 points them there today.~~
+// 2026-11-30, G7 site surfaces round 2: this US trade post is about something the new Greek offer does not sell, so its
+// CTA links /en/services/custom-software-development-greece instead of /offers/replace-old-software, the "What it
+// costs" link and every line describing an offer's terms (demo, payments, logins) are removed, and nothing new is
+// claimed. Old and new lines: offer-os offers/fiji-solutions--legacy-replacement/derived/site-surfaces-2026-11-30.md.
 const post: BlogPost = {
   id: 'job-shop-scheduling-work-order-quote-app',
   slug: 'job-shop-scheduling-work-order-quote-app',
@@ -23,7 +31,7 @@ const post: BlogPost = {
   metaTitle: 'Job shop scheduling and work order apps | Fiji Solutions',
   excerpt: 'A job shop sheet can hold the schedule, the work orders and the quotes. See where it breaks on the floor, and how an app built on its columns runs.',
   publishedAt: '2026-10-12',
-  updatedAt: '2026-10-29',
+  updatedAt: '2026-12-02', // G7 (offer-os smb-go-to-2026-12, 2026-11-30): retired-offer lines rewritten
   readingTime: 8, // round(bodyWords / 140); body is ~1050 words with the table, FAQ and two cta blocks, ~960 without the cta blocks (2026-10-29, D9 review: was 5 from a prose-only count)
   tags: ['Spreadsheet to app', 'Manufacturing'],
   body: [
@@ -77,20 +85,18 @@ const post: BlogPost = {
       'Each RFQ gets a record with its quote due date and a status. A won quote turns into a work order on the same screen and carries its part, rev and quantity across. The price column sits behind the owner’s login.',
     ]},
 
-    {type: 'heading', text: 'From your sheet to a prototype of your app'},
+    {type: 'heading', text: 'From your sheet to your app'},
     {type: 'paragraph', text: [
-      'Send us the column headers your shop keeps today, and we talk them through on a 30-minute call. A prototype of the app, built on those columns, reaches you 7 days after that call. You go through it on a 30-minute walkthrough. Payment comes only if you like the prototype. The finished app follows on the same terms. Every role works in a screen of its own, under a personal login, and your live jobs move across while the old sheet keeps running. You switch over once the floor trusts the app. The prototype and the finished app each have a set price, published on our offer page. You can read both, stage by stage, in ',
-      {text: 'What it costs', href: '/en/offers/sheet-to-app#s12-what-it-costs'},
-      '.',
+      'Send us the column headers your shop keeps today, and we talk them through on a 30-minute call.',
     ]},
 
     {type: 'faq', heading: 'Common questions', items: [
       {q: 'Can you turn my job shop scheduling spreadsheet into an app?', a: 'Yes. Your own column headers are the starting point, so the jobs, operations and revs in the app carry the names your shop uses today. The app runs in a web browser on a floor screen, a tablet or an office PC, and needs no install.'},
       {q: 'Everyone can see everything in our sheet, including prices. Can the app limit that?', a: 'Yes. Each person in the shop gets a login tied to a role. Operators see the jobs at their machines, and the quote prices and the customer list stay on the owner’s screen.'},
-      {q: 'We have outgrown the spreadsheet but we do not want to change how we work. What does the app do?', a: 'It takes the columns you keep now and puts each one on the screen of the person who fills it in. Your jobs pass through the same steps as today. The price is published on our offer page before any work starts, and payment comes only if you like the prototype.'},
+      {q: 'We have outgrown the spreadsheet but we do not want to change how we work. What does the app do?', a: 'It takes the columns you keep now and puts each one on the screen of the person who fills it in. Your jobs pass through the same steps as today.'},
     ]},
     {type: 'cta', heading: 'Check your shared spreadsheet first', text: '11 questions about how your team uses its sheet. The result shows what to try in Excel or Google Sheets, where they stop, and what an app built around the sheet adds. Your answers stay in your browser.', label: 'Open the spreadsheet check', href: '/en/tools/spreadsheet-check'},
-    {type: 'cta', heading: 'Job schedule or work orders outgrowing the sheet?', text: 'Book a 30-minute call. We look at your columns, talk through what you need, and you get a prototype of your app 7 days later. Pay only if you like it.', label: 'Book a 30-minute call', href: '/en/offers/sheet-to-app'},
+    {type: 'cta', heading: 'Job schedule or work orders outgrowing the sheet?', text: 'Book a 30-minute call. We look at your columns and talk through what you need.', label: 'Custom software development in Greece', href: '/en/services/custom-software-development-greece'},
   ],
 };
 

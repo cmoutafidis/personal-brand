@@ -7,7 +7,8 @@ import TrackedLink from '@/components/TrackedLink';
 import {createTranslationFunction} from '@/translations';
 import {BOOKING_CLICK_EVENT, CONTACT_FORM_EVENT, reportConversion, trackEvent} from '@/utils/gtag';
 import {sendForm} from '@/lib/formDelivery';
-import {SHEET_TO_APP_BOOKING_URL} from '@/data/offers/sheet-to-app';
+// 2026-11-30: was SHEET_TO_APP_BOOKING_URL, an alias of BOOKING_URL deleted with the retired sheet-to-app data file.
+import {BOOKING_URL} from '@/lib/booking';
 import atlas, {ATLAS_PATH, ATLAS_STEP1, ATLAS_STEP2, BUDGET_MARKERS, type AtlasQuestion} from '@/data/offers/atlas';
 import type {Language} from '@/types/language';
 
@@ -362,7 +363,7 @@ export default function AtlasApplicationForm({language}: {language: Language}) {
                 <TrackedLink
                   event={BOOKING_CLICK_EVENT}
                   params={{cta_location: 'atlas-form-not-ready', locale: language, offer_slug: OFFER_SLUG}}
-                  href={SHEET_TO_APP_BOOKING_URL}
+                  href={BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={linkClass}

@@ -40,7 +40,7 @@ const post: BlogPost = {
   excerpt: 'Η διαφήμιση δεν ανεβάζει την οργανική σου θέση και η διακοπή της δεν τη ρίχνει. Τι κάνει το καθένα, πώς δουλεύει η δημοπρασία, πότε είναι λάθος εργαλείο.',
   author: 'Χάρης Μουταφίδης',
   publishedAt: '2026-09-02',
-  updatedAt: '2026-09-02',
+  updatedAt: '2026-12-02', // G7 (offer-os smb-go-to-2026-12, 2026-11-30): retired-offer lines rewritten
   readingTime: 20,
   tags: ['Αναζήτηση', 'Ιστοσελίδες', 'E-shop'],
   hero: 'google-ads-kai-organiki-anazitisi-dyo-systimata',
@@ -293,7 +293,12 @@ const post: BlogPost = {
       [{text: 'Περιμένεις σταθερή θέση από τη διαφήμιση.', strong: true}, ' Η δημοπρασία επαναλαμβάνεται σε κάθε αναζήτηση. Η διακύμανση δεν είναι σφάλμα ρύθμισης, είναι ο μηχανισμός.'],
     ]},
 
-    { type: 'cta', heading: 'Αν θέλεις να τρέξεις διαφημίσεις χωρίς να μαντεύεις', text: 'Στήνουμε τις καμπάνιες, τις λέξεις-κλειδιά και τη σελίδα προορισμού, και σου εξηγούμε γραπτά τι ελέγχει η κάθε ρύθμιση και τι δεν ελέγχει κανείς.', label: 'Δες τι περιλαμβάνει', href: '/el/offers/website-google-ads' },
+    // 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D62; G7 site surfaces round 2): website-google-ads is retired and its URL
+    // goes to website-seo, which sets up no campaigns. ~~heading «Αν θέλεις να τρέξεις διαφημίσεις χωρίς να μαντεύεις»,
+    // text «Στήνουμε τις καμπάνιες, τις λέξεις-κλειδιά και τη σελίδα προορισμού, και σου εξηγούμε γραπτά τι ελέγχει η κάθε
+    // ρύθμιση και τι δεν ελέγχει κανείς.»~~ are now the homepage's `local.website.title` and website-seo's OFFER_BLURB
+    // line (offerLinks.ts), both approved strings; the label stays. Greek through greek-copy.
+    { type: 'cta', heading: 'Αν αυτό που χρειάζεσαι είναι η ιστοσελίδα', text: 'Η ιστοσελίδα ξαναχτισμένη ή βελτιστοποιημένη, η προώθησή της στην αναζήτηση και το Google Business Profile τακτοποιημένο, τρεις εβδομάδες από την εναρκτήρια συνάντηση.', label: 'Δες τι περιλαμβάνει', href: '/el/offers/website-seo' },
 
     { type: 'heading', text: 'Αν πουλάς προϊόντα: δύο δρόμοι από το ίδιο υλικό' },
     { type: 'paragraph', text: [

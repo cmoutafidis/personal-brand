@@ -44,25 +44,17 @@ const FAQ_FROZEN_BLOG: Record<Language, ReadonlySet<string>> = {
  * Offer slugs (as `OfferSchemaSource.slug` holds them) per locale whose graph carried a FAQPage node
  * on 2026-10-28. Eight per locale, 16 in all. /offers/atlas had no FAQ that day and is not listed.
  */
+// 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34): six of the eight entries were removed per locale with their
+// retired pages (ai-agent, ai-development-sprint, ai-prototype, sheet-to-app, software-prototype,
+// website-google-ads), which this file allows. /offers/replace-old-software is new and is NOT added (the rule above):
+// its FAQ renders as HTML only.
 const FAQ_FROZEN_OFFERS: Record<Language, ReadonlySet<string>> = {
   el: new Set([
-    'offers/ai-agent',
-    'offers/ai-development-sprint',
-    'offers/ai-prototype',
     'offers/process-automation',
-    'offers/sheet-to-app',
-    'offers/software-prototype',
-    'offers/website-google-ads',
     'offers/website-seo',
   ]),
   en: new Set([
-    'offers/ai-agent',
-    'offers/ai-development-sprint',
-    'offers/ai-prototype',
     'offers/process-automation',
-    'offers/sheet-to-app',
-    'offers/software-prototype',
-    'offers/website-google-ads',
     'offers/website-seo',
   ]),
 };

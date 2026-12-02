@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import {Language} from '@/types/language';
-import sheetToApp from '@/data/offers/sheet-to-app';
+import replaceOldSoftware from '@/data/offers/replace-old-software';
 
 // 2026-10-08 (F16, offer-os gtm/followups-and-search/PLAN.md F-D133): /portfolio carries ONE prose
 // link to the 7-Day Sheet-to-App Prototype, under the three Services cards. Charis picked "Yes, one
@@ -15,15 +15,26 @@ import sheetToApp from '@/data/offers/sheet-to-app';
 // copy is unchanged, as offer-os companies/fiji-solutions/site/03-copy-home.md, "Portfolio", asks.
 // 2026-10-28 (offer-os gtm/seo-plan-2026-10 C1, C-32): `before` was reworded in both locales to introduce the new
 // anchor (ONP-3, D-64); it read "Everything the finished app includes is on the prototype's page: ".
+// 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34, D61): sheet-to-app retired, so the one prose link goes to
+// /offers/replace-old-software. The lead and `before` described the 7-day prototype and are struck; the lead is now
+// that page's own H1, verbatim from its 03-copy.md, and the link follows it. No new sentence is written here.
+// 2026-11-30 (QA round 5, critic HS1): the lead still carried the H1 that QA round 2 withdrew (en ~~'... See it before
+// you pay a cent.'~~, el ~~«... Το βλέπεις πριν πληρώσεις οτιδήποτε.»~~: "it" read as the program, while the demo
+// fee is due before the program exists). It now carries the current H1, verbatim.
+// TODO(charis): 03-copy-home.md "Portfolio" has no row for it; write one there if it should read differently.
+// Struck: en lead 'If your week runs on one shared spreadsheet, start with a prototype of your app 7 days after the
+// audit call, and pay only if you like it.', before 'The prototype has its own page: '; el lead «Αν η δουλειά της
+// ομάδας σου τρέχει σε ένα κοινό Excel, ξεκίνα με ένα πρωτότυπο της εφαρμογής σου 7 μέρες μετά την πρώτη κλήση, και
+// πληρώνεις μόνο αν σου αρέσει.», before «Το πρωτότυπο έχει τη δική του σελίδα: ».
 const COPY: Record<Language, {lead: string; before: string; after: string}> = {
   en: {
-    lead: 'If your week runs on one shared spreadsheet, start with a prototype of your app 7 days after the audit call, and pay only if you like it.',
-    before: 'The prototype has its own page: ',
+    lead: 'Replace your old program with one of your own. See your demo before you pay a cent.',
+    before: '',
     after: '.'
   },
   el: {
-    lead: 'Αν η δουλειά της ομάδας σου τρέχει σε ένα κοινό Excel, ξεκίνα με ένα πρωτότυπο της εφαρμογής σου 7 μέρες μετά την πρώτη κλήση, και πληρώνεις μόνο αν σου αρέσει.',
-    before: 'Το πρωτότυπο έχει τη δική του σελίδα: ',
+    lead: 'Το δικό σου πρόγραμμα, αντί για το παλιό. Βλέπεις το demo σου πριν πληρώσεις οτιδήποτε.',
+    before: '',
     after: '.'
   }
 };
@@ -36,10 +47,10 @@ export default function PortfolioOfferLink({lang}: {lang: Language}) {
         <p className="text-lg text-gray-700 dark:text-gray-300">
           {c.lead} {c.before}
           <Link
-            href={`/${lang}/${sheetToApp.slug}`}
+            href={`/${lang}/${replaceOldSoftware.slug}`}
             className="font-medium text-primary-600 dark:text-primary-400 underline underline-offset-4 hover:no-underline"
           >
-            {sheetToApp.copy[lang].eyebrow}
+            {replaceOldSoftware.copy[lang].eyebrow}
           </Link>
           {c.after}
         </p>

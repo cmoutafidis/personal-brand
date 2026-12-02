@@ -64,26 +64,28 @@ export const HOME: Record<Language, HomeCopy> = {
     start: {
       heading: 'Ways to start',
       line: 'Each one has its own page, with what it includes and how it runs.',
+      // 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D61): the row is the new entry offer, process automation and
+      // website + SEO. The five earlier cards (sheet-to-app, software-prototype, ai-prototype, ai-development-sprint,
+      // website-google-ads) left with their offers (D34); their strings are in git history and in 03-copy-home.md.
+      // No new sentence is written here: the new offer's card is its name (offer.yaml offer.name) and its S19
+      // heading (its 03-copy.md); the other two are the "What we build" card titles (services.ts) and their
+      // OFFER_BLURB lines (offerLinks.ts), all already approved strings. TODO(charis): 03-copy-home.md has no row
+      // for these three cards yet; write them there if they should read differently.
       cards: {
-        'offers/sheet-to-app': {
-          heading: '7-day sheet-to-app prototype',
-          line: 'A prototype of your app, made from the spreadsheet your team runs on, 7 days after the call.',
+        'offers/replace-old-software': {
+          // 2026-11-30 (offer-os SMB plan D78): the offer's English name, offer.yaml offer.name.en
+          // (~~'Version 1: The Replacement Build'~~).
+          heading: 'Your own program, in place of the old one',
+          // 2026-11-30 (D65): ~~'... live within about a month of the build starting.'~~ now the S19 heading verbatim.
+          line: 'Your own program in place of the old one, and our commitment: the first version live within 1 month of the build starting.',
         },
-        'offers/software-prototype': {
-          heading: 'Custom software prototype',
-          line: 'A working prototype of your software, two weeks from the kickoff workshop.',
+        'offers/process-automation': {
+          heading: 'Process automation',
+          line: 'One process you name, mapped, automated and handed over working, two weeks from the kickoff workshop.',
         },
-        'offers/ai-prototype': {
-          heading: 'AI prototype',
-          line: 'An AI proof of concept on one use case, working two weeks from the kickoff workshop.',
-        },
-        'offers/ai-development-sprint': {
-          heading: 'AI development sprint',
-          line: 'Your next release, working 15 days after the kickoff workshop.',
-        },
-        'offers/website-google-ads': {
-          heading: 'Website and Google Ads',
-          line: 'Your website and your Google Ads campaign, live together, three weeks from the kickoff workshop.',
+        'offers/website-seo': {
+          heading: 'Websites',
+          line: 'The site rebuilt or optimised, the SEO done and the Google Business Profile sorted, three weeks from the kickoff workshop.',
         },
       },
     },
@@ -118,7 +120,7 @@ export const HOME: Record<Language, HomeCopy> = {
         {
           id: 'poios-echei-ton-kodika',
           q: 'Who owns the code, the data and the accounts at the end?',
-          a: 'We put it in writing with you before the build starts: who owns the code, the data and the accounts. Some offers set their terms on their own page; the 7-day sheet-to-app prototype, for one, hands over the source code once the finished app is paid.',
+          a: 'We put it in writing with you before the build starts: who owns the code, the data and the accounts. Some offers set their terms on their own page. When we build your own program in place of the old one: once the full price is paid, all the source code is yours, at no extra charge.',
         },
       ],
     },
@@ -161,26 +163,20 @@ export const HOME: Record<Language, HomeCopy> = {
     start: {
       heading: 'Τρόποι να ξεκινήσεις',
       line: 'Ο καθένας έχει τη δική του σελίδα, με όσα περιλαμβάνει και πώς προχωράει.',
+      // 2026-11-30 (D61): as in the English cards above; the same sources, in Greek.
       cards: {
-        'offers/sheet-to-app': {
-          heading: 'Πρωτότυπο εφαρμογής από Excel σε 7 μέρες',
-          line: 'Ένα πρωτότυπο της εφαρμογής σου, φτιαγμένο από το Excel με το οποίο δουλεύει η ομάδα σου, 7 μέρες μετά την κλήση.',
+        'offers/replace-old-software': {
+          heading: 'Το δικό σου πρόγραμμα, αντί για το παλιό',
+          // 2026-11-30 (D65): ~~«... σε λειτουργία μέσα σε περίπου έναν μήνα ...»~~ now the S19 heading verbatim.
+          line: 'Ένα δικό σου πρόγραμμα στη θέση του παλιού. Δεσμευόμαστε ότι η πρώτη έκδοση μπαίνει σε λειτουργία μέσα σε 1 μήνα από την έναρξη της κατασκευής.',
         },
-        'offers/software-prototype': {
-          heading: 'Πρωτότυπο λογισμικού',
-          line: 'Ένα λειτουργικό πρωτότυπο του λογισμικού σου, δύο εβδομάδες μετά την εναρκτήρια συνάντηση.',
+        'offers/process-automation': {
+          heading: 'Αυτοματοποίηση διαδικασιών',
+          line: 'Μία διαδικασία που τη διαλέγεις εσύ: χαρτογραφημένη, αυτοματοποιημένη και παραδομένη να δουλεύει, δύο εβδομάδες από την εναρκτήρια συνάντηση.',
         },
-        'offers/ai-prototype': {
-          heading: 'Πρωτότυπο AI',
-          line: 'Ένα πρωτότυπο AI για μία περίπτωση χρήσης, σε λειτουργία δύο εβδομάδες μετά την εναρκτήρια συνάντηση.',
-        },
-        'offers/ai-development-sprint': {
-          heading: 'Κύκλος ανάπτυξης λογισμικού με AI',
-          line: 'Η επόμενη έκδοση του λογισμικού σου, έτοιμη 15 ημέρες μετά την εναρκτήρια συνάντηση.',
-        },
-        'offers/website-google-ads': {
-          heading: 'Ιστοσελίδα και Google Ads',
-          line: 'Η ιστοσελίδα σου και η καμπάνια σου στο Google Ads, στον αέρα μαζί, τρεις εβδομάδες μετά την εναρκτήρια συνάντηση.',
+        'offers/website-seo': {
+          heading: 'Ιστοσελίδες',
+          line: 'Η ιστοσελίδα ξαναχτισμένη ή βελτιστοποιημένη, η προώθησή της στην αναζήτηση και το Google Business Profile τακτοποιημένο, τρεις εβδομάδες από την εναρκτήρια συνάντηση.',
         },
       },
     },
@@ -215,7 +211,7 @@ export const HOME: Record<Language, HomeCopy> = {
         {
           id: 'poios-echei-ton-kodika',
           q: 'Ποιος έχει στο τέλος τον κώδικα, τα δεδομένα και τους λογαριασμούς;',
-          a: 'Το γράφουμε μαζί σου πριν ξεκινήσει η υλοποίηση: σε ποιον ανήκουν ο κώδικας, τα δεδομένα και οι λογαριασμοί. Μερικοί τρόποι συνεργασίας έχουν τους όρους τους στη δική τους σελίδα· στο πρωτότυπο εφαρμογής από Excel σε 7 μέρες, για παράδειγμα, παίρνεις τον πηγαίο κώδικα μόλις πληρωθεί η τελική εφαρμογή.',
+          a: 'Το γράφουμε μαζί σου πριν ξεκινήσει η υλοποίηση: σε ποιον ανήκουν ο κώδικας, τα δεδομένα και οι λογαριασμοί. Μερικοί τρόποι συνεργασίας έχουν τους όρους τους στη δική τους σελίδα. Όταν φτιάχνουμε ένα δικό σου πρόγραμμα στη θέση του παλιού: μόλις πληρώσεις όλο το ποσό, όλος ο κώδικας είναι δικός σου, χωρίς επιπλέον χρέωση.',
         },
       ],
     },

@@ -523,7 +523,7 @@ const atlas: AtlasOffer = {
       successReady: 'Thank you, we have received your application.',
       successNotReady:
         'Thank you, we have received your application. If Atlas is a step too far today, start with one spreadsheet:',
-      successNotReadyLink: 'Book a free 30-minute Sheet-to-App call'
+      successNotReadyLink: 'Book a free 30-minute call'
     },
     el: {
       // offer.yaml seo.title.el and seo.description.el, verbatim. The brand is Latin "Atlas" (AT-D25,
@@ -663,7 +663,7 @@ const atlas: AtlasOffer = {
       successReady: 'Ευχαριστούμε, λάβαμε την αίτησή σου.',
       successNotReady:
         'Ευχαριστούμε, λάβαμε την αίτησή σου. Αν το Atlas είναι μεγάλο βήμα για τώρα, ξεκίνα από ένα Excel:',
-      successNotReadyLink: 'Κλείσε την πρώτη κλήση των 30 λεπτών για το Sheet-to-App, δωρεάν'
+      successNotReadyLink: 'Κλείσε μια δωρεάν κλήση 30 λεπτών'
     }
   }
 };

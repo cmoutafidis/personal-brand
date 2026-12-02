@@ -90,7 +90,13 @@ export const SERVICES: readonly Service[] = [
   },
   {
     key: 'ai-agents',
-    offerHref: 'offers/ai-agent',
+    // ~~offerHref: 'offers/ai-agent'~~ 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34, D61): ai-agent retired.
+    // ~~offerHref: 'offers/replace-old-software'~~ (same day, G7 site surfaces round 2): the new offer does not sell
+    // AI agents, so the card links the custom software service page. ~~where AI agent work is described~~ (struck
+    // 2026-11-30, QA round 5 critic F9: the en service page has 0 occurrences of "agent"; whether Fiji still sells AI
+    // agent work, and so where this card should point, is an open question for Charis). The card's
+    // own title and line are unchanged (offer-os companies/fiji-solutions/site/03-copy-home.md).
+    serviceHref: servicePage('custom-software-development-greece'),
     schemaName: 'AI Agent Development',
     copy: {
       en: {
@@ -110,11 +116,11 @@ export const SERVICES: readonly Service[] = [
     copy: {
       en: {
         title: 'Websites',
-        line: 'Websites built to be found in search, and Google Ads campaigns that send people to them.',
+        line: 'Websites built to be found in search.',
       },
       el: {
         title: 'Ιστοσελίδες',
-        line: 'Ιστοσελίδες φτιαγμένες για να βρίσκονται στην αναζήτηση, και καμπάνιες στο Google Ads που στέλνουν κόσμο σε αυτές.',
+        line: 'Ιστοσελίδες φτιαγμένες για να βρίσκονται στην αναζήτηση.',
       },
     },
   },

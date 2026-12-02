@@ -91,6 +91,8 @@ const Navbar: React.FC = () => {
   // No menu and no language switch. 2026-11-06: the logo links to the page's home, as on every other
   // page; visitors reported clicking it and nothing happening. The locale comes from the path, since
   // every landing path starts with /en or /el.
+  // 2026-11-30 (offer-os legacy-replacement QA round 2): the logo link and the theme toggle are 44 px tall (were 32
+  // and 36), the 375px tap-target floor.
   if (isLandingPath(pathname)) {
     const landingHome = pathname?.startsWith('/el') ? '/el' : '/en';
     return (
@@ -102,7 +104,7 @@ const Navbar: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-          <Link href={landingHome} className="flex items-center space-x-2">
+          <Link href={landingHome} className="flex min-h-[44px] items-center space-x-2">
             <img
               src="/fiji-solutions-logo.webp"
               alt=""
@@ -117,7 +119,7 @@ const Navbar: React.FC = () => {
           </Link>
           <button
             onClick={toggleDarkMode}
-            className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+            className="p-3 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
             aria-label="Toggle Dark Mode"
           >
             {darkMode ? (
