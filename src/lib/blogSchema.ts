@@ -2,9 +2,10 @@ import type {Metadata} from 'next';
 import {BLOG_AUTHOR, PERSON_REF, ORGANISATION_ID} from '@/lib/person';
 import type {Language} from '@/types/language';
 import {defaultOgImage, LOGO_IMAGE_OBJECT} from '@/lib/alternates';
-import type {BlogFaqBlock, BlogPost, BlogSourcesBlock} from '@/types/blog';
+import type {BlogFaqBlock, BlogPost, BlogSourcesBlock, BlogVideoBlock} from '@/types/blog';
 import {blogFaqPageAllowed} from '@/lib/faqFreeze';
 import {blogFigure, figureCard, figureImage} from '@/lib/blogFigures';
+import {youtubeEmbedUrl, youtubeThumbnailUrl} from '@/lib/youtube';
 
 // Metadata and JSON-LD for blog posts, derived from the post object the page renders.
 //
@@ -74,6 +75,7 @@ export function blogPostSchema(post: BlogPost, lang: Language) {
   const url = blogPostUrl(post.slug, lang);
   const faq = post.body.find((b): b is BlogFaqBlock => b.type === 'faq');
   const sources = post.body.find((b): b is BlogSourcesBlock => b.type === 'sources');
+  const video = post.body.find((b): b is BlogVideoBlock => b.type === 'video');
   // `@id` added and `url` de-localised 2026-09-02: this was a fresh inline Organization on every
   // one of the fourteen articles, declaring `url: …/el` and competing with the real `#organisation`
   // node in RootShell rather than referencing it. `name`, `url` and `logo` stay because Google reads
@@ -119,6 +121,21 @@ export function blogPostSchema(post: BlogPost, lang: Language) {
         ...(post.hero ? [figureImage(post.hero)] : []),
         ...post.body.flatMap((b) => (b.type === 'figure' ? [figureImage(b.figure)] : [])),
       ],
+      // social-media-content G8 (weekly-article.md WA6): the week's long video, when the post shows one. Its date is
+      // the post's, the day it appeared here; no contentUrl, since the file itself is YouTube's to serve. A crawler
+      // reading the thumbnail URL is fine: the page itself never loads it before a click (BlogVideo.tsx).
+      ...(video
+        ? {
+          video: {
+            '@type': 'VideoObject',
+            name: video.title,
+            description: post.excerpt,
+            thumbnailUrl: youtubeThumbnailUrl(video.youtubeId),
+            uploadDate: post.publishedAt,
+            embedUrl: youtubeEmbedUrl(video.youtubeId),
+          },
+        }
+        : {}),
       ...(sources
         ? {citation: sources.items.map((s) => ({'@type': 'CreativeWork', name: s.label, url: s.url}))}
         : {}),

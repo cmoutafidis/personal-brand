@@ -272,7 +272,14 @@ BLOCK_KEYS = {
     'sources': ({'type', 'heading', 'items'}, set()),
     'cta': ({'type', 'heading', 'text', 'label', 'href'}, set()),
     'figure': ({'type', 'figure'}, set()),
+    'video': ({'type', 'youtubeId', 'title'}, {'label'}),
 }
+
+# 2026-12-10 (social-media-content G8, references/weekly-article.md WA6): the weekly article may show its long
+# video. The block carries a YouTube id, never a URL, so no host is involved: the site builds the
+# youtube-nocookie.com embed from the id, and an id that is exactly the 11 characters YouTube uses cannot carry a
+# path, a query or a second host.
+YOUTUBE_ID = re.compile(r'[A-Za-z0-9_-]{11}')
 
 # 2026-10-30 (offer-os gtm/seo-plan-2026-10 D10): a figure block, and Fiji's post-level `hero`, name a diagram by
 # id. The id must be in src/data/blog-figures.json, which a loop branch cannot change (the seo-gates allowlist),
@@ -341,6 +348,12 @@ def check_block(b, where, hosts):
         check_link(b['href'], where, hosts)
     elif t == 'figure':
         check_figure(b['figure'], where)
+    elif t == 'video':
+        if not isinstance(b['youtubeId'], str) or not YOUTUBE_ID.fullmatch(b['youtubeId']):
+            raise Bad(f'{where}: youtubeId {b["youtubeId"]!r} is not 11 characters of A-Z, a-z, 0-9, _ and -')
+        for k in ('title', 'label'):
+            if k in b:
+                check_string(b[k], where)
 
 
 def check_post(p, hosts, where='post'):
@@ -898,6 +911,15 @@ def selftest():
     expect('figure block', fp(GOOD_POST.replace("{type: 'list'", fig, 1)), False)
     expect('figure not in the list', fp(GOOD_POST.replace("{type: 'list'", fig.replace('a-diagram', 'b-diagram'), 1)), True)
     expect('figure extra key', fp(GOOD_POST.replace("{type: 'list'", fig.replace("'a-diagram'}", "'a-diagram', src: '/x.webp'}"), 1)), True)
+    vid = "{type: 'video', youtubeId: 'dQw4w9WgXcQ', title: 'The video', label: 'In English'}, {type: 'list'"
+    expect('video block', fp(GOOD_POST.replace("{type: 'list'", vid, 1)), False)
+    expect('video without label', fp(GOOD_POST.replace("{type: 'list'", vid.replace(", label: 'In English'", ''), 1)), False)
+    expect('video bad id', fp(GOOD_POST.replace("{type: 'list'", vid.replace('dQw4w9WgXcQ', 'dQw4w9WgXc?'), 1)), True)
+    expect('video short id', fp(GOOD_POST.replace("{type: 'list'", vid.replace('dQw4w9WgXcQ', 'dQw4w9WgXc'), 1)), True)
+    expect('video url as id', fp(GOOD_POST.replace("{type: 'list'", vid.replace('dQw4w9WgXcQ', 'https://youtu.be/dQw4w9WgXcQ'), 1)), True)
+    expect('video extra key', fp(GOOD_POST.replace("{type: 'list'", vid.replace("title: 'The video'", "title: 'The video', src: 'https://x'"), 1)), True)
+    expect('video missing title', fp(GOOD_POST.replace("{type: 'list'", vid.replace("title: 'The video', ", ''), 1)), True)
+    expect('video script in label', fp(GOOD_POST.replace("{type: 'list'", vid.replace('In English', '</script>'), 1)), True)
     expect('hero', fp(GOOD_POST.replace("tags: ['Tag'],", "tags: ['Tag'], hero: 'a-diagram',")), False)
     expect('hero not in the list', fp(GOOD_POST.replace("tags: ['Tag'],", "tags: ['Tag'], hero: 'b-diagram',")), True)
     expect('soft hyphen', fp(GOOD_POST.replace('A title', 'A ti\u00adtle')), True)
