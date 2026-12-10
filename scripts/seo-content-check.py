@@ -20,6 +20,8 @@ from the post, so a string holding `</script>` could leave the tag. The S04 revi
     an entry that differs from every entry on main is a changed post and must be a literal; no entry of
     main may disappear except one replaced by a changed entry with the same `id`.
     public/sitemap.xml may only gain `<url>` blocks for blog paths and change `<lastmod>` lines.
+  Both: a changed post keeps every `video` block (by youtubeId) its version on main carries, so a refresh can
+    never drop the week's long video and its VideoObject from a live article (2026-12-10, social-media-content G8).
 
 A literal is an object, array, single or double quoted string, number, true, false or null: no identifier,
 call, template, spread, computed key or regex. Every post is then held to the BlogPost shape of
@@ -272,7 +274,7 @@ BLOCK_KEYS = {
     'sources': ({'type', 'heading', 'items'}, set()),
     'cta': ({'type', 'heading', 'text', 'label', 'href'}, set()),
     'figure': ({'type', 'figure'}, set()),
-    'video': ({'type', 'youtubeId', 'title'}, {'label'}),
+    'video': ({'type', 'youtubeId', 'title'}, {'label', 'uploadDate'}),
 }
 
 # 2026-12-10 (social-media-content G8, references/weekly-article.md WA6): the weekly article may show its long
@@ -280,6 +282,23 @@ BLOCK_KEYS = {
 # youtube-nocookie.com embed from the id, and an id that is exactly the 11 characters YouTube uses cannot carry a
 # path, a query or a second host.
 YOUTUBE_ID = re.compile(r'[A-Za-z0-9_-]{11}')
+# `uploadDate` is the day, or the moment, the video went public on YouTube (the publisher reads it from the long
+# video's schedule marker), for the VideoObject; without it the site falls back to the post's publishedAt. A date,
+# or an ISO 8601 date-time with seconds optional and a Z or +hh:mm offset.
+UPLOAD_DATE = re.compile(r'\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2}))?')
+# A video block's id as it appears in a post's source on the base. Only the video block has a youtubeId key.
+YOUTUBE_ID_IN_SRC = re.compile(r"""\byoutubeId\s*:\s*['"]([A-Za-z0-9_-]{11})['"]""")
+
+
+def check_keeps_videos(base_src, post, where):
+    """A refresh (a changed post that exists on the base) keeps every video block of the base version. The SEO
+    loop rewrites a post's body from its model's answer, and a weekly article's video would otherwise vanish."""
+    if base_src is None or not isinstance(post, dict) or not isinstance(post.get('body'), list):
+        return
+    have = {b.get('youtubeId') for b in post['body'] if isinstance(b, dict) and b.get('type') == 'video'}
+    gone = [v for v in YOUTUBE_ID_IN_SRC.findall(base_src) if v not in have]
+    if gone:
+        raise Bad(f'{where}: drops the video block {gone} that the post carries on the base; a refresh keeps it')
 
 # 2026-10-30 (offer-os gtm/seo-plan-2026-10 D10): a figure block, and Fiji's post-level `hero`, name a diagram by
 # id. The id must be in src/data/blog-figures.json, which a loop branch cannot change (the seo-gates allowlist),
@@ -354,6 +373,8 @@ def check_block(b, where, hosts):
         for k in ('title', 'label'):
             if k in b:
                 check_string(b[k], where)
+        if 'uploadDate' in b and (not isinstance(b['uploadDate'], str) or not UPLOAD_DATE.fullmatch(b['uploadDate'])):
+            raise Bad(f'{where}: uploadDate {b["uploadDate"]!r} is no ISO 8601 date or date-time with an offset')
 
 
 def check_post(p, hosts, where='post'):
@@ -506,6 +527,7 @@ def peak_index(base, head, hosts):
     for loc in bl:
         base_lits = {e[1].strip() for e in bl[loc]}
         base_ids = [entry_id(e[1]) for e in bl[loc]]
+        base_by_id = {entry_id(e[1]): e[1] for e in bl[loc]}
         head_ids = []
         for full, lit, _ in hl[loc]:
             if lit.strip() in base_lits:
@@ -513,6 +535,7 @@ def peak_index(base, head, hosts):
                 continue
             post = literal(lit)
             check_post(post, hosts, f'blogData.{loc}[{post.get("id") if isinstance(post, dict) else "?"}]')
+            check_keeps_videos(base_by_id.get(post['id']), post, f'blogData.{loc}[{post["id"]}]')
             changed.append((loc, post))
             head_ids.append(post['id'])
         if len(set(head_ids)) != len(head_ids):
@@ -744,7 +767,9 @@ def check_change(path, base_text, head_text, hosts, layout):
         raise Bad(f'{path}: a loop branch never deletes a file')
     if layout == 'fiji':
         if re.fullmatch(r'src/data/blog/[a-z0-9]+(?:-[a-z0-9]+)*\.ts', path):
-            return ('post', fiji_post_file(head_text, path, hosts))
+            post = fiji_post_file(head_text, path, hosts)
+            check_keeps_videos(base_text, post, path)
+            return ('post', post)
         if path == 'src/data/blogs.ts':
             if base_text is None:
                 raise Bad(f'{path}: missing on the base')
@@ -920,6 +945,18 @@ def selftest():
     expect('video extra key', fp(GOOD_POST.replace("{type: 'list'", vid.replace("title: 'The video'", "title: 'The video', src: 'https://x'"), 1)), True)
     expect('video missing title', fp(GOOD_POST.replace("{type: 'list'", vid.replace("title: 'The video', ", ''), 1)), True)
     expect('video script in label', fp(GOOD_POST.replace("{type: 'list'", vid.replace('In English', '</script>'), 1)), True)
+    vd = vid.replace("label: 'In English'", "label: 'In English', uploadDate: '2026-12-15T11:00:00+01:00'")
+    expect('video uploadDate', fp(GOOD_POST.replace("{type: 'list'", vd, 1)), False)
+    expect('video uploadDate Z', fp(GOOD_POST.replace("{type: 'list'", vd.replace('+01:00', 'Z'), 1)), False)
+    expect('video uploadDate day', fp(GOOD_POST.replace("{type: 'list'", vd.replace('T11:00:00+01:00', ''), 1)), False)
+    expect('video uploadDate no offset', fp(GOOD_POST.replace("{type: 'list'", vd.replace('+01:00', ''), 1)), True)
+    expect('video uploadDate words', fp(GOOD_POST.replace("{type: 'list'", vd.replace('2026-12-15T11:00:00+01:00', 'Tuesday'), 1)), True)
+    expect('video uploadDate number', fp(GOOD_POST.replace("{type: 'list'", vd.replace("'2026-12-15T11:00:00+01:00'", '20261215'), 1)), True)
+    with_vid = fiji_file(GOOD_POST.replace("{type: 'list'", vid, 1))
+    expect('fiji refresh keeps video', lambda: check_change('src/data/blog/a-post.ts', with_vid, with_vid.replace('A title', 'A new title'), HOSTS, 'fiji'), False)
+    expect('fiji refresh drops video', lambda: check_change('src/data/blog/a-post.ts', with_vid, fiji_file(), HOSTS, 'fiji'), True)
+    expect('fiji refresh swaps video', lambda: check_change('src/data/blog/a-post.ts', with_vid, with_vid.replace('dQw4w9WgXcQ', 'AbCdEfGh_-1'), HOSTS, 'fiji'), True)
+    expect('fiji new post with video', lambda: check_change('src/data/blog/a-post.ts', None, with_vid, HOSTS, 'fiji'), False)
     expect('hero', fp(GOOD_POST.replace("tags: ['Tag'],", "tags: ['Tag'], hero: 'a-diagram',")), False)
     expect('hero not in the list', fp(GOOD_POST.replace("tags: ['Tag'],", "tags: ['Tag'], hero: 'b-diagram',")), True)
     expect('soft hyphen', fp(GOOD_POST.replace('A title', 'A ti\u00adtle')), True)
@@ -950,6 +987,13 @@ def selftest():
     expect('peak entry lost', lambda: peak_index(PEAK_BASE, PEAK_BASE.replace(PEAK_BASE[PEAK_BASE.index('    {'):PEAK_BASE.index('  ],')], ''), HOSTS), True)
     dup = PEAK_BASE.replace('  ],\n  en: [', new_entry.replace("'a-post'", "'old-post'") + '  ],\n  en: [')
     expect('peak duplicate id', lambda: peak_index(PEAK_BASE, dup, HOSTS), True)
+    peak_vid = PEAK_BASE.replace("body: [{ type: 'paragraph', text: [{ text: 'x', href: ANN }] }],",
+                                 "body: [{ type: 'paragraph', text: [{ text: 'x', href: ANN }] }, { type: 'video', youtubeId: 'dQw4w9WgXcQ', title: 'V' }],")
+    if peak_vid == PEAK_BASE:
+        fails.append('peak video fixture did not apply')
+    peak_vid_refresh = peak_vid.replace("href: ANN", "href: 'https://docs.example.org/ann'").replace("'Alt'", "'Alt neu'")
+    expect('peak refresh keeps video', lambda: peak_index(peak_vid, peak_vid_refresh, HOSTS), False)
+    expect('peak refresh drops video', lambda: peak_index(peak_vid, peak_vid_refresh.replace(", { type: 'video', youtubeId: 'dQw4w9WgXcQ', title: 'V' }", ''), HOSTS), True)
 
     sm_ok = SITEMAP_BASE.replace('</urlset>', """  <url>
     <loc>https://www.peakcodeconsulting.ch/en/blog/a-post</loc>

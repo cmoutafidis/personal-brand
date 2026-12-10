@@ -25,8 +25,9 @@ export interface BlogCtaBlock {type: 'cta'; heading: string; text: string; label
 export interface BlogFigureBlock {type: 'figure'; figure: string}
 /** The week's long video (social-media-content G8, weekly-article.md WA6), by its 11 character YouTube id, never a URL.
  *  Rendered as a click-to-load youtube-nocookie.com embed that makes no YouTube request before the click, and
- *  emitted as the Article's VideoObject. `title` is the video's own title; `label` is one optional line under it. */
-export interface BlogVideoBlock {type: 'video'; youtubeId: string; title: string; label?: string}
+ *  emitted as the Article's VideoObject. `title` is the video's own title; `label` is one optional line under it.
+ *  `uploadDate` is when the video went public on YouTube (ISO 8601), for the VideoObject; publishedAt when absent. */
+export interface BlogVideoBlock {type: 'video'; youtubeId: string; title: string; label?: string; uploadDate?: string}
 
 export type BlogBlock =
   | BlogHeadingBlock | BlogSubheadingBlock | BlogParagraphBlock | BlogListBlock

@@ -31,7 +31,7 @@ const CONTENT: Record<Language, {
 }> = {
   en: {
     title: 'Privacy Policy',
-    updated: 'Last updated: 8 October 2026',
+    updated: 'Last updated: 10 December 2026',
     intro:
       'This policy covers www.fijisolutions.net. It describes what the website collects, why, who it is shared with, and what you can require us to do about it.',
     blocks: [
@@ -56,6 +56,15 @@ const CONTENT: Record<Language, {
           'Do not put confidential information into either. Use the contact form or email instead.',
         ],
       },
+      // Added 2026-12-10 (social-media-content G8, weekly-article.md WA6): the click-to-load video block of a blog
+      // post (BlogVideo.tsx). scripts/privacy-embeds.py fails while a locale leaves it out.
+      {
+        h: 'What happens if you play a video in an article',
+        p: [
+          'Some blog articles show a YouTube video. Until you click play, the page loads nothing from YouTube or Google. Your click loads the player from youtube-nocookie.com, YouTube\'s privacy-enhanced mode. From then on YouTube receives your IP address and technical details of your browser, and the player may store data in your browser, for example in local storage. Google Ireland Limited is responsible for that processing, and data may be transferred to Google LLC in the United States.',
+          'The legal basis is your consent, given by clicking play, Article 6(1)(a) GDPR. If you do not click, nothing is sent.',
+        ],
+      },
       {
         h: 'Cookies and tracking',
         p: [
@@ -69,7 +78,7 @@ const CONTENT: Record<Language, {
         h: 'Who else sees your data',
         p: [
           'Form submissions are transmitted to and stored by Amazon Web Services on infrastructure located in the United States. This is a transfer outside the European Economic Area, made under the European Commission\'s Standard Contractual Clauses.',
-          'If you book a call, Calendly receives the name and email you give it. If you accept cookies, Google (for Google Analytics and Google Ads) and Leadsy receive the data described above.',
+          'If you book a call, Calendly receives the name and email you give it. If you accept cookies, Google (for Google Analytics and Google Ads) and Leadsy receive the data described above. If you play a video in an article, Google (for YouTube) receives the data described above.',
           'We do not sell your data, and we do not share it with anyone who is not listed here.',
         ],
       },
@@ -111,7 +120,7 @@ const CONTENT: Record<Language, {
   },
   el: {
     title: 'Πολιτική Απορρήτου',
-    updated: 'Τελευταία ενημέρωση: 8 Οκτωβρίου 2026',
+    updated: 'Τελευταία ενημέρωση: 10 Δεκεμβρίου 2026',
     intro:
       'Η πολιτική αυτή αφορά το www.fijisolutions.net. Περιγράφει τι συλλέγει ο ιστότοπος, γιατί, με ποιους μοιράζεται και τι μπορείς να μας ζητήσεις να κάνουμε.',
     blocks: [
@@ -137,6 +146,13 @@ const CONTENT: Record<Language, {
         ],
       },
       {
+        h: 'Τι γίνεται αν παίξεις ένα βίντεο σε άρθρο',
+        p: [
+          'Κάποια άρθρα του blog δείχνουν ένα βίντεο από το YouTube. Μέχρι να πατήσεις αναπαραγωγή, η σελίδα δεν φορτώνει τίποτα από το YouTube ή τη Google. Το κλικ σου φορτώνει τον player από το youtube-nocookie.com, τη λειτουργία ενισχυμένου απορρήτου του YouTube. Από εκεί και πέρα το YouTube παίρνει τη διεύθυνση IP σου και τεχνικά στοιχεία του browser σου, και ο player μπορεί να αποθηκεύσει δεδομένα στον browser σου, για παράδειγμα στον τοπικό χώρο αποθήκευσης. Υπεύθυνη για αυτή την επεξεργασία είναι η Google Ireland Limited, και δεδομένα μπορεί να διαβιβαστούν στη Google LLC στις Ηνωμένες Πολιτείες.',
+          'Νομική βάση είναι η συγκατάθεσή σου, που τη δίνεις όταν πατάς αναπαραγωγή, άρθρο 6 παρ. 1 στοιχ. α΄ ΓΚΠΔ. Αν δεν πατήσεις, δεν στέλνεται τίποτα.',
+        ],
+      },
+      {
         h: 'Cookies και παρακολούθηση',
         p: [
           'Κανένα cookie ανάλυσης ή διαφήμισης δεν φορτώνει πριν το αποδεχτείς. Πριν επιλέξεις, ο ιστότοπος δεν βάζει κανένα και δεν κάνει κανένα αίτημα προς το Google Analytics, το Google Ads ή τη Leadsy. Ο βοηθός συνομιλίας και φωνής που περιγράφεται παραπάνω είναι ξεχωριστό, ορατό χαρακτηριστικό και φορτώνει ανεξάρτητα. Δεν είναι ανάλυση και δεν βάζει διαφημιστικό cookie.',
@@ -149,7 +165,7 @@ const CONTENT: Record<Language, {
         h: 'Ποιοι άλλοι βλέπουν τα δεδομένα σου',
         p: [
           'Οι υποβολές των φορμών μεταφέρονται και αποθηκεύονται στην Amazon Web Services, σε υποδομή στις Ηνωμένες Πολιτείες. Πρόκειται για διαβίβαση εκτός Ευρωπαϊκού Οικονομικού Χώρου, που γίνεται βάσει των Τυποποιημένων Συμβατικών Ρητρών της Ευρωπαϊκής Επιτροπής.',
-          'Αν κλείσεις ραντεβού, η Calendly λαμβάνει το όνομα και το email που δίνεις. Αν αποδεχτείς τα cookies, η Google (για το Google Analytics και το Google Ads) και η Leadsy λαμβάνουν όσα περιγράφονται παραπάνω.',
+          'Αν κλείσεις ραντεβού, η Calendly λαμβάνει το όνομα και το email που δίνεις. Αν αποδεχτείς τα cookies, η Google (για το Google Analytics και το Google Ads) και η Leadsy λαμβάνουν όσα περιγράφονται παραπάνω. Αν παίξεις ένα βίντεο σε άρθρο, η Google (για το YouTube) λαμβάνει όσα περιγράφονται παραπάνω.',
           'Δεν πουλάμε τα δεδομένα σου και δεν τα μοιραζόμαστε με κανέναν που δεν αναφέρεται εδώ.',
         ],
       },

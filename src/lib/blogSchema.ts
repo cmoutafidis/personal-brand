@@ -122,8 +122,9 @@ export function blogPostSchema(post: BlogPost, lang: Language) {
         ...post.body.flatMap((b) => (b.type === 'figure' ? [figureImage(b.figure)] : [])),
       ],
       // social-media-content G8 (weekly-article.md WA6): the week's long video, when the post shows one. Its date is
-      // the post's, the day it appeared here; no contentUrl, since the file itself is YouTube's to serve. A crawler
-      // reading the thumbnail URL is fine: the page itself never loads it before a click (BlogVideo.tsx).
+      // the video's own YouTube publish time when the block carries it, else the post's; no contentUrl, since the
+      // file itself is YouTube's to serve. A crawler reading the thumbnail URL is fine: the page itself never loads
+      // it before a click (BlogVideo.tsx).
       ...(video
         ? {
           video: {
@@ -131,7 +132,7 @@ export function blogPostSchema(post: BlogPost, lang: Language) {
             name: video.title,
             description: post.excerpt,
             thumbnailUrl: youtubeThumbnailUrl(video.youtubeId),
-            uploadDate: post.publishedAt,
+            uploadDate: video.uploadDate ?? post.publishedAt,
             embedUrl: youtubeEmbedUrl(video.youtubeId),
           },
         }
