@@ -31,7 +31,7 @@ const CONTENT: Record<Language, {
 }> = {
   en: {
     title: 'Privacy Policy',
-    updated: 'Last updated: 10 December 2026',
+    updated: 'Last updated: 11 December 2026',
     intro:
       'This policy covers www.fijisolutions.net. It describes what the website collects, why, who it is shared with, and what you can require us to do about it.',
     blocks: [
@@ -120,7 +120,7 @@ const CONTENT: Record<Language, {
   },
   el: {
     title: 'Πολιτική Απορρήτου',
-    updated: 'Τελευταία ενημέρωση: 10 Δεκεμβρίου 2026',
+    updated: 'Τελευταία ενημέρωση: 11 Δεκεμβρίου 2026',
     intro:
       'Η πολιτική αυτή αφορά το www.fijisolutions.net. Περιγράφει τι συλλέγει ο ιστότοπος, γιατί, με ποιους μοιράζεται και τι μπορείς να μας ζητήσεις να κάνουμε.',
     blocks: [

@@ -80,7 +80,7 @@ export const ROUTES: { path: string; priority: number; changeFrequency: Metadata
   {path: '/projects', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-10-26'},
   ...LIVE_PROJECTS.map((p) => ({path: `/projects/${p.slug}`, priority: 0.6, changeFrequency: 'monthly' as const, lastmod: p.lastmod})),
   {path: '/contact', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-10-23'},
-  {path: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly', lastmod: '2026-10-08'},
+  {path: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly', lastmod: '2026-12-11'},
   {path: '/legal', priority: 0.3, changeFrequency: 'yearly', lastmod: '2026-08-15'},
 ];
 
