@@ -60,6 +60,7 @@ import onePersonKnowsEverythingBusinessContinuity from './blog/one-person-knows-
 import aiAgentPouPaneDedomenaPelaton from './blog/ai-agent-pou-pane-dedomena-pelaton';
 import allagiErpILogistikouGiaAytomatopoiisi from './blog/allagi-erp-i-logistikou-gia-aytomatopoiisi';
 import automateProcessWithoutReplacingErp from './blog/automate-process-without-replacing-erp';
+import posXereisAnEnaSystimaTairiazeiStiDouleiaSou from './blog/pos-xereis-an-ena-systima-tairiazei-sti-douleia-sou';
 
 // One file per article in src/data/blog/, the same convention src/data/offers/ uses. Fourteen
 // articles inline in this file was about seven thousand lines and nothing could be reviewed.
@@ -84,6 +85,7 @@ export const blogData: BlogData = {
     kataskeviIstoselidonTiNaZitas,
     aiAgentPouPaneDedomenaPelaton,
     allagiErpILogistikouGiaAytomatopoiisi,
+    posXereisAnEnaSystimaTairiazeiStiDouleiaSou,
   ],
   en: [
     howMuchDoesItCost,
