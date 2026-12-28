@@ -19,14 +19,14 @@ import {BOOKING_URL} from '@/lib/booking';
 //
 // WHY NOT OfferLanding. Its fixed section set (hero, problem, mechanism, stack, timeline, guarantee, fit, FAQ)
 // would change the two workbook pages still on it. This page's contract is thirteen sections in page.sections
-// order (S01 S06 S05 S09 S07 S18 S12 S13 S18 S16 S15 S19 S18; S14 left 2026-12-28), with tables, a five-box diagram
+// order (S01 S06 S05 S09 S07 S18 S12 S13 S18 S16 S15 S19 S18; S14 left 2026-12-28), with tables, a six-box diagram
 // and three CTA blocks.
 //
 // Every section carries a stable id matching its section id in lowercase (s01-hero, s06-transformation, ...,
 // s18-cta-1, s18-cta-2), and the form section is `replace-old-software-form`, the page's one destination
 // (offer.yaml page.primary_cta). Every button is an in-page link to it, and each click is a cta_click.
 //
-// PRICES. Only Care and Evolve, in S12 (no build price since 2026-12-28, see the data file): never the hero, an FAQ answer,
+// PRICES. The first project's range, Care and Evolve, all in S12 (since 2026-12-28, see the data file): never the hero, an FAQ answer,
 // the metadata or the JSON-LD (CLAUDE.md rule 7; offer-os seo-plan-2026-10 D-08).
 //
 // ATTENTION RATIO (offer.yaml page.attention_ratio_notes). The route is in LANDING_PATHS (src/lib/landing.ts):
@@ -324,7 +324,7 @@ function BlockView({block, language, offerSlug}: {block: Block; language: Langua
       );
     case 'diagram':
       return (
-        <ol className="grid gap-3 py-2 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="grid gap-3 py-2 sm:grid-cols-2 lg:grid-cols-3">
           {block.boxes.map((box, i) => (
             <li
               key={box.title}
