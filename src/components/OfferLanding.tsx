@@ -11,6 +11,9 @@ import {OFFER_NEXT_COPY, PARENT_SERVICE, SERVICE_LABEL, SIBLING_OFFER, type Offe
 import type {WorkDonePage} from '@/data/workDone';
 
 // One component, every front-end offer page from the workbook.
+// 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34): five of the seven workbook offers and sheet-to-app are retired;
+// this layout renders process-automation and website-seo, and /offers/replace-old-software has its own layout,
+// src/components/ReplaceOldSoftwareLanding.tsx. The two notes below are history.
 // 2026-09-30: /offers/sheet-to-app is the exception. Its contract is a different page, so it renders
 // through src/components/SheetToAppLanding.tsx and publishes its prices by a dated exception to
 // CLAUDE.md rule 7. The rule below still holds for every page this component renders.

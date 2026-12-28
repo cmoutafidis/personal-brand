@@ -12,7 +12,8 @@ import type {AtlasOffer, StackRow} from '@/data/offers/atlas';
 //
 // WHY A THIRD OFFER LAYOUT. The contract is a short page (AT-D15; since AT-D41, 2026-10-18, about 730 words with the S03 story) with a value
 // stack and a two-step application form, which neither OfferLanding's fixed section set nor
-// SheetToAppLanding's nineteen sections fit. It follows SheetToAppLanding's idiom: a server
+// SheetToAppLanding's nineteen sections fit. It follows SheetToAppLanding's idiom (that file was deleted 2026-11-30
+// with its offer, D34; ReplaceOldSoftwareLanding.tsx carries the idiom on): a server
 // component, one bilingual data file, every section with a stable id, every button an in-page link
 // to the form, and the same sticky mobile bar.
 //

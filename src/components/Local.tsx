@@ -25,7 +25,7 @@ import {Language} from '@/types/language';
 // /offers/* pages were Google Ads destinations, one campaign per page. Google Ads was dropped on
 // 2026-09-01 and organic search is the whole strategy, so orphaning them now only means they cannot
 // rank. Charis approved linking them from inside the BODY of a page — never a navigation menu, a
-// footer link list or a hub. This is that link: two, in prose, in one section, below the
+// footer link list or a hub. This is that link: ~~two~~ one since 2026-11-30 (D62), in prose, in one section, below the
 // how-it-works section (2026-09-30, G20: the homepage is the sheet-to-app hook, D5). Do not add a third, do not turn this into a grid, and do not put any of it in
 // Navbar.tsx, QuickLinks.tsx or Footer.tsx.
 //
@@ -46,7 +46,10 @@ export const MAP_URL =
 export default function Local({t, language}: LocalProps) {
   const offerLinks = [
     {label: t('local.website.seo'), href: `/${language}/offers/website-seo`},
-    {label: t('local.website.ads'), href: `/${language}/offers/website-google-ads`},
+    // ~~{label: t('local.website.ads'), href: `/${language}/offers/website-google-ads`}~~ 2026-11-30 (offer-os
+    // gtm/smb-go-to-2026-12 D62): that offer retired and redirects to website-seo, so the second link is deleted with its
+    // `local.website.ads` keys, and `local.website.description` keeps only its first clause (no Google Ads, no "Each has
+    // its own page"). ~~TODO(charis): drop this link or reword them~~ closed the same day (G7 site surfaces round 2).
   ];
 
   return (

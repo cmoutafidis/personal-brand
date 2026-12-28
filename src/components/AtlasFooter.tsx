@@ -11,6 +11,7 @@ import {createTranslationFunction} from '@/translations';
 // offer.yaml page.attention_ratio_notes keeps the footer "for privacy and legal"; this is that
 // footer. Every label is an existing translations.ts key, so no new string is written here.
 // The site-wide Atlas link in QuickLinks (AT-D8) is unaffected: it lives on every other page.
+// Since 2026-11-30 /offers/replace-old-software renders it too (offer-os legacy-replacement 04-qa.md round 1, CRO1).
 
 const linkClass =
   'inline-flex min-h-[44px] items-center px-3 text-gray-400 underline-offset-4 transition-colors hover:text-white hover:underline';

@@ -186,10 +186,10 @@
   "ai-agent-pou-pane-dedomena-pelaton-diadromi": {
     "lang": "el",
     "width": 1440,
-    "height": 1160,
-    "alt": "Διάγραμμα: δύο συστήματα που επιτρέπεις, ημερολόγιο και φάκελος παραγγελιών, οδηγούν στον AI agent σε AWS, με λογαριασμούς, prompts και κανόνες δικά σου. Στον πάροχο μοντέλου φτάνει μόνο ό,τι συμφωνήθηκε γραπτά, χωρίς εκπαίδευση μοντέλου.",
+    "height": 1080,
+    "alt": "Διάγραμμα: δύο συστήματα που επιτρέπεις, ημερολόγιο και φάκελος παραγγελιών, οδηγούν στον AI agent σε AWS. Στον πάροχο μοντέλου φτάνει μόνο ό,τι συμφωνήθηκε γραπτά.",
     "caption": "Ο agent βλέπει μόνο ό,τι του επιτρέπεις, και στον πάροχο μοντέλου φτάνει μόνο ό,τι έχει συμφωνηθεί γραπτά.",
-    "use": "a post explaining where customer data goes when a business runs an AI agent (access scope, hosting, model provider, no training)"
+    "use": "a post explaining where customer data goes when a business runs an AI agent (access scope, hosting, model provider)"
   },
   "kataskevi-istoselidon-ti-na-zitas-dyo-kateuthynseis": {
     "lang": "el",

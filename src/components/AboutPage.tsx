@@ -8,7 +8,7 @@ import {Language} from '@/types/language';
 import {buildAlternates, ogLocale} from '@/lib/alternates';
 import {createTranslationFunction} from '@/translations';
 import {ORGANISATION_ID, PERSON_REF} from '@/lib/person';
-import sheetToApp from '@/data/offers/sheet-to-app';
+import replaceOldSoftware from '@/data/offers/replace-old-software';
 import {BOOKING_URL, BOOKING_URL_TEXT} from '@/lib/booking';
 
 // The about page, /en/about and /el/about. Added 2026-10-08 in F16 of offer-os
@@ -28,6 +28,10 @@ import {BOOKING_URL, BOOKING_URL_TEXT} from '@/lib/booking';
 // descriptions, the second founder line and "Where to start" are broad, the /el/about title is his pick of
 // BR-D7, and both H1s are unchanged byte for byte (the /el/about Bing slot). "What we have built" links
 // /projects and "Where to start" links the home's ways to start; the one sheet-to-app link stays (F-D130).
+// 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34, D61): sheet-to-app retired, so the one offer link goes to
+// /offers/replace-old-software. Its lead-in named "the 7-day prototype" and is replaced by that page's own H1,
+// verbatim from its 03-copy.md; no new sentence is written here. TODO(charis): 03-copy-home.md "About" has no row
+// for it; write one there if it should read differently.
 
 const BASE = 'https://www.fijisolutions.net';
 const PHOTO = '/charis-moutafidis.jpg';
@@ -92,7 +96,7 @@ const COPY: Record<Language, AboutCopy> = {
     and: ' and ',
     builtH2: 'What we have built',
     built: [
-      'PAP Center, a hair-loss and hair prosthetics centre in Thessaloniki, ran on an old program built for Windows XP that no longer worked properly on current Windows, and feared it would stop working. We built the centre a custom CRM. We started in July 2026 and have shipped changes every week since. It went live in September 2026, and the staff use it every day.',
+      'PAP Center, a hair-loss and hair prosthetics centre in Thessaloniki, ran on an old program built for Windows XP that no longer worked properly on current Windows, and feared it would stop working. We built the centre a custom CRM. We started in July 2026.',
       'New Era Learning is an online education company in the United Arab Emirates. We helped build its learning platform and built a Snowflake data setup that turns its data into customer and revenue insights.'
     ],
     checkH2: 'How to check us',
@@ -111,7 +115,11 @@ const COPY: Record<Language, AboutCopy> = {
     bookBefore: 'Book a free 30-minute call: ',
     waysBefore: 'Or pick one of the ways to start on our home page: ',
     waysLabel: 'Ways to start',
-    offerBefore: 'If your team runs on a shared spreadsheet, the 7-day prototype has its own page: '
+    // ~~'If your team runs on a shared spreadsheet, the 7-day prototype has its own page: '~~ (2026-11-30, D61)
+    // ~~'Replace your old program with one of your own. See it before you pay a cent. '~~ 2026-11-30 (offer-os
+    // smb-go-to-2026-12 G7, QA round 5 critic HS1): that H1 was withdrawn in QA round 2 ("it" read as the program,
+    // while the demo fee is due before the program exists); this is the page's current H1, verbatim from 03-copy.md.
+    offerBefore: 'Replace your old program with one of your own. See your demo before you pay a cent. '
   },
   el: {
     metaTitle: 'Σχετικά με τη Fiji Solutions | Ανάπτυξη λογισμικού στη Θεσσαλονίκη',
@@ -132,7 +140,7 @@ const COPY: Record<Language, AboutCopy> = {
     and: ' και ',
     builtH2: 'Τι έχουμε φτιάξει',
     built: [
-      'Το PAP Center, ένα κέντρο τριχόπτωσης και προσθετικής μαλλιών στη Θεσσαλονίκη, δούλευε με ένα παλιό πρόγραμμα φτιαγμένο για Windows XP, που δεν λειτουργούσε πια σωστά στα σημερινά Windows, και φοβόταν μήπως σταματήσει να λειτουργεί. Φτιάξαμε για το κέντρο ένα CRM στα μέτρα του. Ξεκινήσαμε τον Ιούλιο του 2026 και από τότε παραδίδουμε αλλαγές κάθε βδομάδα. Μπήκε σε λειτουργία τον Σεπτέμβριο του 2026, και το προσωπικό το χρησιμοποιεί κάθε μέρα.',
+      'Το PAP Center, ένα κέντρο τριχόπτωσης και προσθετικής μαλλιών στη Θεσσαλονίκη, δούλευε με ένα παλιό πρόγραμμα φτιαγμένο για Windows XP, που δεν λειτουργούσε πια σωστά στα σημερινά Windows, και φοβόταν μήπως σταματήσει να λειτουργεί. Φτιάξαμε για το κέντρο ένα CRM στα μέτρα του. Ξεκινήσαμε τον Ιούλιο του 2026.',
       'Η New Era Learning είναι εταιρεία διαδικτυακής εκπαίδευσης στα Ηνωμένα Αραβικά Εμιράτα. Βοηθήσαμε να χτιστεί η πλατφόρμα μάθησής της και στήσαμε στη Snowflake ένα σύστημα που μετατρέπει τα δεδομένα της σε εικόνα για τους πελάτες και τα έσοδά της.'
     ],
     checkH2: 'Πώς μπορείς να μας ελέγξεις',
@@ -151,7 +159,10 @@ const COPY: Record<Language, AboutCopy> = {
     bookBefore: 'Κλείσε δωρεάν κλήση 30 λεπτών: ',
     waysBefore: 'Ή διάλεξε έναν από τους τρόπους να ξεκινήσεις, στην αρχική μας σελίδα: ',
     waysLabel: 'Τρόποι να ξεκινήσεις',
-    offerBefore: 'Αν η ομάδα σου δουλεύει πάνω σε ένα κοινό Excel, το πρωτότυπο των 7 ημερών έχει τη δική του σελίδα: '
+    // ~~'Αν η ομάδα σου δουλεύει πάνω σε ένα κοινό Excel, το πρωτότυπο των 7 ημερών έχει τη δική του σελίδα: '~~ (2026-11-30, D61)
+    // ~~'Το δικό σου πρόγραμμα, αντί για το παλιό. Το βλέπεις πριν πληρώσεις οτιδήποτε. '~~ 2026-11-30 (QA round 5,
+    // critic HS1): the withdrawn H1; now the current one, verbatim from 03-copy.md (greek-copy-check.md, QA round 5).
+    offerBefore: 'Το δικό σου πρόγραμμα, αντί για το παλιό. Βλέπεις το demo σου πριν πληρώσεις οτιδήποτε. '
   }
 };
 
@@ -302,8 +313,8 @@ export default function AboutPage({lang}: {lang: Language}) {
           </p>
           <p className="text-gray-700 dark:text-gray-300 mb-4">
             {c.offerBefore}
-            <Link href={`/${lang}/${sheetToApp.slug}`} className={linkClass}>
-              {sheetToApp.copy[lang].eyebrow}
+            <Link href={`/${lang}/${replaceOldSoftware.slug}`} className={linkClass}>
+              {replaceOldSoftware.copy[lang].eyebrow}
             </Link>
             .
           </p>

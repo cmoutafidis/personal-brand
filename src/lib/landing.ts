@@ -8,9 +8,12 @@
 
 // 2026-10-18: the two Atlas routes join, per offer-os offers/fiji-solutions--atlas/offer.yaml
 // page.attention_ratio_notes (one destination, the application form).
+// 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34, D60; offers/fiji-solutions--legacy-replacement offer.yaml
+// page.attention_ratio_notes): the retired sheet-to-app pair left this list (its URLs redirect, next.config.ts), and
+// /offers/replace-old-software joined: one destination, its qualification form.
 export const LANDING_PATHS: readonly string[] = [
-  '/en/offers/sheet-to-app',
-  '/el/offers/sheet-to-app',
+  '/en/offers/replace-old-software',
+  '/el/offers/replace-old-software',
   '/en/offers/atlas',
   '/el/offers/atlas',
 ];

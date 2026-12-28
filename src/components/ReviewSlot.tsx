@@ -3,7 +3,7 @@ import SectionHeading, {SECTION_PAD} from '@/components/SectionHeading';
 import {projectBySlug} from '@/data/projects';
 import {REVIEWS, REVIEWS_COPY, type Review} from '@/data/reviews';
 import {WORK_DONE, type WorkDonePage} from '@/data/workDone';
-import sheetToApp from '@/data/offers/sheet-to-app';
+import replaceOldSoftware from '@/data/offers/replace-old-software';
 import {formatIsoDate} from '@/lib/formatDate';
 
 // The review slot of both homepages. Added 2026-10-22 (offer-os gtm/broad-home-2026-10 BR-G05, PLAN.md §4.5
@@ -15,7 +15,8 @@ import {formatIsoDate} from '@/lib/formatDate';
 // 2026-10-30 (offer-os gtm/seo-plan-2026-10 D13, D-129, audit CONT-6): the card is built, and the slot also sits on
 // every offer and service page that shows a project list, after that list. With no `page` (the homes) it shows
 // every review in src/data/reviews.ts. With a `page` it shows only the reviews whose `project` that page already
-// links: WORK_DONE for the pages WorkDone renders on, and the S09 case study lines for /offers/sheet-to-app, read
+// links: WORK_DONE for the pages WorkDone renders on, and the S09 case study lines for ~~/offers/sheet-to-app~~
+// /offers/replace-old-software (since 2026-11-30, offer-os gtm/smb-go-to-2026-12 D34: sheet-to-app retired), read
 // from its data file so the two cannot drift. No match, or no review at all, renders null, as before. Atlas gets no
 // slot: it names no client (offer-os gtm/atlas AT-D19, seo-plan-2026-10 D-92). On every offer page the slot sits
 // below the form, with the page's other body links: a Google review's card links off site. Each project page shows
@@ -27,7 +28,7 @@ import {formatIsoDate} from '@/lib/formatDate';
 //
 // Server component, like WorkDone: the review and project data stay out of the browser bundle.
 
-export type ReviewPage = WorkDonePage | 'offers/sheet-to-app';
+export type ReviewPage = WorkDonePage | 'offers/replace-old-software';
 
 const LINK_CLASS = 'font-medium text-primary-600 hover:underline dark:text-primary-400';
 
@@ -40,15 +41,15 @@ function checkedReviews(): readonly Review[] {
   return REVIEWS;
 }
 
-/** The project slugs the sheet-to-app S09 case study lines link. Each href must be exactly a live project's page. */
-function sheetToAppProjects(lang: Language): string[] {
-  return sheetToApp.copy[lang].sections.flatMap((section) =>
+/** The project slugs the replace-old-software S09 project lines link. Each href must be exactly a live project's page. */
+function s09Projects(lang: Language): string[] {
+  return replaceOldSoftware.copy[lang].sections.flatMap((section) =>
     section.kind === 'content'
       ? section.blocks.flatMap((b) => {
           if (b.type !== 'caseStudy') return [];
           const slug = b.href.split('/').pop() ?? '';
           if (b.href !== `/${lang}/projects/${slug}` || !projectBySlug(slug)) {
-            throw new Error(`ReviewSlot: sheet-to-app case study link ${b.href} is not a live project page`);
+            throw new Error(`ReviewSlot: replace-old-software project link ${b.href} is not a live project page`);
           }
           return [slug];
         })
@@ -56,9 +57,9 @@ function sheetToAppProjects(lang: Language): string[] {
   );
 }
 
-/** The project slugs a page links as its work: WORK_DONE, or the sheet-to-app S09 case study links. */
+/** The project slugs a page links as its work: WORK_DONE, or the replace-old-software S09 project links. */
 function linkedProjects(page: ReviewPage, lang: Language): readonly string[] {
-  if (page === 'offers/sheet-to-app') return sheetToAppProjects(lang);
+  if (page === 'offers/replace-old-software') return s09Projects(lang);
   const slugs = WORK_DONE[page];
   if (!slugs) throw new Error(`ReviewSlot: no entry for ${page} in src/data/workDone.ts`);
   return slugs;

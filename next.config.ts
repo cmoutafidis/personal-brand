@@ -19,14 +19,12 @@ const LOCALELESS = [
   // /offers/ai-agent hard-404'd while /en/offers/ai-agent served.
   // 2026-09-30 (G19): offers/app-prototype left this list when it retired (offer-os PLAN.md D51);
   // its three URLs redirect to sheet-to-app below, each in one hop. offers/sheet-to-app joined.
-  'offers/sheet-to-app',
-  'offers/software-prototype',
-  'offers/ai-prototype',
+  // 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34, D62): the six retired offers left this list, so a locale-less
+  // URL of one goes straight to its replacement in one hop (RETIRED_OFFERS below), never through its dead /en page.
+  // offers/replace-old-software joined.
+  'offers/replace-old-software',
   'offers/process-automation',
-  'offers/ai-agent',
-  'offers/ai-development-sprint',
   'offers/website-seo',
-  'offers/website-google-ads',
   // 2026-10-18: Atlas (offer-os gtm/atlas/DECISIONS.md AT-D8).
   'offers/atlas',
   // 2026-10-21: the spreadsheet check (offer-os gtm/seo-loop-2026-10 S14).
@@ -66,6 +64,34 @@ const SECURITY_HEADERS = [
   {key: 'X-Frame-Options', value: 'SAMEORIGIN'},
 ];
 
+// 2026-11-30 (offer-os gtm/smb-go-to-2026-12 DECISIONS.md D34, D62, goal G7): six Fiji offers retired, with
+// their routes and data files deleted. Five go to the new Greek entry offer, /offers/replace-old-software;
+// website-google-ads goes to /offers/website-seo, the website offer that still exists (D62). Each URL goes to its
+// own locale's page in one hop, and the locale-less variant to the English page, as app-prototype's did (G19).
+// These ship in the same change as the new page, so they go live only when it does (D34, D63).
+// Written out one source per line, both locales and the locale-less path, so a grep finds each one.
+const RETIRED_OFFERS: {source: string; destination: string; permanent: true}[] = [
+  {source: '/el/offers/sheet-to-app', destination: '/el/offers/replace-old-software', permanent: true},
+  {source: '/en/offers/sheet-to-app', destination: '/en/offers/replace-old-software', permanent: true},
+  {source: '/offers/sheet-to-app', destination: '/en/offers/replace-old-software', permanent: true},
+  {source: '/el/offers/software-prototype', destination: '/el/offers/replace-old-software', permanent: true},
+  {source: '/en/offers/software-prototype', destination: '/en/offers/replace-old-software', permanent: true},
+  {source: '/offers/software-prototype', destination: '/en/offers/replace-old-software', permanent: true},
+  {source: '/el/offers/ai-prototype', destination: '/el/offers/replace-old-software', permanent: true},
+  {source: '/en/offers/ai-prototype', destination: '/en/offers/replace-old-software', permanent: true},
+  {source: '/offers/ai-prototype', destination: '/en/offers/replace-old-software', permanent: true},
+  {source: '/el/offers/ai-development-sprint', destination: '/el/offers/replace-old-software', permanent: true},
+  {source: '/en/offers/ai-development-sprint', destination: '/en/offers/replace-old-software', permanent: true},
+  {source: '/offers/ai-development-sprint', destination: '/en/offers/replace-old-software', permanent: true},
+  {source: '/el/offers/ai-agent', destination: '/el/offers/replace-old-software', permanent: true},
+  {source: '/en/offers/ai-agent', destination: '/en/offers/replace-old-software', permanent: true},
+  {source: '/offers/ai-agent', destination: '/en/offers/replace-old-software', permanent: true},
+  // D62: the website seeker lands on the website offer that still exists.
+  {source: '/el/offers/website-google-ads', destination: '/el/offers/website-seo', permanent: true},
+  {source: '/en/offers/website-google-ads', destination: '/en/offers/website-seo', permanent: true},
+  {source: '/offers/website-google-ads', destination: '/en/offers/website-seo', permanent: true},
+];
+
 const nextConfig: NextConfig = {
   // TECH-2 (C5, 2026-10-28): a URL that matches no route rendered Next's bare default 404, because both root
   // layouts sit in route groups and (en)/not-found.tsx only serves notFound() calls inside (en). This
@@ -103,9 +129,12 @@ const nextConfig: NextConfig = {
       // The retired App Prototype (offer-os PLAN.md D51, 2026-09-27; shipped with G19). Its page
       // promised a two-week app on its own terms, which the 7-day sheet-to-app offer replaces.
       // Each URL goes to its locale's sheet-to-app page in one hop.
-      {source: '/en/offers/app-prototype', destination: '/en/offers/sheet-to-app', permanent: true},
-      {source: '/el/offers/app-prototype', destination: '/el/offers/sheet-to-app', permanent: true},
-      {source: '/offers/app-prototype', destination: '/en/offers/sheet-to-app', permanent: true},
+      // 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34, G7): sheet-to-app is retired too, so these point straight at
+      // ~~/offers/sheet-to-app~~ /offers/replace-old-software, still one hop, never a chain.
+      {source: '/en/offers/app-prototype', destination: '/en/offers/replace-old-software', permanent: true},
+      {source: '/el/offers/app-prototype', destination: '/el/offers/replace-old-software', permanent: true},
+      {source: '/offers/app-prototype', destination: '/en/offers/replace-old-software', permanent: true},
+      ...RETIRED_OFFERS,
       ...LOCALELESS.map((path) => ({
         source: `/${path}`,
         destination: `/en/${path}`,
