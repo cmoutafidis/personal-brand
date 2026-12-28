@@ -207,15 +207,16 @@ export const PROJECTS: readonly Project[] = [
     facts: [
       {key: 'location', value: {en: 'Thessaloniki, Greece', el: 'Θεσσαλονίκη, Ελλάδα'}, source: 'client\'s own contact page, read 2026-10-29 (D1 facts)'},
       {key: 'period', value: {en: 'July to December 2026', el: 'Ιούλιος έως Δεκέμβριος 2026'}, source: 'offer-os proof record F-D20; git log 2026-W27 to 2026-W44 (D1 facts)'},
+      {key: 'status', value: {en: 'Delivered in December 2026, in daily use', el: 'Παραδόθηκε τον Δεκέμβριο του 2026 και χρησιμοποιείται κάθε μέρα'}, source: 'Charis, 2026-12-28: "PAP Center project is delivered and they use it every day"'},
       {key: 'platforms', value: {en: 'Web app, Greek interface', el: 'Web εφαρμογή, στα ελληνικά'}, source: 'D1 facts, What was built'},
       {key: 'stack', value: both('Next.js, Bun, PostgreSQL, AWS, Vercel'), source: 'D1 facts, Stack (our project README stack table; commit 2026-07-03)'},
     ],
     text: {
       en: {
         metaTitle: 'PAP Center: custom CRM for a hair-loss centre | Fiji Solutions',
-        metaDescription: 'We built a custom CRM for PAP Center, a hair-loss and hair prosthetics centre in Thessaloniki: customers, stock, expenses, reports.',
+        metaDescription: 'Custom CRM for PAP Center, a hair-loss centre in Thessaloniki: customers, stock, expenses, reports. Delivered in December 2026, used daily by the staff.',
         h1: 'PAP Center: a custom CRM for a hair-loss centre in Thessaloniki',
-        cardLine: 'Custom CRM for a hair-loss centre in Thessaloniki, built to replace a program made for Windows XP.',
+        cardLine: 'Custom CRM for a hair-loss centre in Thessaloniki, built to replace a program made for Windows XP. Delivered in December 2026, used daily by the staff.',
         situation: [
           'PAP Center is a hair-loss centre in Thessaloniki. By its own account it was founded in the early 1980s. It specialises in thickening thin hair for women and men with hair prosthetics, fits wigs, and sells hair and wig care products.',
           'The centre kept its customers, stock, expenses and reports in an old program built for Windows XP. That program no longer worked properly on current Windows, and the team was afraid it would stop working altogether.',
@@ -232,14 +233,14 @@ export const PROJECTS: readonly Project[] = [
           'The frontend is Next.js with TypeScript and Tailwind, hosted on Vercel, with sign-in through Amazon Cognito. The backend runs Bun, Elysia and Drizzle ORM on PostgreSQL. Backend and data run on AWS, with private S3 storage for product photos and receipts. GitHub Actions runs the pipeline.',
         ],
         result: [
-          'We built the CRM to replace the old Windows program. The build started in July 2026.',
+          'We built the CRM to replace the old Windows program. The build started in July 2026, and we delivered the CRM in December 2026. The staff use it every day.',
         ],
       },
       el: {
         metaTitle: 'PAP Center: CRM στα μέτρα κέντρου τριχόπτωσης | Fiji Solutions',
-        metaDescription: 'CRM στα μέτρα του PAP Center, κέντρου τριχόπτωσης και προσθετικής μαλλιών στη Θεσσαλονίκη: πελάτες, αποθήκη, έξοδα.',
+        metaDescription: 'CRM στα μέτρα του PAP Center, κέντρου τριχόπτωσης στη Θεσσαλονίκη. Παραδόθηκε τον Δεκέμβριο του 2026, και το προσωπικό το χρησιμοποιεί κάθε μέρα.',
         h1: 'PAP Center: CRM στα μέτρα ενός κέντρου τριχόπτωσης στη Θεσσαλονίκη',
-        cardLine: 'CRM στα μέτρα ενός κέντρου τριχόπτωσης στη Θεσσαλονίκη, για να αντικαταστήσει ένα πρόγραμμα φτιαγμένο για Windows XP.',
+        cardLine: 'CRM στα μέτρα ενός κέντρου τριχόπτωσης στη Θεσσαλονίκη, για να αντικαταστήσει ένα πρόγραμμα φτιαγμένο για Windows XP. Παραδόθηκε τον Δεκέμβριο του 2026, και το προσωπικό το χρησιμοποιεί κάθε μέρα.',
         situation: [
           'Το PAP Center είναι κέντρο τριχόπτωσης στη Θεσσαλονίκη. Σύμφωνα με τον ιστότοπό του, ιδρύθηκε στις αρχές της δεκαετίας του ’80. Ειδικεύεται στην πύκνωση μαλλιών για γυναίκες και άνδρες με προσθετική, εφαρμόζει περούκες και πουλά προϊόντα περιποίησης για μαλλιά και περούκες.',
           'Για πελάτες, αποθήκη, έξοδα και αναφορές, το κέντρο χρησιμοποιούσε ένα παλιό πρόγραμμα φτιαγμένο για Windows XP. Το πρόγραμμα δεν δούλευε πια σωστά στα σημερινά Windows και η ομάδα φοβόταν ότι θα σταματούσε εντελώς.',
@@ -256,7 +257,7 @@ export const PROJECTS: readonly Project[] = [
           'Το frontend είναι σε Next.js με TypeScript και Tailwind, φιλοξενείται στο Vercel και η σύνδεση γίνεται μέσω Amazon Cognito. Το backend, σε Bun, Elysia και Drizzle ORM με PostgreSQL, φιλοξενείται μαζί με τα δεδομένα στο AWS. Οι φωτογραφίες προϊόντων και οι αποδείξεις μένουν σε ιδιωτικό χώρο στο S3. Το pipeline τρέχει σε GitHub Actions.',
         ],
         result: [
-          'Φτιάξαμε το CRM για να αντικαταστήσει το παλιό πρόγραμμα των Windows. Η κατασκευή ξεκίνησε τον Ιούλιο του 2026.',
+          'Φτιάξαμε το CRM για να αντικαταστήσει το παλιό πρόγραμμα των Windows. Ξεκινήσαμε τον Ιούλιο του 2026 και το παραδώσαμε τον Δεκέμβριο του 2026. Το προσωπικό το χρησιμοποιεί κάθε μέρα.',
         ],
       },
     },

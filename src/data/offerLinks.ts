@@ -206,10 +206,10 @@ export const OFFER_BLURB: Record<OfferSlug, Record<Language, string>> = {
   // offers/fiji-solutions--legacy-replacement/03-copy.md, per locale: what you get, and when, with the anchor.
   // Re-synced the same day after D65: ~~"live within about a month of the build starting"~~ / ~~«σε λειτουργία μέσα
   // σε περίπου έναν μήνα»~~ became "the first version live within 1 month of the build starting". Since 2026-12-28 the
-  // standard client offer's terms: a free demo, and delivery 1 to 2 months from the start.
+  // terms of the PDF the Meta leads get: a free demo, and the first working version within one week of the start.
   'offers/replace-old-software': {
-    en: 'Your own program in place of the old one. You see your demo free, and the first version is delivered 1 to 2 months from the start.',
-    el: 'Ένα δικό σου πρόγραμμα στη θέση του παλιού. Βλέπεις δωρεάν το demo σου, και η πρώτη έκδοση παραδίδεται σε 1 με 2 μήνες από την έναρξη.'
+    en: 'Your own program in place of the old one. You see your demo free, and the first working version, with the core of your process, is ready within one week of the start.',
+    el: 'Ένα δικό σου πρόγραμμα στη θέση του παλιού. Βλέπεις δωρεάν το demo σου, και η πρώτη λειτουργική έκδοση, με τον πυρήνα της διαδικασίας σου, είναι έτοιμη μέσα σε μία εβδομάδα από την έναρξη.'
   },
   'offers/process-automation': {
     en: 'One process you name, mapped, automated and handed over working, two weeks from the kickoff workshop.',

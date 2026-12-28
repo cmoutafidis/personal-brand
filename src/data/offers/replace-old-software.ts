@@ -12,26 +12,31 @@ import type {ReplaceOldSoftwareOffer} from '@/components/ReplaceOldSoftwareLandi
 // ai-agent redirect here, website-google-ads to /offers/website-seo (D62, next.config.ts). Every site link to the six
 // points here or to website-seo since the same change (D61).
 //
-// RE-TERMED 2026-12-28 to the standard client offer of 2026-12-17 and 2026-12-21 (offer-os
-// `companies/fiji-solutions/client-offer/`, vault ADR-047, ADR-049, ADR-050), the terms the Meta leads get. Free demo
-// before signing; one fixed price in a written offer; 50% at signing, 50% at delivery of the first version; 1 to 2
-// months from the start; hosting and maintenance free until 12 months after approval, then Care or Evolve; money back
-// only for non-delivery against the offer, after a 30-day fix period, until approval. These replace the page's terms of
-// 2026-11-30 (two approvals, a paid demo, refund for dissatisfaction, 1 month, at most 2 new clients a month). Every
-// changed Greek line still has to be copied back into 03-copy.md, which held the older terms on 2026-12-28.
+// RE-TERMED 2026-12-28 to match the PDF the Meta leads receive (lead-magnet-2026-12-01.pdf, chapters 3, 4 and 6), on
+// Charis's word the same day ("Change stuff to match Pdf"): free demo before signing; one fixed price agreed before the
+// work starts; the first working version, the core of the process only, within one week of the start, then small rounds of
+// changes up to the full program; money back if we do not deliver or if at any time the client is not satisfied with
+// working with us. Kept from the standard client offer, because the PDF is silent on them: 50% at signing and 50% at
+// delivery, the VAT line, the 10 working days for approval, and hosting and maintenance in the price until 12 months
+// after approval, then Care or Evolve (the PDF names no end). Every changed line still has to be copied back into
+// 03-copy.md.
 //
-// PRICES. No build price: on 2026-12-28 the records gave no single one (this page's old figure, the Meta lead document
-// and the offers sent in December all differ), and the standard offer prices each project after its demo. The only
-// figures are Care and Evolve in S12, the same in every current record; change them together with the client-offer
-// templates. Never a price per feature or part. Never in the hero, an FAQ answer, the metadata, the og alt text or the
+// WORDS. "The first version" is ONLY the one-week core. "Your program" / "the full program" is everything the written
+// offer lists: the second half, the approval and the 12 months all hang on that, never on the first version.
+//
+// PRICES, S12 only: the first project's range, 8.000 € to 10.000 €, from chapter 6 of the PDF, and Care and Evolve.
+// Change the range together with the PDF, the plans together with the client-offer templates. Never a price per feature
+// or part. Never in the hero, an FAQ answer, the metadata, the og alt text or the
 // JSON-LD. The form's budget options are the buyer's own budget bands, not our price.
 //
 // NEVER on this page (ADR-050): running the program anywhere but on our servers, or a fee for installing it.
 //
-// PAP CENTER. Only what the records support: we built its own CRM, starting July 2026, to replace a Windows XP program.
-// No claim of daily use, weekly changes, a go-live date or that it left the old program.
+// PAP CENTER. Charis, 2026-12-28: "PAP Center project is delivered and they use it every day". We built its CRM to
+// replace a Windows XP program: started July 2026, delivered December 2026, used by the staff every day. Never a
+// September go-live, weekly changes, ongoing work or data entered by hand.
 //
-// SPEED ANCHOR (rule 6). "1 to 2 months from the start", and S05 box 4 says what the start is.
+// SPEED ANCHOR (rule 6). "Within one week of the start", always for the first working version; S05 box 4 says what the
+// start is. The full program carries no number: it depends on the size of the process and the rounds of changes.
 //
 // The form has 5 fields with no "How did you hear about us?" (D68: the component passes `questionMarker` as
 // ContactForm's `leadSourceMarker`). "\n\n" inside a string renders as separate paragraphs, so none runs long on a
@@ -68,8 +73,8 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
       subhead:
         'Το demo είναι δωρεάν. Αν σου κάνει, παίρνεις γραπτή προσφορά με μία σταθερή τιμή, και υπογράφεις μόνο αν συμφωνείς.',
       button: 'Κλείνω τη δωρεάν κλήση των 30 λεπτών',
-      riskRemover: 'Αν δεν παραδώσουμε αυτό που γράφει η προσφορά σου, σου επιστρέφουμε όσα έχεις πληρώσει.\n\nΗ εγγύηση ισχύει μέχρι να εγκρίνεις την πρώτη έκδοση, και οι όροι της γράφονται στη σύμβαση.',
-      heroProof: 'Για το PAP Center στη Θεσσαλονίκη φτιάξαμε δικό του CRM, για να αντικαταστήσει ένα πρόγραμμα φτιαγμένο για Windows XP. Ξεκινήσαμε τον Ιούλιο του 2026.',
+      riskRemover: 'Αν δεν παραδώσουμε, ή αν οποιαδήποτε στιγμή δεν σε ικανοποιεί η συνεργασία μας, παίρνεις πίσω τα χρήματά σου.\n\nΗ εγγύηση γράφεται στη σύμβαση.',
+      heroProof: 'Το προσωπικό του PAP Center χρησιμοποιεί κάθε μέρα το CRM που φτιάξαμε για να αντικαταστήσει ένα πρόγραμμα για Windows XP. Το παραδώσαμε τον Δεκέμβριο του 2026.',
 
       sections: [
         {
@@ -86,7 +91,7 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
                 },
                 {
                   lead: 'Μετά:',
-                  text: 'Οι υπάλληλοί σου δουλεύουν σε ένα πρόγραμμα που ακολουθεί τη δική σου διαδικασία, και το έχεις ήδη δοκιμάσει με κλικ στο demo σου.\n\nΤο ERP σου μένει ως έχει, και η τιμολόγηση και το myDATA μένουν σε αυτό.'
+                  text: 'Οι υπάλληλοί σου δουλεύουν σε ένα πρόγραμμα που ακολουθεί τη δική σου διαδικασία, όπως την έχεις ήδη δοκιμάσει με κλικ στο demo σου.\n\nΤο ERP σου μένει ως έχει, και η τιμολόγηση και το myDATA μένουν σε αυτό.'
                 }
               ]
             }
@@ -102,9 +107,10 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
               boxes: [
                 {title: 'Η κλήση των 30 λεπτών, δωρεάν.', text: 'Βλέπουμε μαζί το πρόγραμμα ή τη διαδικασία που σε δυσκολεύει περισσότερο.'},
                 {title: 'Το demo σου, δωρεάν.', text: 'Αν αποφασίσουμε μαζί ότι αξίζει να προχωρήσουμε, φτιάχνουμε ένα demo για τη δική σου διαδικασία.\n\nΤο δοκιμάζεις με κλικ, μας λες τι δεν στέκει και το διορθώνουμε.'},
-                {title: 'Η γραπτή προσφορά.', text: 'Γράφει όλες τις λειτουργίες της πρώτης έκδοσης και μία σταθερή τιμή για όλες μαζί.\n\nΑν συμφωνείς, υπογράφουμε και πληρώνεις τα μισά.'},
-                {title: 'Η πρώτη έκδοση, σε 1 με 2 μήνες από την έναρξη.', text: 'Έναρξη είναι η μέρα που έχουμε υπογράψει, έχεις πληρώσει την πρώτη δόση και έχουμε τις προσβάσεις και τα αρχεία που χρειαζόμαστε.\n\nΜε την παράδοση πληρώνεις τα άλλα μισά.'},
-                {title: 'Η έγκρισή σου, και 12 μήνες χωρίς μηνιαία χρέωση.', text: 'Έχεις 10 εργάσιμες μέρες να μας γράψεις τι δεν δουλεύει όπως λέει η προσφορά, και το διορθώνουμε. Αν δεν μας γράψεις τίποτα ως τότε, η έκδοση θεωρείται εγκεκριμένη.\n\nΑπό την έγκριση και για 12 μήνες, η φιλοξενία και η συντήρηση είναι μέσα στην τιμή.'}
+                {title: 'Η γραπτή προσφορά.', text: 'Γράφει όλες τις λειτουργίες του προγράμματος και μία σταθερή τιμή για όλες μαζί.\n\nΑν συμφωνείς, υπογράφουμε και πληρώνεις τα μισά.'},
+                {title: 'Η πρώτη λειτουργική έκδοση, μέσα σε μία εβδομάδα από την έναρξη.', text: 'Καλύπτει μόνο τον πυρήνα της διαδικασίας σου. Τρέχει όμως ήδη σε πραγματική υποδομή, ώστε να αρχίσεις να τη χρησιμοποιείς με την ομάδα σου και να μας λες τι θα άλλαζες.\n\nΈναρξη είναι η μέρα που έχουμε υπογράψει, έχεις πληρώσει την πρώτη δόση και έχουμε τις προσβάσεις και τα αρχεία που χρειαζόμαστε.'},
+                {title: 'Μικροί γύροι αλλαγών, μέχρι το πλήρες πρόγραμμα.', text: 'Εσύ το χρησιμοποιείς και μας λες τι θέλεις να αλλάξει σε όσα γράφει η προσφορά, κι εμείς το αλλάζουμε.\n\nΤο πλήρες πρόγραμμα παίρνει περισσότερο χρόνο, ανάλογα με το πόσο μεγάλη είναι η διαδικασία και πόσους γύρους αλλαγών θα θελήσεις.\n\nΌταν παραδώσουμε όλα όσα γράφει η προσφορά, πληρώνεις τα άλλα μισά.'},
+                {title: 'Η έγκρισή σου, και 12 μήνες χωρίς μηνιαία χρέωση.', text: 'Μετά την παράδοση έχεις 10 εργάσιμες μέρες να μας γράψεις τι δεν δουλεύει όπως λέει η προσφορά, και το διορθώνουμε. Αν δεν μας γράψεις τίποτα ως τότε, το πρόγραμμα θεωρείται εγκεκριμένο.\n\nΗ φιλοξενία και η συντήρηση είναι μέσα στην τιμή, από την υπογραφή μέχρι να κλείσουν 12 μήνες από την έγκριση.'}
               ]
             }
           ]
@@ -112,12 +118,12 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {
           kind: 'content',
           id: 's09-proof',
-          title: 'Για το PAP Center φτιάξαμε δικό του CRM, για να αντικαταστήσει ένα πρόγραμμα φτιαγμένο για Windows XP',
+          title: 'Το CRM που φτιάξαμε για το PAP Center το χρησιμοποιεί κάθε μέρα το προσωπικό του',
           blocks: [
             {type: 'p', text: 'Το PAP Center είναι κέντρο τριχόπτωσης και προσθετικής μαλλιών στη Θεσσαλονίκη.'},
-            {type: 'p', text: 'Όταν ξεκινήσαμε, τον Ιούλιο του 2026, οι πελάτες, η αποθήκη, τα έξοδα και οι αναφορές του ήταν σε ένα παλιό πρόγραμμα φτιαγμένο για Windows XP.'},
+            {type: 'p', text: 'Όταν ξεκινήσαμε, τον Ιούλιο του 2026, το κέντρο είχε τους πελάτες, την αποθήκη, τα έξοδα και τις αναφορές του σε ένα παλιό πρόγραμμα φτιαγμένο για Windows XP.'},
             {type: 'p', text: 'Στα σημερινά Windows δεν δούλευε πια σωστά, και το κέντρο φοβόταν ότι το πρόγραμμα θα σταματήσει τελείως.'},
-            {type: 'p', text: 'Του φτιάξαμε ένα CRM στα μέτρα του, για να αντικαταστήσει το παλιό πρόγραμμα.'},
+            {type: 'p', text: 'Του φτιάξαμε ένα CRM στα μέτρα του, για να αντικαταστήσει το παλιό πρόγραμμα. Το παραδώσαμε τον Δεκέμβριο του 2026, και το προσωπικό το χρησιμοποιεί κάθε μέρα.'},
             {type: 'caseStudy', text: 'Δες πώς φτιάξαμε το CRM του PAP Center', href: PROJECT.papCenter.el, location: 's09-project-pap-center'},
             {type: 'p', text: 'Η Fiji Solutions είναι Snowflake AI Data Cloud Select Partner, και θα μας βρεις στον κατάλογο συνεργατών της Snowflake.'}
           ]
@@ -135,9 +141,9 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
               rows: [
                 ['Η κλήση των 30 λεπτών', 'Δωρεάν, για ένα πρόγραμμα ή μία διαδικασία που θέλεις να αλλάξεις. Δεν έχεις καμία υποχρέωση να προχωρήσεις.'],
                 ['Το δικό σου demo', 'Δωρεάν, πριν υπογράψεις. Βλέπεις τη δική σου διαδικασία στην οθόνη, με δοκιμαστικά δεδομένα, και τη δοκιμάζεις με κλικ.'],
-                ['Η γραπτή προσφορά', 'Τι μπαίνει στην πρώτη έκδοση, τι μένει για αργότερα, πότε παραδίδεται και πόσο κοστίζει, με μία τιμή για όλα.'],
-                ['Το πρόγραμμά σου', 'Μια εφαρμογή στα ελληνικά για τη διαδικασία που διαλέγεις, δίπλα στο ERP που έχεις, με όλες τις λειτουργίες που γράφει η προσφορά.\n\nΑν ταιριάζει στη διαδικασία σου, βάζουμε το AI να κάνει και μια δουλειά, για παράδειγμα να διαβάζει τις παραγγελίες που σου έρχονται.\n\nΌταν εξοφλήσεις την τιμή, το πρόγραμμα ανήκει σε σένα.'],
-                ['Φιλοξενία και συντήρηση για 12 μήνες', 'Μέσα στην τιμή, μέχρι να κλείσουν 12 μήνες από την έγκριση της πρώτης έκδοσης. Διορθώνουμε ό,τι δεν δουλεύει σωστά και κάνουμε μία μικρή αλλαγή τον μήνα.']
+                ['Η γραπτή προσφορά', 'Τι μπαίνει στο πρόγραμμά σου, τι μένει για αργότερα, πότε παραδίδεται και πόσο κοστίζει, με μία τιμή για όλα.'],
+                ['Το πρόγραμμά σου', 'Μια εφαρμογή στα ελληνικά για τη διαδικασία που διαλέγεις, δίπλα στο ERP που έχεις, με όλες τις λειτουργίες που γράφει η προσφορά. Στην τιμή μπαίνουν και οι γύροι διορθώσεων μέχρι να βγει σωστή.\n\nΑν ταιριάζει στη διαδικασία σου, βάζουμε το AI να κάνει και μια δουλειά, για παράδειγμα να διαβάζει τις παραγγελίες που σου έρχονται.\n\nΌταν εξοφλήσεις την τιμή, το πρόγραμμα ανήκει σε σένα.'],
+                ['Φιλοξενία και συντήρηση για 12 μήνες', 'Μέσα στην τιμή, μέχρι να κλείσουν 12 μήνες από την έγκριση του προγράμματος. Διορθώνουμε ό,τι δεν δουλεύει σωστά και κάνουμε μία μικρή αλλαγή τον μήνα.']
               ]
             },
             {type: 'p', text: 'Δεν περιλαμβάνει νέο ERP, myDATA ή ηλεκτρονική τιμολόγηση, e-shop ή site.'},
@@ -157,8 +163,10 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
           blocks: [
             {type: 'p', text: 'Πρώτα οι δικοί σου αριθμοί: ώρες την εβδομάδα σε αυτή τη δουλειά × άτομα × εβδομάδες τον χρόνο × ωριαίο κόστος ανά άτομο.'},
             {type: 'p', text: 'Τόσο σου κοστίζει κάθε χρόνο αν η δουλειά μείνει όπως είναι.'},
-            {type: 'p', text: 'Απέναντι σε αυτό, η κατασκευή έχει μία σταθερή τιμή για όλα όσα γράφει η προσφορά σου.'},
-            {type: 'p', text: 'Το ποσό εξαρτάται από τρία πράγματα: πόσο μεγάλη είναι η διαδικασία, με πόσα άλλα προγράμματα πρέπει να συνδεθεί και πόσα παλιά δεδομένα πρέπει να μεταφερθούν.'},
+            {type: 'p', text: 'Απέναντι σε αυτό, το πρώτο έργο κοστίζει από 8.000 € έως 10.000 €.'},
+            {type: 'p', text: 'Η τιμή είναι μία και σταθερή για όλα όσα γράφει η προσφορά σου, και τη συμφωνούμε πριν ξεκινήσει η δουλειά.'},
+            {type: 'p', text: 'Το ποσό εξαρτάται από τρία πράγματα: πόσο μεγάλη είναι η διαδικασία, με πόσα άλλα προγράμματα πρέπει να συνδεθεί το δικό σου και πόσα παλιά δεδομένα πρέπει να μεταφερθούν.'},
+            {type: 'p', text: 'Το βασικό πρώτο έργο κοστίζει 8.000 €. Πιο κοντά στις 10.000 € πάνε τα έργα όπου η διαδικασία έχει περισσότερα βήματα και εξαιρέσεις, όπου το πρόγραμμα πρέπει να συνδεθεί με αρκετά άλλα συστήματα ή όπου πρέπει να μεταφερθούν περισσότερα δεδομένα.'},
             {type: 'p', text: 'Πληρώνεις σε δύο δόσεις:'},
             {
               type: 'table',
@@ -166,11 +174,11 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
               rowHeaders: true,
               rows: [
                 ['Με την υπογραφή', '50%'],
-                ['Με την παράδοση της πρώτης έκδοσης', '50%']
+                ['Με την παράδοση όλων όσων γράφει η προσφορά', '50%']
               ]
             },
             {type: 'p', text: 'Στην τιμή προστίθεται ΦΠΑ. Αν σε βολεύει άλλος τρόπος πληρωμής, το συζητάμε.'},
-            {type: 'p', text: 'Από την υπογραφή μέχρι να κλείσουν 12 μήνες από την έγκριση της πρώτης έκδοσης, η φιλοξενία και η συντήρηση δεν έχουν μηνιαία χρέωση.'},
+            {type: 'p', text: 'Από την υπογραφή μέχρι να κλείσουν 12 μήνες από την έγκριση του προγράμματος, η φιλοξενία και η συντήρηση δεν έχουν μηνιαία χρέωση.'},
             {type: 'p', text: 'Έναν μήνα πριν τελειώσει αυτό το διάστημα σου το θυμίζουμε, και διαλέγεις ένα από τα δύο πλάνα:'},
             {
               type: 'ul',
@@ -186,25 +194,25 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {
           kind: 'content',
           id: 's13-guarantee',
-          title: 'Τα χρήματά σου πίσω, αν δεν παραδώσουμε αυτό που γράφει η προσφορά',
+          title: 'Παίρνεις πίσω τα χρήματά σου αν δεν παραδώσουμε, ή αν δεν σε ικανοποιεί η συνεργασία μας',
           blocks: [
-            {type: 'p', text: 'Οι όροι της εγγύησης, που γράφονται και στη σύμβαση:'},
+            {type: 'p', text: 'Η εγγύηση επιστροφής χρημάτων γράφεται στη σύμβαση. Παίρνεις πίσω τα χρήματά σου σε δύο περιπτώσεις:'},
             {
               type: 'ol',
               items: [
-                'Μετράει μόνο η γραπτή προσφορά σου, μαζί με όσες αλλαγές συμφωνήσαμε γραπτά.',
-                'Αν λείπει κάτι, μας το γράφεις και έχουμε 30 μέρες να το διορθώσουμε. Αν χρειαζόμαστε στοιχεία από σένα ή από τρίτους, μπορεί να πάρει περισσότερο.',
-                'Αν λείπει ακόμα και μετά από αυτό, μπορείς να λύσεις τη σύμβαση, και σου επιστρέφουμε όλα όσα έχεις πληρώσει.\n\nΤότε το πρόγραμμα μένει σε εμάς, κι εσύ παίρνεις τα δεδομένα σου σε αρχεία που ανοίγουν με κοινά προγράμματα, π.χ. με το Excel.',
-                'Η εγγύηση ισχύει μέχρι να εγκρίνεις την πρώτη έκδοση.\n\nΔεν καλύπτει προβλήματα από δικές σου καθυστερήσεις ή ελλείψεις, από συστήματα τρίτων όπως το ERP σου, από αλλαγές νόμων ή από αλλαγές που ζήτησες εσύ.'
+                'Αν δεν παραδώσουμε.',
+                'Αν οποιαδήποτε στιγμή δεν σε ικανοποιεί η συνεργασία μας.'
               ]
             },
+            {type: 'p', text: 'Η εγγύηση καλύπτει όλα όσα μπαίνουν στην τιμή.'},
+            {type: 'p', text: 'Αν δεν σε βοηθάμε στ’ αλήθεια, δεν θέλουμε τα λεφτά σου.'},
             {type: 'p', text: 'Για ό,τι αφορά την εγγύηση, γράψε μας στο info@fijisolutions.net.'}
           ]
         },
         {
           kind: 'cta',
           id: 's18-cta-2',
-          text: 'Δεν πληρώνεις τίποτα πριν δεις το demo σου και υπογράψουμε.'
+          text: 'Δεν πληρώνεις τίποτα πριν δεις το demo σου και πριν υπογράψουμε.'
         },
         {
           kind: 'content',
@@ -220,9 +228,9 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
                 ['Μένεις όπως είσαι', 'Τίποτα δεν αλλάζει σήμερα', 'Το παλιό πρόγραμμα μπορεί να σταματήσει, και η δουλειά μένει σε Excel, σημειώσεις και μηνύματα'],
                 ['Έτοιμο πρόγραμμα ή συνδρομή', 'Χαμηλή τιμή τον μήνα', 'Η επιχείρησή σου προσαρμόζεται στο πρόγραμμα'],
                 ['Νέο ERP, ή ο συνεργάτης του ERP σου', 'Ένα σύστημα για όλη την επιχείρηση', 'Ένα μεγάλο έργο που αλλάζει ό,τι ήδη έχεις'],
-                ['Γενικό AI ή AI agent', 'Η υπόσχεση ότι θα τα κάνει μόνο του', 'Στις 30 Νοεμβρίου 2026 κοιτάξαμε στη Βιβλιοθήκη Διαφημίσεων της Meta 10 ελληνικές διαφημίσεις που αναφέρουν AI.\n\nΣτο κείμενο της προεπισκόπησής τους, καμία δεν δείχνει αποτέλεσμα ελληνικής επιχείρησης με το όνομά της και την ημερομηνία'],
+                ['Γενικό AI ή AI agent', 'Η υπόσχεση ότι θα τα κάνει μόνο του', 'Στις 30 Νοεμβρίου 2026 κοιτάξαμε στη Βιβλιοθήκη Διαφημίσεων της Meta 10 ελληνικές διαφημίσεις που αναφέρουν AI.\n\nΣτο κείμενο της προεπισκόπησής τους, καμία δεν δείχνει αποτέλεσμα ελληνικής επιχείρησης με το όνομά της και με ημερομηνία'],
                 ['Ένας πιο φθηνός freelancer', 'Χαμηλότερη αμοιβή', 'Αν σταματήσει στη μέση, έχεις πληρώσει για κάτι που δεν τελείωσε'],
-                ['Το δικό σου πρόγραμμα, με εμάς', 'Μια εφαρμογή στα ελληνικά για τη διαδικασία που διαλέγεις, δίπλα στο ERP σου', 'Τον χρόνο σου: την κλήση, το demo, τις προσβάσεις και τα αρχεία που θα χρειαστούμε, και τη δοκιμή της πρώτης έκδοσης']
+                ['Το δικό σου πρόγραμμα, με εμάς', 'Μια εφαρμογή στα ελληνικά για τη διαδικασία που διαλέγεις, δίπλα στο ERP σου', 'Τον χρόνο σου: την κλήση, το demo, τις προσβάσεις και τα αρχεία που θα χρειαστούμε, τη δοκιμή της πρώτης έκδοσης και τους γύρους αλλαγών']
               ]
             }
           ]
@@ -234,9 +242,10 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
           title: 'Ένα δικό σου πρόγραμμα στη θέση του παλιού',
           blocks: [
             {type: 'p', text: 'Βλέπεις δωρεάν το δικό σου demo, και αν σου κάνει, παίρνεις γραπτή προσφορά με μία σταθερή τιμή.'},
-            {type: 'p', text: 'Αν συμφωνείς, πληρώνεις τα μισά με την υπογραφή και τα άλλα μισά με την παράδοση της πρώτης έκδοσης, σε 1 με 2 μήνες από την έναρξη.'},
-            {type: 'p', text: 'Αν δεν παραδώσουμε αυτό που γράφει η προσφορά σου, σου επιστρέφουμε όσα έχεις πληρώσει. Η εγγύηση ισχύει μέχρι να εγκρίνεις την πρώτη έκδοση.'},
-            {type: 'p', text: 'Η φιλοξενία και η συντήρηση είναι μέσα στην τιμή, μέχρι να κλείσουν 12 μήνες από την έγκριση.'},
+            {type: 'p', text: 'Αν συμφωνείς, πληρώνεις τα μισά με την υπογραφή. Μέσα σε μία εβδομάδα από την έναρξη έχεις την πρώτη λειτουργική έκδοση, με τον πυρήνα της διαδικασίας σου.'},
+            {type: 'p', text: 'Συνεχίζουμε με μικρούς γύρους αλλαγών, και πληρώνεις τα άλλα μισά όταν παραδώσουμε όλα όσα γράφει η προσφορά.'},
+            {type: 'p', text: 'Αν δεν παραδώσουμε, ή αν οποιαδήποτε στιγμή δεν σε ικανοποιεί η συνεργασία μας, παίρνεις πίσω τα χρήματά σου.'},
+            {type: 'p', text: 'Η φιλοξενία και η συντήρηση είναι μέσα στην τιμή, μέχρι να κλείσουν 12 μήνες από την έγκριση του προγράμματος.'},
             {type: 'p', text: 'Επόμενο βήμα: συμπλήρωσε τη φόρμα παρακάτω.'}
           ]
         }
@@ -247,7 +256,7 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
       faqs: [
         {q: '«Θα κρατήσει η τιμή και ό,τι συμφωνήσαμε, ή θα βγουν έξτρα στην πορεία;»', a: 'Η τιμή είναι σταθερή για όλα όσα γράφει η προσφορά σου, και την έχεις γραπτή πριν υπογράψεις.\n\nΑν αργότερα θελήσεις νέα λειτουργία, σου στέλνουμε χωριστή προσφορά πριν ξεκινήσουμε, και μπορείς να πεις όχι.'},
         {q: '«Έχουμε ήδη ERP. Πρέπει να το αλλάξουμε;»', a: 'Όχι. ERP δεν πουλάμε. Το νέο πρόγραμμα μπαίνει δίπλα σε αυτό που έχεις.'},
-        {q: '«Δεν μπορεί πια να το κάνει αυτό το AI;»', a: 'Αν το AI ταιριάζει σε μία δουλειά της διαδικασίας σου, για παράδειγμα να διαβάζει τις παραγγελίες που έρχονται, το βάζουμε να την κάνει, και το γράφουμε στην προσφορά, στην ίδια σταθερή τιμή.'},
+        {q: '«Αυτό δεν μπορεί να το κάνει σήμερα το AI;»', a: 'Αν το AI ταιριάζει σε μία δουλειά της διαδικασίας σου, για παράδειγμα να διαβάζει τις παραγγελίες που έρχονται, το βάζουμε να την κάνει, και το γράφουμε στην προσφορά, στην ίδια σταθερή τιμή.'},
         {q: '«Ποιοι είστε;»', a: 'Η Fiji Solutions, εταιρεία λογισμικού στη Θεσσαλονίκη.\n\nΟ ιδρυτής μας έχει πάνω από δέκα χρόνια εμπειρία στην κατασκευή λογισμικού, σε τράπεζες, τουρισμό, τηλεπικοινωνίες, υγεία και διαδικτυακή εκπαίδευση.\n\nΔεσμευόμαστε ότι από την πρώτη κλήση μέχρι να μπει σε λειτουργία το πρόγραμμα, μιλάς απευθείας με τον ιδρυτή μας.'}
       ],
 
@@ -273,7 +282,7 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
       },
       // QA round 2 (2026-11-30, critic F15): the submit button says what it does; the in-page buttons keep `button`.
       formSubmit: 'Στέλνω τις απαντήσεις μου',
-      formMicrocopy: 'Δεν πληρώνεις τίποτα πριν δεις το demo σου και υπογράψουμε.',
+      formMicrocopy: 'Δεν πληρώνεις τίποτα πριν δεις το demo σου και πριν υπογράψουμε.',
       formSuccess: 'Ευχαριστούμε, το λάβαμε. Διάλεξε τώρα ώρα για την κλήση των 30 λεπτών.',
       formSuccessUnder5k: 'Ευχαριστούμε, το λάβαμε. Θα σου απαντήσουμε με email.',
       formSendError: 'Κάτι πήγε στραβά. Δοκίμασε ξανά ή γράψε μας στο info@fijisolutions.net.',
@@ -297,8 +306,8 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
       subhead:
         'The demo is free. If it suits you, you get a written offer with one fixed price, and you sign only if you agree.',
       button: 'Book my free 30-minute call',
-      riskRemover: 'If we do not deliver what your offer says, you get back everything you have paid.\n\nThe guarantee runs until you approve the first version, and its terms are written in the contract.',
-      heroProof: 'Starting in July 2026, we built PAP Center in Thessaloniki its own CRM, to replace a program made for Windows XP.',
+      riskRemover: 'If we do not deliver, or if at any time you are not satisfied with working with us, you get your money back.\n\nThe guarantee is written in the contract.',
+      heroProof: 'We built PAP Center in Thessaloniki a CRM to replace a program made for Windows XP. We delivered it in December 2026, and the staff use it every day.',
 
       sections: [
         {
@@ -325,9 +334,10 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
               boxes: [
                 {title: 'The 30-minute call, free.', text: 'We look together at the program or process that gives you the most trouble.'},
                 {title: 'Your demo, free.', text: 'If we decide together that it is worth going ahead, we make a demo for your own process.\n\nYou click through it, tell us what is off, and we correct it.'},
-                {title: 'The written offer.', text: 'It lists every feature of the first version and one fixed price for all of them together.\n\nIf you agree, we sign and you pay half.'},
-                {title: 'The first version, 1 to 2 months from the start.', text: 'The start is the day we have signed, you have paid the first half and we have the access and files we need.\n\nYou pay the other half on delivery.'},
-                {title: 'Your approval, and 12 months with no monthly fee.', text: 'You have 10 working days to write to us about anything that does not work as the offer says, and we fix it. If you write nothing by then, the version counts as approved.\n\nFor 12 months from the approval, hosting and maintenance are inside the price.'}
+                {title: 'The written offer.', text: 'It lists every feature of the program and one fixed price for all of them together.\n\nIf you agree, we sign and you pay half.'},
+                {title: 'The first working version, within one week of the start.', text: 'It covers only the core of your process. It already runs on real infrastructure, so you and your team can start using it and tell us what you would change.\n\nThe start is the day we have signed, you have paid the first half and we have the access and files we need.'},
+                {title: 'Small rounds of changes, up to the full program.', text: 'You use it and tell us what you want changed in what the offer lists, and we change it.\n\nThe full program takes longer, depending on how big the process is and how many rounds of changes you want.\n\nWhen we have delivered everything the offer lists, you pay the other half.'},
+                {title: 'Your approval, and 12 months with no monthly fee.', text: 'After delivery you have 10 working days to write to us about anything that does not work as the offer says, and we fix it. If you write nothing by then, the program counts as approved.\n\nHosting and maintenance are inside the price from signing until 12 months after the approval.'}
               ]
             }
           ]
@@ -335,12 +345,12 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {
           kind: 'content',
           id: 's09-proof',
-          title: 'We built PAP Center its own CRM, to replace a program made for Windows XP',
+          title: 'The CRM we built for PAP Center is in daily use',
           blocks: [
             {type: 'p', text: 'PAP Center is a hair-loss and hair prosthetics centre in Thessaloniki.'},
             {type: 'p', text: 'When we started, in July 2026, its customers, stock, expenses and reports were in an old program built for Windows XP.'},
             {type: 'p', text: 'It no longer worked properly on current Windows, and they feared it would stop altogether.'},
-            {type: 'p', text: 'We built them a custom CRM to replace the old program.'},
+            {type: 'p', text: 'We built them a custom CRM to replace the old program. We delivered it in December 2026, and the staff use it every day.'},
             {type: 'caseStudy', text: 'See how we built PAP Center\'s CRM', href: PROJECT.papCenter.en, location: 's09-project-pap-center'},
             {type: 'p', text: 'Fiji Solutions is a Snowflake AI Data Cloud Select Partner, listed in Snowflake\'s partner directory.'}
           ]
@@ -358,9 +368,9 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
               rows: [
                 ['The 30-Minute Call', 'Free, on the one program or process you want replaced. You are under no obligation to go ahead.'],
                 ['Your Own Demo', 'Free, before you sign. You see your own process on the screen, on mock data, and click through it.'],
-                ['The Written Offer', 'What goes into the first version, what stays for later, when it is delivered and what it costs, with one price for everything.'],
-                ['Your Program', 'A Greek app for the process you name, next to the ERP you keep, with every feature the offer lists.\n\nIf it suits your process, we also add a job that AI does, for example reading incoming orders.\n\nOnce the price is paid in full, the program belongs to you.'],
-                ['Hosting and Maintenance for 12 Months', 'Inside the price, until 12 months after you approve the first version. We fix what does not work properly and make one small change a month.']
+                ['The Written Offer', 'What goes into your program, what stays for later, when it is delivered and what it costs, with one price for everything.'],
+                ['Your Program', 'A Greek app for the process you name, next to the ERP you keep, with every feature the offer lists. The price also covers the rounds of corrections until it is right.\n\nIf it suits your process, we also add a job that AI does, for example reading incoming orders.\n\nOnce the price is paid in full, the program belongs to you.'],
+                ['Hosting and Maintenance for 12 Months', 'Inside the price, until 12 months after you approve the program. We fix what does not work properly and make one small change a month.']
               ]
             },
             {type: 'p', text: 'Not included: a new ERP, myDATA or e-invoicing, an e-shop or a website.'},
@@ -380,8 +390,10 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
           blocks: [
             {type: 'p', text: 'First, your own numbers: hours a week on this process × people × weeks a year × the cost of one of their hours.'},
             {type: 'p', text: 'That is what keeping the process as it is costs you each year.'},
-            {type: 'p', text: 'Against that, the build has one fixed price for everything your offer lists.'},
+            {type: 'p', text: 'Against that, the first project costs from EUR 8,000 to EUR 10,000.'},
+            {type: 'p', text: 'It is one fixed price for everything your offer lists, and we agree it before the work starts.'},
             {type: 'p', text: 'The amount depends on three things: how big the process is, how many other programs it has to connect to, and how much old data has to be moved.'},
+            {type: 'p', text: 'The basic first project costs EUR 8,000. Projects come closer to EUR 10,000 when the process has more steps and exceptions, when the program has to connect to several other systems, or when more data has to be moved.'},
             {type: 'p', text: 'You pay it in two halves:'},
             {
               type: 'table',
@@ -389,11 +401,11 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
               rowHeaders: true,
               rows: [
                 ['When we sign', '50%'],
-                ['When we deliver the first version', '50%']
+                ['When we have delivered everything the offer lists', '50%']
               ]
             },
             {type: 'p', text: 'VAT is added to the price. If another way of paying suits you better, we can talk about it.'},
-            {type: 'p', text: 'From signing until 12 months after you approve the first version, hosting and maintenance have no monthly fee.'},
+            {type: 'p', text: 'From signing until 12 months after you approve the program, hosting and maintenance have no monthly fee.'},
             {type: 'p', text: 'One month before that period ends we remind you, and you choose one of two plans:'},
             {
               type: 'ul',
@@ -409,18 +421,18 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {
           kind: 'content',
           id: 's13-guarantee',
-          title: 'Your money back if we do not deliver what the offer says',
+          title: 'Your money back if we do not deliver, or if you are not satisfied with working with us',
           blocks: [
-            {type: 'p', text: 'The terms, which are also written in the contract:'},
+            {type: 'p', text: 'The money-back guarantee is written in the contract. You get your money back in two cases:'},
             {
               type: 'ol',
               items: [
-                'Only your written offer counts, together with any changes we agreed in writing.',
-                'If something is missing, you write to us and we have 30 days to fix it. If we need something from you or from a third party, it can take longer.',
-                'If it is still missing after that, you can end the contract and we refund everything you have paid.\n\nThe program then stays with us, and you get your data in files that open in common programs, such as Excel.',
-                'The guarantee runs until you approve the first version.\n\nIt does not cover problems caused by delays or gaps on your side, by third-party systems such as your ERP, by changes in the law or by changes you asked for.'
+                'If we do not deliver.',
+                'If at any time you are not satisfied with working with us.'
               ]
             },
+            {type: 'p', text: 'The guarantee covers everything that is inside the price.'},
+            {type: 'p', text: 'If we are not really helping you, we do not want your money.'},
             {type: 'p', text: 'Anything about the guarantee: write to info@fijisolutions.net.'}
           ]
         },
@@ -445,7 +457,7 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
                 ['A new ERP, or your ERP partner', 'One system for the whole business', 'A large project that changes what you already have'],
                 ['Generic AI or an AI agent', 'The promise that it runs itself', 'In the preview text of the 10 Greek ads mentioning AI that we looked at in Meta\'s Ad Library on 30 November 2026, none shows a dated result from a named Greek business'],
                 ['A cheaper freelancer', 'A lower fee', 'If they stop halfway, you have paid for something unfinished'],
-                ['Your own system, with us', 'A Greek app for the process you name, next to your ERP', 'Your time: the call, the demo, the access and files we will need, and testing the first version']
+                ['Your own system, with us', 'A Greek app for the process you name, next to your ERP', 'Your time: the call, the demo, the access and files we will need, testing the first version, and the rounds of changes']
               ]
             }
           ]
@@ -457,9 +469,10 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
           title: 'Your own program in place of the old one',
           blocks: [
             {type: 'p', text: 'You see your own demo free, and if it suits you, you get a written offer with one fixed price.'},
-            {type: 'p', text: 'If you agree, you pay half when we sign and the other half when we deliver the first version, 1 to 2 months from the start.'},
-            {type: 'p', text: 'If we do not deliver what your offer says, you get back everything you have paid. The guarantee runs until you approve the first version.'},
-            {type: 'p', text: 'Hosting and maintenance are inside the price until 12 months after the approval.'},
+            {type: 'p', text: 'If you agree, you pay half when we sign. Within one week of the start you have the first working version, with the core of your process.'},
+            {type: 'p', text: 'We go on in small rounds of changes, and you pay the other half when we have delivered everything the offer lists.'},
+            {type: 'p', text: 'If we do not deliver, or if at any time you are not satisfied with working with us, you get your money back.'},
+            {type: 'p', text: 'Hosting and maintenance are inside the price until 12 months after you approve the program.'},
             {type: 'p', text: 'Your next step: fill in the form below.'}
           ]
         }

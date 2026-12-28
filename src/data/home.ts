@@ -77,8 +77,8 @@ export const HOME: Record<Language, HomeCopy> = {
           // (~~'Version 1: The Replacement Build'~~).
           heading: 'Your own program, in place of the old one',
           // 2026-11-30 (D65): ~~'... live within about a month of the build starting.'~~ since 2026-12-28 the
-          // standard client offer's terms (free demo, 1 to 2 months).
-          line: 'Your own program in place of the old one. You see your demo free, and the first version is delivered 1 to 2 months from the start.',
+          // terms of the PDF the Meta leads get (free demo, the first working version within one week).
+          line: 'Your own program in place of the old one. You see your demo free, and the first working version, with the core of your process, is ready within one week of the start.',
         },
         'offers/process-automation': {
           heading: 'Process automation',
@@ -169,8 +169,8 @@ export const HOME: Record<Language, HomeCopy> = {
         'offers/replace-old-software': {
           heading: 'Το δικό σου πρόγραμμα, αντί για το παλιό',
           // 2026-11-30 (D65): ~~«... σε λειτουργία μέσα σε περίπου έναν μήνα ...»~~ since 2026-12-28 the
-          // standard client offer's terms, as in English.
-          line: 'Ένα δικό σου πρόγραμμα στη θέση του παλιού. Βλέπεις δωρεάν το demo σου, και η πρώτη έκδοση παραδίδεται σε 1 με 2 μήνες από την έναρξη.',
+          // PDF's terms, as in English.
+          line: 'Ένα δικό σου πρόγραμμα στη θέση του παλιού. Βλέπεις δωρεάν το demo σου, και η πρώτη λειτουργική έκδοση, με τον πυρήνα της διαδικασίας σου, είναι έτοιμη μέσα σε μία εβδομάδα από την έναρξη.',
         },
         'offers/process-automation': {
           heading: 'Αυτοματοποίηση διαδικασιών',

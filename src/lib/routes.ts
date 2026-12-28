@@ -87,7 +87,8 @@ export const ROUTES: { path: string; priority: number; changeFrequency: Metadata
   // src/data/projects.ts, each with that project's own lastmod. Set the dates to the deploy date if BR-G08 lands
   // later.
   // 2026-10-26 (BR-G25): the index gains Hapimag (part BR-G28); Seaflows gains its screenshot (part BR-G26).
-  {path: '/projects', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-10-26'},
+  // 2026-12-28: PAP Center's card line (delivered, in daily use).
+  {path: '/projects', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-12-28'},
   ...LIVE_PROJECTS.map((p) => ({path: `/projects/${p.slug}`, priority: 0.6, changeFrequency: 'monthly' as const, lastmod: p.lastmod})),
   {path: '/contact', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-10-23'},
   {path: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly', lastmod: '2026-12-11'},
