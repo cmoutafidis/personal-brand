@@ -5,6 +5,7 @@ import type {Language} from '@/types/language';
 import type {BlogInline, BlogPost as BlogPostType} from '@/types/blog';
 import {BLOG_AUTHOR} from '@/lib/person';
 import {blogFigure, figureSrc} from '@/lib/blogFigures';
+import BlogVideo from '@/components/BlogVideo';
 
 // Renders a post's typed body. The post's title is the page's only <h1>; every block here emits
 // h2/h3 or lower.
@@ -182,6 +183,8 @@ export default function BlogPost({post, language}: { post: BlogPostType; languag
                 );
               case 'figure':
                 return <Figure key={i} id={block.figure}/>;
+              case 'video':
+                return <BlogVideo key={i} youtubeId={block.youtubeId} title={block.title} label={block.label} language={language}/>;
               case 'cta':
                 return (
                   <div key={i} className="my-10 rounded-xl border border-primary-200 dark:border-primary-800 bg-primary-50 dark:bg-primary-900/20 p-6">

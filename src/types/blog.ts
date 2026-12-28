@@ -23,10 +23,15 @@ export interface BlogSourcesBlock {type: 'sources'; heading: string; items: {lab
 export interface BlogCtaBlock {type: 'cta'; heading: string; text: string; label: string; href: string}
 /** A diagram from src/data/blog-figures.json, named by id; its file, size, alt text and caption live there (D10). */
 export interface BlogFigureBlock {type: 'figure'; figure: string}
+/** The week's long video (social-media-content G8, weekly-article.md WA6), by its 11 character YouTube id, never a URL.
+ *  Rendered as a click-to-load youtube-nocookie.com embed that makes no YouTube request before the click, and
+ *  emitted as the Article's VideoObject. `title` is the video's own title; `label` is one optional line under it.
+ *  `uploadDate` is when the video went public on YouTube (ISO 8601), for the VideoObject; publishedAt when absent. */
+export interface BlogVideoBlock {type: 'video'; youtubeId: string; title: string; label?: string; uploadDate?: string}
 
 export type BlogBlock =
   | BlogHeadingBlock | BlogSubheadingBlock | BlogParagraphBlock | BlogListBlock
-  | BlogTableBlock | BlogNoteBlock | BlogFaqBlock | BlogSourcesBlock | BlogCtaBlock | BlogFigureBlock;
+  | BlogTableBlock | BlogNoteBlock | BlogFaqBlock | BlogSourcesBlock | BlogCtaBlock | BlogFigureBlock | BlogVideoBlock;
 
 export interface BlogPost {
   id: string;
