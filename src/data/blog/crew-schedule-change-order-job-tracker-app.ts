@@ -32,7 +32,7 @@ const post: BlogPost = {
   metaTitle: 'Crew schedule and change order apps | Fiji Solutions',
   excerpt: 'Your crew schedule, change order log and job tracker share one spreadsheet. Here is where that sheet breaks, and what an app built from its columns does.',
   publishedAt: '2026-10-12',
-  updatedAt: '2026-12-02', // G7 (offer-os smb-go-to-2026-12, 2026-11-30): retired-offer lines rewritten
+  updatedAt: '2026-12-28', // G7 (offer-os smb-go-to-2026-12, 2026-11-30): retired-offer lines rewritten
   readingTime: 6, // round(bodyWords / 140); body is ~890 words with the two cta blocks, ~800 without (2026-10-29)
   tags: ['Spreadsheet to app', 'Construction'],
   body: [

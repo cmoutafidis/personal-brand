@@ -42,7 +42,7 @@ export default function Page() {
       pricingTitle={"How a project is priced"}
       // 2026-11-30 (offer-os SMB plan D85(4), G7 site surfaces round 4): item 2 is the paid-demo start of
       // /offers/replace-old-software, from its 03-copy.md (S07 row 2, the S01 subhead), in place of the struck prototype/sprint line.
-      howPriced={["Every project has a fixed fee for an agreed scope, written down before work starts. We quote it in writing once the scope is agreed, against what your process actually needs.", "When we build a program of your own in place of the old one, we start from your demo: your process as a Figma design you click through. You pay for the demo only if you approve it."]}
+      howPriced={["Every project has a fixed fee for an agreed scope, written down before work starts. We quote it in writing once the scope is agreed, against what your process actually needs.", "When we build a program of your own in place of the old one, we start from a free demo of your own process, which you click through before you sign."]}
       // 2026-11-30 (offer-os SMB plan D79, G7 site surfaces round 3): ~~"Larger builds usually start with a prototype or a
       // sprint. A sprint ends with a presentation day and the next steps in writing."~~ deleted: the software prototype,
       // the AI prototype and the AI development sprint are retired (D34).

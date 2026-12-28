@@ -76,8 +76,9 @@ export const HOME: Record<Language, HomeCopy> = {
           // 2026-11-30 (offer-os SMB plan D78): the offer's English name, offer.yaml offer.name.en
           // (~~'Version 1: The Replacement Build'~~).
           heading: 'Your own program, in place of the old one',
-          // 2026-11-30 (D65): ~~'... live within about a month of the build starting.'~~ now the S19 heading verbatim.
-          line: 'Your own program in place of the old one, and our commitment: the first version live within 1 month of the build starting.',
+          // 2026-11-30 (D65): ~~'... live within about a month of the build starting.'~~ since 2026-12-28 the
+          // standard client offer's terms (free demo, 1 to 2 months).
+          line: 'Your own program in place of the old one. You see your demo free, and the first version is delivered 1 to 2 months from the start.',
         },
         'offers/process-automation': {
           heading: 'Process automation',
@@ -120,7 +121,7 @@ export const HOME: Record<Language, HomeCopy> = {
         {
           id: 'poios-echei-ton-kodika',
           q: 'Who owns the code, the data and the accounts at the end?',
-          a: 'We put it in writing with you before the build starts: who owns the code, the data and the accounts. Some offers set their terms on their own page. When we build your own program in place of the old one: once the full price is paid, all the source code is yours, at no extra charge.',
+          a: 'We put it in writing with you before the build starts: who owns the code, the data and the accounts. Some offers set their terms on their own page.',
         },
       ],
     },
@@ -167,8 +168,9 @@ export const HOME: Record<Language, HomeCopy> = {
       cards: {
         'offers/replace-old-software': {
           heading: 'Το δικό σου πρόγραμμα, αντί για το παλιό',
-          // 2026-11-30 (D65): ~~«... σε λειτουργία μέσα σε περίπου έναν μήνα ...»~~ now the S19 heading verbatim.
-          line: 'Ένα δικό σου πρόγραμμα στη θέση του παλιού. Δεσμευόμαστε ότι η πρώτη έκδοση μπαίνει σε λειτουργία μέσα σε 1 μήνα από την έναρξη της κατασκευής.',
+          // 2026-11-30 (D65): ~~«... σε λειτουργία μέσα σε περίπου έναν μήνα ...»~~ since 2026-12-28 the
+          // standard client offer's terms, as in English.
+          line: 'Ένα δικό σου πρόγραμμα στη θέση του παλιού. Βλέπεις δωρεάν το demo σου, και η πρώτη έκδοση παραδίδεται σε 1 με 2 μήνες από την έναρξη.',
         },
         'offers/process-automation': {
           heading: 'Αυτοματοποίηση διαδικασιών',
@@ -211,7 +213,7 @@ export const HOME: Record<Language, HomeCopy> = {
         {
           id: 'poios-echei-ton-kodika',
           q: 'Ποιος έχει στο τέλος τον κώδικα, τα δεδομένα και τους λογαριασμούς;',
-          a: 'Το γράφουμε μαζί σου πριν ξεκινήσει η υλοποίηση: σε ποιον ανήκουν ο κώδικας, τα δεδομένα και οι λογαριασμοί. Μερικοί τρόποι συνεργασίας έχουν τους όρους τους στη δική τους σελίδα. Όταν φτιάχνουμε ένα δικό σου πρόγραμμα στη θέση του παλιού: μόλις πληρώσεις όλο το ποσό, όλος ο κώδικας είναι δικός σου, χωρίς επιπλέον χρέωση.',
+          a: 'Το γράφουμε μαζί σου πριν ξεκινήσει η υλοποίηση: σε ποιον ανήκουν ο κώδικας, τα δεδομένα και οι λογαριασμοί. Μερικοί τρόποι συνεργασίας έχουν τους όρους τους στη δική τους σελίδα.',
         },
       ],
     },

@@ -12,60 +12,30 @@ import type {ReplaceOldSoftwareOffer} from '@/components/ReplaceOldSoftwareLandi
 // ai-agent redirect here, website-google-ads to /offers/website-seo (D62, next.config.ts). Every site link to the six
 // points here or to website-seo since the same change (D61).
 //
-// PRICES. A set price, shown on its own page in euros (offer-os seo-plan-2026-10 D-08, CLAUDE.md rule 7), and only
-// where 03-copy.md places it: S12 and S19 (S07 lost its heading figure in QA round 1, KN4). Never in the hero, an FAQ answer, the metadata, the og alt text or
-// the JSON-LD (offerSchema.ts emits no `offers` node). Since 2026-11-30 (D69) every price excludes VAT and says so
-// («+ ΦΠΑ» / "plus VAT"): 7.500, 2.000, 5.500, Care 290 a month, Evolve 690 a month and the 1.000 setup. The form's
-// budget options are the buyer's own budget bands (offer.yaml qualification.questions[2]), not our price. No key in
-// this file is named `price`.
+// RE-TERMED 2026-12-28 to the standard client offer of 2026-12-17 and 2026-12-21 (offer-os
+// `companies/fiji-solutions/client-offer/`, vault ADR-047, ADR-049, ADR-050), the terms the Meta leads get. Free demo
+// before signing; one fixed price in a written offer; 50% at signing, 50% at delivery of the first version; 1 to 2
+// months from the start; hosting and maintenance free until 12 months after approval, then Care or Evolve; money back
+// only for non-delivery against the offer, after a 30-day fix period, until approval. These replace the page's terms of
+// 2026-11-30 (two approvals, a paid demo, refund for dissatisfaction, 1 month, at most 2 new clients a month). Every
+// changed Greek line still has to be copied back into 03-copy.md, which held the older terms on 2026-12-28.
 //
-// SPEED ANCHOR (rule 6). Since 2026-11-30 (D65) the commitment is "the first version live within 1 month of the build
-// starting", always with that anchor, as 03-copy.md writes it. The build starts the moment the demo is approved (D66).
+// PRICES. No build price: on 2026-12-28 the records gave no single one (this page's old figure, the Meta lead document
+// and the offers sent in December all differ), and the standard offer prices each project after its demo. The only
+// figures are Care and Evolve in S12, the same in every current record; change them together with the client-offer
+// templates. Never a price per feature or part. Never in the hero, an FAQ answer, the metadata, the og alt text or the
+// JSON-LD. The form's budget options are the buyer's own budget bands, not our price.
 //
-// Synced to 03-copy.md after DECISIONS.md D64 to D71 (2026-11-30): claim mechanics stay off the page (D67), the 2.000
-// always counts (D66), the form has 5 fields with no "How did you hear about us?" (D68: the component passes
-// `questionMarker` as ContactForm's `leadSourceMarker`), no bonus (D71).
+// NEVER on this page (ADR-050): running the program anywhere but on our servers, or a fee for installing it.
 //
-// QA round 5 (2026-11-30): the S16 AI row names its sample of 10 (critic F17), the en S07 row 1 is "The 30-Minute
-// Call" and the el S07 row 5 says «πλάνα φροντίδας» (critic F18, voice.md). For the 375 px check (mobile check 6)
-// long paragraphs are split at their sentence breaks, words unchanged: a 'p' block per paragraph, and "\n\n" inside
-// an FAQ answer, a column, a CTA line or a list item, which the component renders as separate paragraphs. The S07
-// and S16 tables stack on a phone (`stackOnPhone`, mobile check 7).
+// PAP CENTER. Only what the records support: we built its own CRM, starting July 2026, to replace a Windows XP program.
+// No claim of daily use, weekly changes, a go-live date or that it left the old program.
 //
-// Re-synced 2026-11-30 to 03-copy.md after DECISIONS.md D73 to D80 and the greek-copy round 3 drift check:
-// capacity is at most 2 projects in progress at once (D73; ~~«Ξεκινάμε το πολύ 2 νέα έργα τον μήνα» / "We start at
-// most 2 new builds a month"~~, D50), hosting and further work on the live first version until approval are inside the
-// build price and Care or Evolve is billed from the month after approval (D74), the money back runs until 14 days after
-// the client approves and pays for the finished app (D75; ~~"until you accept the finished app"~~, D64), the Greek
-// verb is «εγκρίνεις» and the mechanism «Δύο εγκρίσεις» (D80; ~~«δεχτείς»~~, ~~«Κατασκευή με δύο ναι»~~, ~~«Το πρώτο
-// ναι»~~), the English verb "approve", the English eyebrow is the offer's English name (D78), and the page is trimmed to
-// at most 1,200 counted words per locale (D78: the S05 and S16 intros, the New Era Learning paragraph, 3 FAQ answers,
-// the S19 capacity line and the CTA blocks' risk removers are cut; the component renders the risk remover in the hero
-// only). The "where this sits" foot links left this page the same day (D77, the component).
+// SPEED ANCHOR (rule 6). "1 to 2 months from the start", and S05 box 4 says what the start is.
 //
-// Re-synced 2026-11-30 to 03-copy.md round 10 (DECISIONS.md D81 to D85): capacity is at most 2 new clients a month,
-// and when a month's 2 places are taken the next client waits for the following month (D83; ~~«Δουλεύουμε το πολύ 2
-// έργα ταυτόχρονα» / "We work on at most 2 projects at once"~~, D73, and ~~«Το demo σου το φτιάχνουμε μόνο όταν
-// υπάρχει ελεύθερη θέση.» / "We make your demo only when a place is open."~~ struck); the finished app is presented
-// at the latest 2 weeks after the first version goes live, with 14 days to approve or ask for the money back (D81,
-// S05 box 4); a refund switches the app off and returns the data as an export, without the code (D82, S13 term 3);
-// one AI job is in the build price and the model's running cost is paid at cost (D84, S07 row 3, FAQ 3); S09's
-// 2004-2020 articles are the website's; the S16 AI row reads "dated, named"; the S12 demo-fee line, the form subhead
-// and the S19 "pick a time" clause are cut (D78 cap); the Greek form labels «Το email σου» / «Η εταιρεία σου» are
-// set on this page only (formEmailLabel, formCompanyLabel).
-//
-// Re-synced 2026-11-30 to 03-copy.md QA round 10: the money back runs until 14 days after the client approves the
-// finished app, counted from the approval (D81; ~~"approve and pay for"~~ / ~~«εγκρίνεις και πληρώσεις»~~); the Ο Τόπος
-// Μου unit and its link leave S09 (its archive address redirects to otoposmou.gr, checked 2026-11-30); S05 box 2 no
-// longer ties the written Build Plan to approval; FAQ 3 (el), the S16 AI row and the S15 heading are reworded; S05 box
-// 4, S07 row 3 and S13 terms 3 and 4 (en) render as short paragraphs ("\n\n", which the component now splits in
-// diagram boxes and table cells too), words unchanged.
-//
-// Re-synced 2026-12-01 to 03-copy.md QA round 11: the hero subhead says the finished app is paid when it is approved
-// (~~"only if you approve that too"~~ / ~~«μόνο αν εγκρίνεις κι αυτό»~~), and S12 states D81's deemed approval under its
-// table (critic F1); the written Build Plan comes with the demo's approval (S07 row 2, FAQ 1; critic F3); the S19
-// commitment moves from the H2 into its first paragraph; S07 rows 1 and 2 and the el S16 AI cell split at their
-// sentence breaks (mobile check 6), words unchanged.
+// The form has 5 fields with no "How did you hear about us?" (D68: the component passes `questionMarker` as
+// ContactForm's `leadSourceMarker`). "\n\n" inside a string renders as separate paragraphs, so none runs long on a
+// phone; the S07 and S16 tables stack there (`stackOnPhone`).
 //
 // No FAQPage node: src/lib/faqFreeze.ts blocks new ones, so the FAQ renders as HTML only.
 
@@ -82,10 +52,10 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
   serviceType: 'Custom Software Development',
   copy: {
     el: {
-      // offer.yaml seo.title.el (57 characters) and seo.description.el (155), verbatim.
+      // offer.yaml seo.title.el (57 characters). The description changed 2026-12-28 with the terms; copy it into offer.yaml.
       metaTitle: 'Το δικό σου πρόγραμμα, αντί για το παλιό | Fiji Solutions',
       metaDescription:
-        'Αφήνεις το παλιό πρόγραμμα, το Excel και τα μηνύματα για ένα δικό σου σύστημα, δίπλα στο ERP σου. Δεν πληρώνεις τίποτα πριν δεις και εγκρίνεις το demo σου.',
+        'Αφήνεις το παλιό πρόγραμμα, το Excel και τα μηνύματα για ένα δικό σου σύστημα, δίπλα στο ERP σου. Βλέπεις δωρεάν το demo σου πριν υπογράψεις οτιδήποτε.',
       // offer.yaml seo.primary_keyword and the Greek seo.secondary_keywords.
       metaKeywords:
         'αντικατάσταση προγράμματος, excel σε εφαρμογή, κατασκευή εφαρμογών, ανάπτυξη λογισμικού, custom software, εταιρεία λογισμικού',
@@ -96,11 +66,10 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
       eyebrow: 'Για επιχειρήσεις που δουλεύουν ακόμα με παλιό πρόγραμμα, με Excel και με μηνύματα',
       title: 'Το δικό σου πρόγραμμα, αντί για το παλιό. Βλέπεις το demo σου πριν πληρώσεις οτιδήποτε.',
       subhead:
-        'Δουλεύουμε με δύο εγκρίσεις: πληρώνεις το demo σου μόνο αν το εγκρίνεις, και το έτοιμο πρόγραμμα όταν εγκρίνεις κι αυτό.',
+        'Το demo είναι δωρεάν. Αν σου κάνει, παίρνεις γραπτή προσφορά με μία σταθερή τιμή, και υπογράφεις μόνο αν συμφωνείς.',
       button: 'Κλείνω τη δωρεάν κλήση των 30 λεπτών',
-      // QA round 8 (2026-11-30, critic HS2): the hero names the guarantee's two cases, as S13 and S19 do; two paragraphs.
-      riskRemover: 'Αν δεν παραδώσουμε ή δεν σε ικανοποιεί η συνεργασία μας, σου επιστρέφουμε όλα τα χρήματα που έχεις πληρώσει για την κατασκευή.\n\nΑυτό ισχύει οποιαδήποτε στιγμή μέχρι 14 μέρες αφού εγκρίνεις το έτοιμο πρόγραμμα.',
-      heroProof: 'Το PAP Center στη Θεσσαλονίκη άφησε το παλιό του πρόγραμμα για ένα CRM που φτιάξαμε εμείς, σε λειτουργία από τον Σεπτέμβριο του 2026.',
+      riskRemover: 'Αν δεν παραδώσουμε αυτό που γράφει η προσφορά σου, σου επιστρέφουμε όσα έχεις πληρώσει.\n\nΗ εγγύηση ισχύει μέχρι να εγκρίνεις την πρώτη έκδοση, και οι όροι της γράφονται στη σύμβαση.',
+      heroProof: 'Ξεκινώντας τον Ιούλιο του 2026, φτιάξαμε για το PAP Center στη Θεσσαλονίκη δικό του CRM, για να αντικαταστήσει ένα πρόγραμμα φτιαγμένο για Windows XP.',
 
       sections: [
         {
@@ -126,25 +95,16 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {
           kind: 'content',
           id: 's05-mechanism',
-          title: 'Δύο εγκρίσεις: το πρόγραμμά σου προχωράει όταν το εγκρίνεις εσύ',
+          title: 'Πρώτα βλέπεις το demo σου, μετά υπογράφεις',
           blocks: [
             {
               type: 'diagram',
               boxes: [
-                {title: 'Πρώτα: η κλήση των 30 λεπτών.', text: 'Σου δείχνουμε σε demo ένα πρόγραμμα που έχουμε φτιάξει, με δοκιμαστικά δεδομένα.'},
-                {
-                  title: 'Πρώτη έγκριση: το demo.',
-                  text: 'Σου το παρουσιάζουμε, και αν το εγκρίνεις, πληρώνεις την αμοιβή του demo και ξεκινάμε αμέσως. Αν έχουν ήδη καλυφθεί οι 2 θέσεις του μήνα, ξεκινάμε τον επόμενο μήνα.'
-                },
-                {
-                  title: 'Η δέσμευσή μας: η πρώτη έκδοση σε λειτουργία μέσα σε 1 μήνα από την έναρξη.',
-                  text: 'Μέχρι να εγκρίνεις το έτοιμο πρόγραμμα, τη φιλοξενούμε και συνεχίζουμε να την εξελίσσουμε, χωρίς επιπλέον χρέωση.'
-                },
-                {
-                  title: 'Δεύτερη έγκριση: το έτοιμο πρόγραμμα.',
-                  text: 'Σου το παρουσιάζουμε το αργότερο 2 εβδομάδες αφού μπει σε λειτουργία η πρώτη έκδοση.\n\nΩς τότε έχουμε περάσει τα παλιά δεδομένα, όσα μπορούν να βγουν από το παλιό πρόγραμμα ή το Excel, και έχουμε εκπαιδεύσει τους υπαλλήλους σου.\n\nΜετά την παρουσίαση έχεις 14 μέρες να το εγκρίνεις και να πληρώσεις το υπόλοιπο, ή να ζητήσεις πίσω τα χρήματά σου.\n\nΑν δεν μας απαντήσεις μέσα σε αυτές τις 14 μέρες, το θεωρούμε εγκεκριμένο.'
-                },
-                {title: 'Μετά τη δεύτερη έγκριση:', text: 'Care ή Evolve, με χρέωση από τον επόμενο μήνα, ή παίρνεις τον κώδικα.'}
+                {title: 'Η κλήση των 30 λεπτών, δωρεάν.', text: 'Βλέπουμε μαζί το πρόγραμμα ή τη διαδικασία που σε δυσκολεύει περισσότερο.'},
+                {title: 'Το demo σου, δωρεάν.', text: 'Αν αποφασίσουμε μαζί ότι αξίζει να προχωρήσουμε, φτιάχνουμε ένα demo για τη δική σου διαδικασία.\n\nΤο δοκιμάζεις με κλικ, μας λες τι δεν στέκει και το διορθώνουμε.'},
+                {title: 'Η γραπτή προσφορά.', text: 'Γράφει όλες τις λειτουργίες της πρώτης έκδοσης και μία σταθερή τιμή για όλες μαζί.\n\nΑν συμφωνείς, υπογράφουμε και πληρώνεις τα μισά.'},
+                {title: 'Η πρώτη έκδοση, σε 1 με 2 μήνες από την έναρξη.', text: 'Έναρξη είναι η μέρα που έχουμε υπογράψει, έχεις πληρώσει την πρώτη δόση και έχουμε τις προσβάσεις και τα αρχεία που χρειαζόμαστε.\n\nΜε την παράδοση πληρώνεις τα άλλα μισά.'},
+                {title: 'Η έγκρισή σου, και 12 μήνες χωρίς μηνιαία χρέωση.', text: 'Έχεις 10 εργάσιμες μέρες να μας γράψεις τι δεν δουλεύει όπως λέει η προσφορά, και το διορθώνουμε. Αν δεν μας γράψεις τίποτα ως τότε, η έκδοση θεωρείται εγκεκριμένη.\n\nΑπό την έγκριση και για 12 μήνες, η φιλοξενία και η συντήρηση είναι μέσα στην τιμή.'}
               ]
             }
           ]
@@ -152,13 +112,12 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {
           kind: 'content',
           id: 's09-proof',
-          title: 'Το PAP Center στη Θεσσαλονίκη άφησε το παλιό του πρόγραμμα για ένα που φτιάξαμε εμείς, σε λειτουργία από τον Σεπτέμβριο του 2026',
+          title: 'Για το PAP Center φτιάξαμε δικό του CRM, για να αντικαταστήσει ένα πρόγραμμα φτιαγμένο για Windows XP',
           blocks: [
             {type: 'p', text: 'Το PAP Center είναι κέντρο τριχόπτωσης και προσθετικής μαλλιών στη Θεσσαλονίκη.'},
-            {type: 'p', text: 'Διαχειριζόταν τους πελάτες, την αποθήκη, τα έξοδα και τις αναφορές του με ένα παλιό πρόγραμμα φτιαγμένο για Windows XP.'},
+            {type: 'p', text: 'Όταν ξεκινήσαμε, τον Ιούλιο του 2026, οι πελάτες, η αποθήκη, τα έξοδα και οι αναφορές του ήταν σε ένα παλιό πρόγραμμα φτιαγμένο για Windows XP.'},
             {type: 'p', text: 'Στα σημερινά Windows δεν δούλευε πια σωστά, και το κέντρο φοβόταν ότι θα σταματήσει τελείως.'},
-            {type: 'p', text: 'Ξεκινήσαμε να φτιάχνουμε το νέο του CRM τον Ιούλιο του 2026, και μπήκε σε λειτουργία τον Σεπτέμβριο του 2026.'},
-            {type: 'p', text: 'Το προσωπικό το χρησιμοποιεί κάθε μέρα, και από τον Ιούλιο του 2026 κάνουμε αλλαγές κάθε εβδομάδα.'},
+            {type: 'p', text: 'Του φτιάξαμε ένα CRM στα μέτρα του, για να αντικαταστήσει το παλιό πρόγραμμα.'},
             {type: 'caseStudy', text: 'Δες πώς φτιάξαμε το CRM του PAP Center', href: PROJECT.papCenter.el, location: 's09-project-pap-center'},
             {type: 'p', text: 'Η Fiji Solutions είναι Snowflake AI Data Cloud Select Partner, και θα μας βρεις στον κατάλογο συνεργατών της Snowflake.'}
           ]
@@ -166,7 +125,7 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {
           kind: 'content',
           id: 's07-offer-stack',
-          title: 'Πέντε μέρη, και η κατασκευή έχει μία σταθερή τιμή',
+          title: 'Από τη δωρεάν κλήση ως τους 12 μήνες φιλοξενίας',
           blocks: [
             {
               type: 'table',
@@ -174,69 +133,69 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
               stackOnPhone: true,
               rowHeaders: true,
               rows: [
-                ['Η κλήση των 30 λεπτών', 'Δωρεάν, για ένα πρόγραμμα ή μία διαδικασία που θέλεις να αλλάξεις.\n\nΣου δείχνουμε σε demo ένα πρόγραμμα που έχουμε φτιάξει, με δοκιμαστικά δεδομένα, και στο τέλος ξέρεις αν σου ταιριάζει.\n\nΣτην κλήση δεν φτιάχνουμε σχέδια για σένα.'],
-                ['Το δικό σου demo', 'Η δική σου διαδικασία σε σχέδιο Figma και σε demo που το δοκιμάζεις με κλικ.\n\nΑν το εγκρίνεις στην παρουσίασή του, παίρνεις και το γραπτό σχέδιο κατασκευής: οθόνες, ρόλοι, η μεταφορά των δεδομένων και τι μένει απέξω.'],
-                ['Το πρόγραμμά σου, σε λειτουργία', 'Μια web εφαρμογή στα ελληνικά για τη διαδικασία που διαλέγεις, δίπλα στο ERP που έχεις: έως 5 οθόνες και 3 ρόλους, με το πολύ 4 συναντήσεις.\n\nΑν ταιριάζει στη διαδικασία σου, περιλαμβάνει και μία δουλειά που την κάνει το AI, για παράδειγμα διαβάζει τις παραγγελίες που σου έρχονται.\n\nΤη χρήση του μοντέλου AI την πληρώνεις εσύ, ακριβώς όσο κοστίζει.\n\nΔεσμευόμαστε ότι η πρώτη έκδοση μπαίνει σε λειτουργία μέσα σε 1 μήνα από την έναρξη της κατασκευής, και εκπαιδεύουμε τους υπαλλήλους σου.'],
-                ['Τα παλιά σου δεδομένα, στο νέο πρόγραμμα', 'Μία μεταφορά των παλιών δεδομένων, όπου το παλιό πρόγραμμα ή το Excel επιτρέπει εξαγωγή.'],
-                ['Ο κώδικας, δικός σου', 'Μετά τη δεύτερη έγκριση διαλέγεις Care ή Evolve, μηνιαία πλάνα φροντίδας με δική τους τιμή. Ή, αφού εξοφλήσεις, παίρνεις όλο τον κώδικα χωρίς επιπλέον χρέωση.']
+                ['Η κλήση των 30 λεπτών', 'Δωρεάν, για ένα πρόγραμμα ή μία διαδικασία που θέλεις να αλλάξεις. Δεν έχεις καμία υποχρέωση να προχωρήσεις.'],
+                ['Το δικό σου demo', 'Δωρεάν, πριν υπογράψεις. Βλέπεις τη δική σου διαδικασία στην οθόνη, με δοκιμαστικά δεδομένα, και τη δοκιμάζεις με κλικ.'],
+                ['Η γραπτή προσφορά', 'Τι μπαίνει στην πρώτη έκδοση, τι μένει για αργότερα, πότε παραδίδεται και πόσο κοστίζει, με μία τιμή για όλα.'],
+                ['Το πρόγραμμά σου', 'Μια εφαρμογή στα ελληνικά για τη διαδικασία που διαλέγεις, δίπλα στο ERP που έχεις, με όλες τις λειτουργίες που γράφει η προσφορά.\n\nΑν ταιριάζει στη διαδικασία σου, βάζουμε και μια δουλειά που την κάνει το AI, για παράδειγμα να διαβάζει τις παραγγελίες που σου έρχονται.\n\nΌταν εξοφλήσεις την τιμή, το πρόγραμμα ανήκει σε σένα.'],
+                ['Φιλοξενία και συντήρηση για 12 μήνες', 'Μέσα στην τιμή, μέχρι να κλείσουν 12 μήνες από την έγκριση της πρώτης έκδοσης. Διορθώνουμε ό,τι δεν δουλεύει σωστά και κάνουμε μία μικρή αλλαγή τον μήνα.']
               ]
             },
-            {type: 'p', text: 'Δεν περιλαμβάνει νέο ERP, myDATA ή ηλεκτρονική τιμολόγηση, e-shop, site ή εφαρμογή για κινητό.'},
-            {type: 'p', text: 'Η πρώτη έκδοση είναι μικρή επίτηδες, γιατί με αυτά τα όρια η τιμή μένει σταθερή.'},
+            {type: 'p', text: 'Δεν περιλαμβάνει νέο ERP, myDATA ή ηλεκτρονική τιμολόγηση, e-shop ή site.'},
+            {type: 'p', text: 'Ξεκινάμε από μία διαδικασία, γιατί με καθαρά όρια η τιμή μένει σταθερή.'},
             {type: 'p', text: 'Αν θέλεις να αλλάξεις όλη την επιχείρηση μονομιάς, αυτή η πρόταση δεν σου κάνει.'}
           ]
         },
         {
           kind: 'cta',
           id: 's18-cta-1',
-          text: 'Στην κλήση των 30 λεπτών μας δείχνεις πού γίνεται σήμερα η δουλειά.\n\nΑναλαμβάνουμε το πολύ 2 νέους πελάτες τον μήνα.'
+          text: 'Στην κλήση των 30 λεπτών μας δείχνεις πού γίνεται σήμερα η δουλειά.'
         },
         {
           kind: 'content',
           id: 's12-what-it-costs',
-          title: 'Δύο πληρωμές, και την καθεμία την πληρώνεις μετά από δική σου έγκριση',
+          title: 'Μία σταθερή τιμή, και την ξέρεις πριν υπογράψεις',
           blocks: [
             {type: 'p', text: 'Πρώτα οι δικοί σου αριθμοί: ώρες την εβδομάδα σε αυτή τη δουλειά × άτομα × εβδομάδες τον χρόνο × ωριαίο κόστος ανά άτομο.'},
             {type: 'p', text: 'Τόσο σου κοστίζει κάθε χρόνο αν η δουλειά μείνει όπως είναι.'},
-            {type: 'p', text: 'Απέναντι σε αυτό, η κατασκευή κοστίζει 7.500 € + ΦΠΑ, σε δύο πληρωμές:'},
+            {type: 'p', text: 'Απέναντι σε αυτό, η κατασκευή έχει μία σταθερή τιμή για όλα όσα γράφει η προσφορά σου.'},
+            {type: 'p', text: 'Το ποσό εξαρτάται από τρία πράγματα: πόσο μεγάλη είναι η διαδικασία, με πόσα άλλα προγράμματα πρέπει να συνδεθεί και πόσα παλιά δεδομένα πρέπει να μεταφερθούν.'},
+            {type: 'p', text: 'Πληρώνεις σε δύο δόσεις:'},
             {
               type: 'table',
-              head: ['Πότε', 'Ποσό'],
+              head: ['Πότε', 'Πόσο'],
               rowHeaders: true,
               rows: [
-                ['Όταν εγκρίνεις το demo σου', '2.000 € + ΦΠΑ'],
-                ['Όταν εγκρίνεις το έτοιμο πρόγραμμα', '5.500 € + ΦΠΑ'],
-                ['Σύνολο', '7.500 € + ΦΠΑ']
+                ['Με την υπογραφή', '50%'],
+                ['Με την παράδοση της πρώτης έκδοσης', '50%']
               ]
             },
-            {type: 'p', text: 'Αν δεν μας απαντήσεις μέσα σε 14 μέρες από την παρουσίαση του έτοιμου προγράμματος, το θεωρούμε εγκεκριμένο.'},
-            {type: 'p', text: 'Μέχρι να εγκρίνεις το έτοιμο πρόγραμμα, φιλοξενούμε την πρώτη έκδοση και συνεχίζουμε να την εξελίσσουμε χωρίς επιπλέον χρέωση.'},
-            {type: 'p', text: 'Αν τα παλιά δεδομένα δεν μπορούν να εξαχθούν μέσα σε 3 εργάσιμες μέρες, η μεταφορά βγαίνει από τη συμφωνία.'},
-            {type: 'p', text: 'Τότε αφαιρούμε 500 € από την τελική πληρωμή.'},
-            {type: 'p', text: 'Μετά τη δεύτερη έγκριση διαλέγεις ανάμεσα σε τρία. Το Care και το Evolve χρεώνονται από τον επόμενο μήνα:'},
+            {type: 'p', text: 'Στην τιμή προστίθεται ΦΠΑ. Αν σε βολεύει άλλος τρόπος πληρωμής, το συζητάμε.'},
+            {type: 'p', text: 'Από την υπογραφή μέχρι να κλείσουν 12 μήνες από την έγκριση της πρώτης έκδοσης, η φιλοξενία και η συντήρηση δεν έχουν μηνιαία χρέωση.'},
+            {type: 'p', text: 'Έναν μήνα πριν τελειώσει αυτό το διάστημα σου το θυμίζουμε, και διαλέγεις ένα από τα δύο πλάνα:'},
             {
               type: 'ul',
               items: [
                 {lead: 'Care, 290 € + ΦΠΑ τον μήνα:', text: 'φιλοξενία, αντίγραφα ασφαλείας, παρακολούθηση, διορθώσεις, ενημερώσεις ασφαλείας και μία μικρή αλλαγή τον μήνα.'},
-                {lead: 'Evolve, 690 € + ΦΠΑ τον μήνα:', text: 'ό,τι έχει το Care, και αλλαγές κάθε εβδομάδα από μια λίστα που κρατάμε μαζί, με μία ωριαία συνάντηση τον μήνα.'},
-                {lead: 'Ο κώδικας:', text: 'τον διαχειρίζεσαι εσύ, με δική σου ευθύνη.\n\nΑν θέλεις να τον εγκαταστήσουμε εμείς σε δικό σου υπολογιστή ή server, κοστίζει 1.000 € + ΦΠΑ, μία φορά.'}
+                {lead: 'Evolve, 690 € + ΦΠΑ τον μήνα:', text: 'ό,τι έχει το Care, και αλλαγές κάθε εβδομάδα από μια λίστα που ορίζεις εσύ, με μία ωριαία συνάντηση τον μήνα.'}
               ]
-            }
+            },
+            {type: 'p', text: 'Το πρόγραμμα τρέχει στους servers μας όσο έχεις ένα από τα δύο. Αν δεν διαλέξεις, συνεχίζουμε με το Care.'},
+            {type: 'p', text: 'Τα σταματάς όποτε θέλεις, και η χρέωση σταματά στο τέλος του επόμενου μήνα.'}
           ]
         },
         {
           kind: 'content',
           id: 's13-guarantee',
-          title: 'Τα χρήματα πίσω, οποιαδήποτε στιγμή μέχρι 14 μέρες αφού εγκρίνεις το έτοιμο πρόγραμμα',
+          title: 'Τα χρήματά σου πίσω, αν δεν παραδώσουμε αυτό που γράφει η προσφορά',
           blocks: [
-            {type: 'p', text: 'Οι όροι της εγγύησης:'},
+            {type: 'p', text: 'Οι όροι της εγγύησης, που γράφονται και στη σύμβαση:'},
             {
               type: 'ol',
               items: [
-                'Ισχύει από την πρώτη σου πληρωμή, την αμοιβή του demo.',
-                'Ισχύει σε δύο περιπτώσεις: αν δεν παραδώσουμε, ή αν δεν σε ικανοποιεί η συνεργασία μας.',
-                'Σου επιστρέφουμε όλα τα χρήματα που μας έχεις πληρώσει για την κατασκευή: την αμοιβή του demo και την τελική πληρωμή.\n\nΑν πάρεις πίσω τα χρήματα, κλείνουμε το πρόγραμμα και σου δίνουμε τα δεδομένα σου σε αρχείο, χωρίς τον κώδικα.',
-                'Η εγγύηση τελειώνει 14 μέρες αφού εγκρίνεις το έτοιμο πρόγραμμα.\n\nΔεν καλύπτει το Care, το Evolve ή την εγκατάσταση του κώδικα.'
+                'Μετράει μόνο η γραπτή προσφορά σου, μαζί με όσες αλλαγές συμφωνήσαμε γραπτά.',
+                'Αν λείπει κάτι, μας το γράφεις και έχουμε 30 μέρες να το διορθώσουμε. Αν χρειαζόμαστε στοιχεία από σένα ή από τρίτους, μπορεί να πάρει περισσότερο.',
+                'Αν λείπει ακόμα και μετά από αυτό, μπορείς να λύσεις τη σύμβαση, και σου επιστρέφουμε όλα όσα έχεις πληρώσει.\n\nΤότε το πρόγραμμα μένει σε εμάς, κι εσύ παίρνεις τα δεδομένα σου σε αρχεία που ανοίγουν με κοινά προγράμματα, π.χ. με το Excel.',
+                'Η εγγύηση ισχύει μέχρι να εγκρίνεις την πρώτη έκδοση.\n\nΔεν καλύπτει προβλήματα από δικές σου καθυστερήσεις ή ελλείψεις, από συστήματα τρίτων όπως το ERP σου, από αλλαγές νόμων ή από αλλαγές που ζήτησες εσύ.'
               ]
             },
             {type: 'p', text: 'Για ό,τι αφορά την εγγύηση, γράψε μας στο info@fijisolutions.net.'}
@@ -245,7 +204,7 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {
           kind: 'cta',
           id: 's18-cta-2',
-          text: 'Δεν πληρώνεις τίποτα πριν εγκρίνεις το demo σου.'
+          text: 'Δεν πληρώνεις τίποτα πριν δεις το demo σου και υπογράψουμε.'
         },
         {
           kind: 'content',
@@ -263,7 +222,7 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
                 ['Νέο ERP, ή ο συνεργάτης του ERP σου', 'Ένα σύστημα για όλη την επιχείρηση', 'Ένα μεγάλο έργο που αλλάζει ό,τι ήδη έχεις'],
                 ['Γενικό AI ή AI agent', 'Η υπόσχεση ότι θα τα κάνει μόνο του', 'Στις 30 Νοεμβρίου 2026 κοιτάξαμε στη Βιβλιοθήκη Διαφημίσεων της Meta 10 ελληνικές διαφημίσεις που αναφέρουν AI.\n\nΣτο κείμενο της προεπισκόπησής τους, καμία δεν δείχνει αποτέλεσμα από ελληνική επιχείρηση που να λέει ποια είναι και πότε το πέτυχε'],
                 ['Ένας πιο φθηνός freelancer', 'Χαμηλότερη αμοιβή', 'Αν σταματήσει στη μέση, έχεις πληρώσει για κάτι που δεν τελείωσε'],
-                ['Το δικό σου πρόγραμμα, με εμάς', 'Μια web εφαρμογή στα ελληνικά για τη διαδικασία που διαλέγεις, δίπλα στο ERP σου', 'Τον χρόνο σου: την κλήση, την παρουσίαση του demo και το πολύ 4 συναντήσεις']
+                ['Το δικό σου πρόγραμμα, με εμάς', 'Μια εφαρμογή στα ελληνικά για τη διαδικασία που διαλέγεις, δίπλα στο ERP σου', 'Τον χρόνο σου: την κλήση, το demo, τις προσβάσεις και τα αρχεία που θα χρειαστούμε, και τη δοκιμή της πρώτης έκδοσης']
               ]
             }
           ]
@@ -271,26 +230,13 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {kind: 'faq', id: 's15-faq', title: 'Η τιμή είναι σταθερή, το ERP σου μένει και το AI μπαίνει όπου ταιριάζει'},
         {
           kind: 'content',
-          id: 's14-capacity',
-          title: 'Αναλαμβάνουμε το πολύ 2 νέους πελάτες τον μήνα',
-          blocks: [
-            {type: 'p', text: 'Όταν καλυφθούν οι 2 θέσεις ενός μήνα, όποιος έρθει μετά περιμένει ως τον επόμενο μήνα.'}
-          ]
-        },
-        {
-          kind: 'content',
           id: 's19-close',
           title: 'Ένα δικό σου πρόγραμμα στη θέση του παλιού',
           blocks: [
-            {type: 'p', text: 'Δεσμευόμαστε ότι η πρώτη έκδοση μπαίνει σε λειτουργία μέσα σε 1 μήνα από την έναρξη της κατασκευής.'},
-            // QA round 7 (2026-11-30, KN7): the capacity line is back as the second-to-last paragraph (D73, worded per D83 since
-            // round 10); ~~«Στην κλήση των 30
-            // λεπτών μας δείχνεις πού γίνεται σήμερα η δουλειά. Ύστερα βλέπεις»~~ is cut (CTA block 1 says it).
-            {type: 'p', text: 'Βλέπεις το δικό σου demo, και αν το εγκρίνεις, πληρώνεις 2.000 € + ΦΠΑ και ξεκινάμε την κατασκευή.'},
-            {type: 'p', text: 'Αν εγκρίνεις το έτοιμο πρόγραμμα, πληρώνεις τα υπόλοιπα 5.500 € + ΦΠΑ, συνολικά 7.500 € + ΦΠΑ.'},
-            {type: 'p', text: 'Αν δεν παραδώσουμε ή δεν σε ικανοποιεί η συνεργασία μας, σου επιστρέφουμε όλα τα χρήματα που έχεις πληρώσει για την κατασκευή.'},
-            {type: 'p', text: 'Αυτό ισχύει οποιαδήποτε στιγμή μέχρι 14 μέρες αφού εγκρίνεις το έτοιμο πρόγραμμα.'},
-            {type: 'p', text: 'Αναλαμβάνουμε το πολύ 2 νέους πελάτες τον μήνα.'},
+            {type: 'p', text: 'Βλέπεις δωρεάν το δικό σου demo, και αν σου κάνει, παίρνεις γραπτή προσφορά με μία σταθερή τιμή.'},
+            {type: 'p', text: 'Αν συμφωνείς, πληρώνεις τα μισά με την υπογραφή και τα άλλα μισά με την παράδοση της πρώτης έκδοσης, σε 1 με 2 μήνες από την έναρξη.'},
+            {type: 'p', text: 'Αν δεν παραδώσουμε αυτό που γράφει η προσφορά σου, σου επιστρέφουμε όσα έχεις πληρώσει. Η εγγύηση ισχύει μέχρι να εγκρίνεις την πρώτη έκδοση.'},
+            {type: 'p', text: 'Η φιλοξενία και η συντήρηση είναι μέσα στην τιμή, μέχρι να κλείσουν 12 μήνες από την έγκριση.'},
             {type: 'p', text: 'Επόμενο βήμα: συμπλήρωσε τη φόρμα παρακάτω.'}
           ]
         }
@@ -299,9 +245,9 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
       // S15. Four answers since the D78 trim (2026-11-30). The questions are in the buyer's voice, so «Ποιοι είστε»
       // addresses Fiji. No answer carries a euro figure. Rendered as HTML only (no FAQPage node, faqFreeze.ts).
       faqs: [
-        {q: '«Θα κρατήσει η τιμή και ό,τι συμφωνήσαμε, ή θα βγουν έξτρα στην πορεία;»', a: 'Η τιμή είναι σταθερή για ό,τι γράφει το σχέδιο κατασκευής, που το παίρνεις γραπτό όταν εγκρίνεις το demo σου: τι μπαίνει και τι μένει απέξω.\n\nΌ,τι βγαίνει έξω από αυτό γίνεται δεύτερη έκδοση με δική της τιμή, και μπορείς να πεις όχι.'},
+        {q: '«Θα κρατήσει η τιμή και ό,τι συμφωνήσαμε, ή θα βγουν έξτρα στην πορεία;»', a: 'Η τιμή είναι σταθερή για όλα όσα γράφει η προσφορά σου, και την έχεις γραπτή πριν υπογράψεις.\n\nΑν αργότερα θελήσεις νέα λειτουργία, σου στέλνουμε χωριστή προσφορά πριν ξεκινήσουμε, και μπορείς να πεις όχι.'},
         {q: '«Έχουμε ήδη ERP. Πρέπει να το αλλάξουμε;»', a: 'Όχι. ERP δεν πουλάμε. Το νέο πρόγραμμα μπαίνει δίπλα σε αυτό που έχεις.'},
-        {q: '«Δεν μπορεί πια να το κάνει αυτό το AI;»', a: 'Αν το AI ταιριάζει σε μία δουλειά της διαδικασίας σου, για παράδειγμα να διαβάζει τις παραγγελίες που έρχονται, το βάζουμε να την κάνει, και αυτό μπαίνει στην τιμή της κατασκευής.\n\nΤη χρήση του μοντέλου AI την πληρώνεις εσύ, ακριβώς όσο κοστίζει.\n\nΤο πρόγραμμα που ανοίγουν κάθε μέρα οι υπάλληλοί σου δεν εξαρτάται από το AI.'},
+        {q: '«Δεν μπορεί πια να το κάνει αυτό το AI;»', a: 'Αν το AI ταιριάζει σε μία δουλειά της διαδικασίας σου, για παράδειγμα να διαβάζει τις παραγγελίες που έρχονται, το βάζουμε να την κάνει, και το γράφουμε στην προσφορά, στην ίδια σταθερή τιμή.\n\nΤο πρόγραμμα που ανοίγουν κάθε μέρα οι υπάλληλοί σου δεν εξαρτάται από το AI.'},
         {q: '«Ποιοι είστε;»', a: 'Η Fiji Solutions, εταιρεία λογισμικού στη Θεσσαλονίκη.\n\nΟ ιδρυτής μας έχει πάνω από δέκα χρόνια εμπειρία στην κατασκευή λογισμικού, σε τράπεζες, τουρισμό, τηλεπικοινωνίες, υγεία και διαδικτυακή εκπαίδευση.\n\nΔεσμευόμαστε ότι από την πρώτη κλήση μέχρι να μπει σε λειτουργία το πρόγραμμα, μιλάς απευθείας μαζί του.'}
       ],
 
@@ -327,7 +273,7 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
       },
       // QA round 2 (2026-11-30, critic F15): the submit button says what it does; the in-page buttons keep `button`.
       formSubmit: 'Στέλνω τις απαντήσεις μου',
-      formMicrocopy: 'Δεν πληρώνεις τίποτα πριν εγκρίνεις το demo σου.',
+      formMicrocopy: 'Δεν πληρώνεις τίποτα πριν δεις το demo σου και υπογράψουμε.',
       formSuccess: 'Ευχαριστούμε, το λάβαμε. Διάλεξε τώρα ώρα για την κλήση των 30 λεπτών.',
       formSuccessUnder5k: 'Ευχαριστούμε, το λάβαμε. Θα σου απαντήσουμε με email.',
       formSendError: 'Κάτι πήγε στραβά. Δοκίμασε ξανά ή γράψε μας στο info@fijisolutions.net.',
@@ -337,10 +283,10 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
     },
 
     en: {
-      // offer.yaml seo.title.en (58 characters) and seo.description.en (153), verbatim.
+      // offer.yaml seo.title.en (58 characters). The description changed 2026-12-28 with the terms; copy it into offer.yaml.
       metaTitle: 'Replace old software with your own system | Fiji Solutions',
       metaDescription:
-        'Move work from the old program, Excel and messages into a system of your own, next to the ERP you keep. Pay nothing before you see and approve your demo.',
+        'Move work from the old program, Excel and messages into a system of your own, next to the ERP you keep. You see your demo free, before you sign anything.',
       // TODO(charis): no English keyword research exists (offer.yaml seo.secondary_keywords); no metaKeywords until one is confirmed.
       ogAlt: 'Fiji Solutions: Replace your old program with one of your own. See your demo before you pay a cent.',
 
@@ -349,10 +295,10 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
       eyebrow: 'Your own program, in place of the old one',
       title: 'Replace your old program with one of your own. See your demo before you pay a cent.',
       subhead:
-        'We call it the Two-Yes Build: you pay for your own demo only if you approve it, and for the finished app when you approve that too.',
+        'The demo is free. If it suits you, you get a written offer with one fixed price, and you sign only if you agree.',
       button: 'Book my free 30-minute call',
-      riskRemover: 'If we do not deliver or you are not happy with how we work together, you get back all the money you have paid for the build.\n\nThat holds at any point until 14 days after you approve the finished app.',
-      heroProof: 'PAP Center in Thessaloniki replaced its old program with a CRM we built, live since September 2026.',
+      riskRemover: 'If we do not deliver what your offer says, you get back everything you have paid.\n\nThe guarantee runs until you approve the first version, and its terms are written in the contract.',
+      heroProof: 'Starting in July 2026, we built PAP Center in Thessaloniki its own CRM, to replace a program made for Windows XP.',
 
       sections: [
         {
@@ -372,22 +318,16 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {
           kind: 'content',
           id: 's05-mechanism',
-          title: 'The Two-Yes Build: your system moves forward on your two yeses',
+          title: 'First you see your demo, then you sign',
           blocks: [
             {
               type: 'diagram',
               boxes: [
-                {title: 'First: the 30-minute call.', text: 'We show you a demo of a system we have built, on mock data.'},
-                {title: 'Yes one: your demo walkthrough.', text: 'If you approve it, you pay its fee and the build starts right away. If this month\'s 2 places are already taken, it starts the next month.'},
-                {
-                  title: 'Within 1 month of the build starting: the first version live, as we commit.',
-                  text: 'Until you approve the finished app, we host it and keep developing it, inside the build price.'
-                },
-                {
-                  title: 'Yes two: the finished app.',
-                  text: 'We present it at the latest 2 weeks after the first version goes live, with your old data moved in where it could be exported and your staff trained.\n\nYou then have 14 days to approve it and pay the rest, or to ask for your money back.\n\nIf you do not answer within those 14 days, it counts as approved.'
-                },
-                {title: 'After yes two.', text: 'Care or Evolve, billed from the following month, or you take the code.'}
+                {title: 'The 30-minute call, free.', text: 'We look together at the program or process that gives you the most trouble.'},
+                {title: 'Your demo, free.', text: 'If we decide together that it is worth going ahead, we make a demo for your own process.\n\nYou click through it, tell us what is off, and we correct it.'},
+                {title: 'The written offer.', text: 'It lists every feature of the first version and one fixed price for all of them together.\n\nIf you agree, we sign and you pay half.'},
+                {title: 'The first version, 1 to 2 months from the start.', text: 'The start is the day we have signed, you have paid the first half and we have the access and files we need.\n\nYou pay the other half on delivery.'},
+                {title: 'Your approval, and 12 months with no monthly fee.', text: 'You have 10 working days to write to us about anything that does not work as the offer says, and we fix it. If you write nothing by then, the version counts as approved.\n\nFor 12 months from the approval, hosting and maintenance are inside the price.'}
               ]
             }
           ]
@@ -395,13 +335,12 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {
           kind: 'content',
           id: 's09-proof',
-          title: 'PAP Center in Thessaloniki left its old program for one we built, live since September 2026',
+          title: 'We built PAP Center its own CRM, to replace a program made for Windows XP',
           blocks: [
             {type: 'p', text: 'PAP Center is a hair-loss and hair prosthetics centre in Thessaloniki.'},
-            {type: 'p', text: 'It ran its customers, stock, expenses and reports on an old program built for Windows XP.'},
+            {type: 'p', text: 'When we started, in July 2026, its customers, stock, expenses and reports were in an old program built for Windows XP.'},
             {type: 'p', text: 'It no longer worked properly on current Windows, and they feared it would stop altogether.'},
-            {type: 'p', text: 'We started building their new CRM in July 2026, and it went live in September 2026.'},
-            {type: 'p', text: 'Their staff use it every day, and we have shipped changes every week since July 2026.'},
+            {type: 'p', text: 'We built them a custom CRM to replace the old program.'},
             {type: 'caseStudy', text: 'See how we built PAP Center\'s CRM', href: PROJECT.papCenter.en, location: 's09-project-pap-center'},
             {type: 'p', text: 'Fiji Solutions is a Snowflake AI Data Cloud Select Partner, listed in Snowflake\'s partner directory.'}
           ]
@@ -409,7 +348,7 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {
           kind: 'content',
           id: 's07-offer-stack',
-          title: 'Five parts, and the build has one fixed price',
+          title: 'From the free call to 12 months of hosting',
           blocks: [
             {
               type: 'table',
@@ -417,68 +356,69 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
               stackOnPhone: true,
               rowHeaders: true,
               rows: [
-                ['The 30-Minute Call', 'Thirty minutes, free, on the one program or process you want replaced.\n\nWe show you a demo of a system we have built, on mock data, and you leave knowing whether this fits you.\n\nWe make no designs for you on the call.'],
-                ['Your Own Demo', 'Your own process as a Figma design and a clickable prototype.\n\nIf you approve it at the walkthrough, you also get the Build Plan: your screens, roles, the data import and what stays out, in writing.'],
-                ['Your System, Live', 'A Greek web app for the process you name, next to the ERP you keep: up to 5 screens and 3 roles, with at most 4 build meetings.\n\nIf it suits your process, it includes one AI job, for example reading incoming orders.\n\nYou pay what the AI model costs to run, with nothing added.\n\nWe commit to having the first version live within 1 month of the build starting, and we train your staff.'],
-                ['Your Old Data, Moved In', 'One import of your old data, where the old program or sheet lets it be exported.'],
-                ['Your Code, Yours', 'After yes two you choose Care or Evolve, monthly plans with their own price. Or, once the full price is paid, you take all the source code at no extra charge.']
+                ['The 30-Minute Call', 'Free, on the one program or process you want replaced. You are under no obligation to go ahead.'],
+                ['Your Own Demo', 'Free, before you sign. You see your own process on the screen, on mock data, and click through it.'],
+                ['The Written Offer', 'What goes into the first version, what stays for later, when it is delivered and what it costs, with one price for everything.'],
+                ['Your Program', 'A Greek app for the process you name, next to the ERP you keep, with every feature the offer lists.\n\nIf it suits your process, we also add a job that AI does, for example reading incoming orders.\n\nOnce the price is paid in full, the program belongs to you.'],
+                ['Hosting and Maintenance for 12 Months', 'Inside the price, until 12 months after you approve the first version. We fix what does not work properly and make one small change a month.']
               ]
             },
-            {type: 'p', text: 'Not included: a new ERP, myDATA or e-invoicing, an e-shop, a website or a mobile app.'},
-            {type: 'p', text: 'The first version is small on purpose, because those limits are what keep the price fixed.'},
+            {type: 'p', text: 'Not included: a new ERP, myDATA or e-invoicing, an e-shop or a website.'},
+            {type: 'p', text: 'We start from one process, because clear limits are what keep the price fixed.'},
             {type: 'p', text: 'If you want to change the whole business in one go, this is the wrong offer for you.'}
           ]
         },
         {
           kind: 'cta',
           id: 's18-cta-1',
-          text: 'On the 30-minute call you show us where the work lives today.\n\nWe take on at most 2 new clients a month.'
+          text: 'On the 30-minute call you show us where the work lives today.'
         },
         {
           kind: 'content',
           id: 's12-what-it-costs',
-          title: 'Two payments, each due when you approve',
+          title: 'One fixed price, and you know it before you sign',
           blocks: [
             {type: 'p', text: 'First, your own numbers: hours a week on this process × people × weeks a year × the cost of one of their hours.'},
             {type: 'p', text: 'That is what keeping the process as it is costs you each year.'},
-            {type: 'p', text: 'Against that, the build is EUR 7,500 plus VAT, in two payments:'},
+            {type: 'p', text: 'Against that, the build has one fixed price for everything your offer lists.'},
+            {type: 'p', text: 'The amount depends on three things: how big the process is, how many other programs it has to connect to, and how much old data has to be moved.'},
+            {type: 'p', text: 'You pay it in two halves:'},
             {
               type: 'table',
-              head: ['When', 'Amount'],
+              head: ['When', 'How much'],
               rowHeaders: true,
               rows: [
-                ['When you approve your demo', 'EUR 2,000 plus VAT'],
-                ['When you approve the finished app', 'EUR 5,500 plus VAT'],
-                ['Total', 'EUR 7,500 plus VAT']
+                ['When we sign', '50%'],
+                ['When we deliver the first version', '50%']
               ]
             },
-            {type: 'p', text: 'If you do not answer within 14 days of the finished app\'s presentation, it counts as approved.'},
-            {type: 'p', text: 'Until you approve the finished app, hosting and further work on the live first version are included in the build price.'},
-            {type: 'p', text: 'If your old data cannot be extracted within 3 working days, the import leaves the scope and EUR 500 comes off the final payment.'},
-            {type: 'p', text: 'After yes two you choose, and Care or Evolve is billed from the following month:'},
+            {type: 'p', text: 'VAT is added to the price. If another way of paying suits you better, we can talk about it.'},
+            {type: 'p', text: 'From signing until 12 months after you approve the first version, hosting and maintenance have no monthly fee.'},
+            {type: 'p', text: 'One month before that period ends we remind you, and you choose one of two plans:'},
             {
               type: 'ul',
               items: [
                 {lead: 'Care, EUR 290 a month plus VAT:', text: 'hosting, backups, monitoring, fixes, security updates and one small change a month.'},
-                {lead: 'Evolve, EUR 690 a month plus VAT:', text: 'everything in Care, plus changes shipped every week from a ticket list, and one 1-hour meeting a month.'},
-                {lead: 'The code:', text: 'you run it yourself, at your own responsibility.\n\nIf you want us to install it on your own PC or server, that is EUR 1,000 plus VAT, once.'}
+                {lead: 'Evolve, EUR 690 a month plus VAT:', text: 'everything in Care, plus changes every week from a list you set, and one 1-hour meeting a month.'}
               ]
-            }
+            },
+            {type: 'p', text: 'The program runs on our servers for as long as you have one of the two. If you do not choose, we continue with Care.'},
+            {type: 'p', text: 'You can stop either plan whenever you like, and billing stops at the end of the following month.'}
           ]
         },
         {
           kind: 'content',
           id: 's13-guarantee',
-          title: 'Money back at any point until 14 days after you approve the finished app',
+          title: 'Your money back if we do not deliver what the offer says',
           blocks: [
-            {type: 'p', text: 'The terms:'},
+            {type: 'p', text: 'The terms, which are also written in the contract:'},
             {
               type: 'ol',
               items: [
-                'It starts with your first payment, the demo fee.',
-                'It applies in two cases: we do not deliver, or you are not happy with how we work together.',
-                'We refund all the money you have paid us for the build: the demo fee and the final payment.\n\nIf you take it back, we switch the app off and give you your data as an export, without the code.',
-                'It ends 14 days after you approve the finished app.\n\nIt does not cover Care, Evolve or the code setup.'
+                'Only your written offer counts, together with any changes we agreed in writing.',
+                'If something is missing, you write to us and we have 30 days to fix it. If we need something from you or from a third party, it can take longer.',
+                'If it is still missing after that, you can end the contract and we refund everything you have paid.\n\nThe program then stays with us, and you get your data in files that open in common programs, such as Excel.',
+                'The guarantee runs until you approve the first version.\n\nIt does not cover problems caused by delays or gaps on your side, by third-party systems such as your ERP, by changes in the law or by changes you asked for.'
               ]
             },
             {type: 'p', text: 'Anything about the guarantee: write to info@fijisolutions.net.'}
@@ -487,7 +427,7 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {
           kind: 'cta',
           id: 's18-cta-2',
-          text: 'You pay nothing before you approve your demo.'
+          text: 'You pay nothing before you have seen your demo and we have signed.'
         },
         {
           kind: 'content',
@@ -505,7 +445,7 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
                 ['A new ERP, or your ERP partner', 'One system for the whole business', 'A large project that changes what you already have'],
                 ['Generic AI or an AI agent', 'The promise that it runs itself', 'In the preview text of the 10 Greek ads mentioning AI that we looked at in Meta\'s Ad Library on 30 November 2026, none shows a dated result from a named Greek business'],
                 ['A cheaper freelancer', 'A lower fee', 'If they stop halfway, you have paid for something unfinished'],
-                ['Your own system, with us', 'A Greek web app for the process you name, next to your ERP', 'Your time: the call, the walkthrough and at most 4 build meetings']
+                ['Your own system, with us', 'A Greek app for the process you name, next to your ERP', 'Your time: the call, the demo, the access and files we will need, and testing the first version']
               ]
             }
           ]
@@ -513,33 +453,22 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         {kind: 'faq', id: 's15-faq', title: 'The price is fixed, your ERP stays, and AI goes where it fits'},
         {
           kind: 'content',
-          id: 's14-capacity',
-          title: 'We take on at most 2 new clients a month',
-          blocks: [
-            {type: 'p', text: 'When a month\'s 2 places are taken, the next client waits for the following month.'}
-          ]
-        },
-        {
-          kind: 'content',
           id: 's19-close',
           title: 'Your own program in place of the old one',
           blocks: [
-            {type: 'p', text: 'Our commitment: the first version live within 1 month of the build starting.'},
-            // QA round 7 (2026-11-30, KN7): as the Greek S19.
-            {type: 'p', text: 'You see your own demo, and if you approve it, you pay EUR 2,000 plus VAT and we start the build.'},
-            {type: 'p', text: 'If you approve the finished app, you pay the remaining EUR 5,500 plus VAT, EUR 7,500 plus VAT in total.'},
-            {type: 'p', text: 'If we do not deliver or you are not happy with how we work together, you get back all the money you have paid for the build.'},
-            {type: 'p', text: 'That holds at any point until 14 days after you approve the finished app.'},
-            {type: 'p', text: 'We take on at most 2 new clients a month.'},
+            {type: 'p', text: 'You see your own demo free, and if it suits you, you get a written offer with one fixed price.'},
+            {type: 'p', text: 'If you agree, you pay half when we sign and the other half when we deliver the first version, 1 to 2 months from the start.'},
+            {type: 'p', text: 'If we do not deliver what your offer says, you get back everything you have paid. The guarantee runs until you approve the first version.'},
+            {type: 'p', text: 'Hosting and maintenance are inside the price until 12 months after the approval.'},
             {type: 'p', text: 'Your next step: fill in the form below.'}
           ]
         }
       ],
 
       faqs: [
-        {q: '"Will the price and the scope hold, or will extras turn up later?"', a: 'The price is fixed for what the Build Plan says, and you get the Build Plan in writing when you approve your demo: what is in and what stays out.\n\nAnything beyond it becomes a priced version 2 that you can decline.'},
+        {q: '"Will the price and the scope hold, or will extras turn up later?"', a: 'The price is fixed for everything your offer lists, and you have it in writing before you sign.\n\nIf you want a new feature later, we send you a separate offer before we start, and you can say no.'},
         {q: '"We already have an ERP. Do we have to change it?"', a: 'No. We never sell an ERP. The new system sits next to the one you keep.'},
-        {q: '"Can\'t AI do this now?"', a: 'Where one job in your process suits it, for example reading incoming orders, we add AI for that job, inside the build price.\n\nYou pay what the AI model costs to run, with nothing added.\n\nThe system your staff use every day does not depend on it.'},
+        {q: '"Can\'t AI do this now?"', a: 'Where one job in your process suits it, for example reading incoming orders, we add AI for that job, and we write it in the offer, inside the same fixed price.\n\nThe system your staff use every day does not depend on it.'},
         {q: '"Who are you?"', a: 'Fiji Solutions, a software company in Thessaloniki.\n\nOur founder has more than ten years of building software in banking, travel, telecom, health and online education.\n\nOur commitment: from the first call to go-live, you deal with him directly.'}
       ],
 
@@ -558,7 +487,7 @@ const replaceOldSoftware: ReplaceOldSoftwareOffer = {
         ]
       },
       formSubmit: 'Send my answers',
-      formMicrocopy: 'You pay nothing before you approve your demo.',
+      formMicrocopy: 'You pay nothing before you have seen your demo and we have signed.',
       formSuccess: 'Thanks, we have it. Now pick a time for the 30-minute call.',
       formSuccessUnder5k: 'Thanks, we have it. We will reply by email.',
       formSendError: 'Something went wrong. Please try again, or write to info@fijisolutions.net.',

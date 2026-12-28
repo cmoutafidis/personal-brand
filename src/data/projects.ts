@@ -264,7 +264,7 @@ export const PROJECTS: readonly Project[] = [
       },
     },
     // 2026-11-30 (offer-os smb-go-to-2026-12 G7): the related-offer link now names /offers/replace-old-software.
-    lastmod: '2026-12-02',
+    lastmod: '2026-12-28',
   }),
   project({
     slug: 'catalytics-apps',
@@ -678,7 +678,7 @@ export const PROJECTS: readonly Project[] = [
     },
     // 2026-11-30 (G7, legacy-replacement QA): the result lines dated (29 October 2026), past tense for Joomla 3; QA round 10
     // the same day: the archive line past and dated, its link removed.
-    lastmod: '2026-12-02',
+    lastmod: '2026-12-28',
   }),
   project({
     slug: 'seaflows-direct-booking',

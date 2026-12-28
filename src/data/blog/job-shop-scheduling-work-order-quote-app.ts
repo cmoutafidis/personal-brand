@@ -31,7 +31,7 @@ const post: BlogPost = {
   metaTitle: 'Job shop scheduling and work order apps | Fiji Solutions',
   excerpt: 'A job shop sheet can hold the schedule, the work orders and the quotes. See where it breaks on the floor, and how an app built on its columns runs.',
   publishedAt: '2026-10-12',
-  updatedAt: '2026-12-02', // G7 (offer-os smb-go-to-2026-12, 2026-11-30): retired-offer lines rewritten
+  updatedAt: '2026-12-28', // G7 (offer-os smb-go-to-2026-12, 2026-11-30): retired-offer lines rewritten
   readingTime: 8, // round(bodyWords / 140); body is ~1050 words with the table, FAQ and two cta blocks, ~960 without the cta blocks (2026-10-29, D9 review: was 5 from a prose-only count)
   tags: ['Spreadsheet to app', 'Manufacturing'],
   body: [

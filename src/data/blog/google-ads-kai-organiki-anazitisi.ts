@@ -40,7 +40,7 @@ const post: BlogPost = {
   excerpt: 'Η διαφήμιση δεν ανεβάζει την οργανική σου θέση και η διακοπή της δεν τη ρίχνει. Τι κάνει το καθένα, πώς δουλεύει η δημοπρασία, πότε είναι λάθος εργαλείο.',
   author: 'Χάρης Μουταφίδης',
   publishedAt: '2026-09-02',
-  updatedAt: '2026-12-02', // G7 (offer-os smb-go-to-2026-12, 2026-11-30): retired-offer lines rewritten
+  updatedAt: '2026-12-28', // G7 (offer-os smb-go-to-2026-12, 2026-11-30): retired-offer lines rewritten
   readingTime: 20,
   tags: ['Αναζήτηση', 'Ιστοσελίδες', 'E-shop'],
   hero: 'google-ads-kai-organiki-anazitisi-dyo-systimata',

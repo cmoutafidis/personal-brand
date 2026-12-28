@@ -35,7 +35,7 @@ import {LIVE_PROJECTS} from '@/data/projects';
 // date their earlier changes. Set these to the deploy date if the deploy lands on a later day.
 // 2026-12-02 (offer-os gtm/smb-go-to-2026-12 D166, G12 deploy prep): every G7 row dated 2026-11-30 below moved to
 // 2026-12-02, with the two project rows in src/data/projects.ts and the six G7 blog posts' updatedAt. Move them again
-// if the pull request is merged on a later day.
+// if the pull request is merged on a later day. 2026-12-28: moved again, with the change to the standard offer terms.
 export const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; lastmod: string }[] = [
   // 2026-09-30 (G20): both homepages became the sheet-to-app hook. Deployed 2026-10-04, so lastmod is that date.
   // 2026-10-23 (offer-os gtm/broad-home-2026-10 BR-G08): both homepages became the broad home, deployed that day.
@@ -44,45 +44,45 @@ export const ROUTES: { path: string; priority: number; changeFrequency: Metadata
   // 2026-11-30 (offer-os gtm/smb-go-to-2026-12 G7, D61): "Ways to start" is the new entry offer, process automation
   // and website + SEO, and the AI agents card links the new offer. Set the changed rows to the deploy date if the
   // deploy lands on a later day.
-  {path: '', priority: 1.0, changeFrequency: 'weekly', lastmod: '2026-12-02'},
+  {path: '', priority: 1.0, changeFrequency: 'weekly', lastmod: '2026-12-28'},
   // 2026-09-30 (G19): /business-process-audit gained its body link to sheet-to-app, and
   // software-prototype's sibling link now points there. /offers/app-prototype is retired and
   // redirects to /offers/sheet-to-app (next.config.ts), so its row is gone. Set the sheet-to-app
   // lastmod to the deploy date if the deploy lands on a later day.
   // 2026-11-30 (G7, D61): its after-form block links the new entry offer and website-seo alone.
-  {path: '/business-process-audit', priority: 0.9, changeFrequency: 'weekly', lastmod: '2026-12-02'},
+  {path: '/business-process-audit', priority: 0.9, changeFrequency: 'weekly', lastmod: '2026-12-28'},
   // 2026-11-30 (offer-os gtm/smb-go-to-2026-12 G7, D59, D60): the Greek entry offer, which replaces the retired
   // sheet-to-app, software-prototype, ai-prototype, ai-development-sprint and ai-agent rows (D34; their URLs
   // redirect here, D62, and website-google-ads to website-seo). Set lastmod to the deploy date if it lands later.
-  {path: '/offers/replace-old-software', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-12-02'},
+  {path: '/offers/replace-old-software', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-12-28'},
   // 2026-10-20 (offer-os gtm/geo-retrieval-2026-10 G06): titles and H1s of seven workbook offers, the three
   // service H1s and the services page H1 now name the service in the buyer's words.
   // 2026-11-30 (G7): process-automation's sibling is the new offer, and website-seo lost its sibling (D62).
-  {path: '/offers/process-automation', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-12-02'},
-  {path: '/offers/website-seo', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-12-02'},
+  {path: '/offers/process-automation', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-12-28'},
+  {path: '/offers/website-seo', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-12-28'},
   // 2026-10-18 (offer-os gtm/atlas/DECISIONS.md): Atlas, the apply-only top tier. Linked from the
   // navbar, QuickLinks, both homepages and every form's thank-you line (AT-D8, AT-D9). Set lastmod
   // to the deploy date if the deploy lands on a later day.
   // 2026-11-30 (G7, D34): the form's not-ready link no longer names Sheet-to-App.
-  {path: '/offers/atlas', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-12-02'},
+  {path: '/offers/atlas', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-12-28'},
   // 2026-10-22 (offer-os gtm/broad-home-2026-10 BR-G06): the old project cards left /portfolio, which now links
   // /projects. BR-G07: its titles and the six categories. Set it to the deploy date with the project rows if
   // BR-G08 lands later.
   // 2026-11-30 (G7, D61): its one prose offer link goes to the new entry offer.
-  {path: '/portfolio', priority: 0.8, changeFrequency: 'monthly', lastmod: '2026-12-02'},
+  {path: '/portfolio', priority: 0.8, changeFrequency: 'monthly', lastmod: '2026-12-28'},
   // 2026-10-08 (F16, F-D130): the about page, for a lead who checks who sent the email.
   // 2026-10-22 (offer-os gtm/broad-home-2026-10 BR-G07): About and Contact made broad. Deployed 2026-10-23
   // (BR-G08), so lastmod is that date.
   // 2026-11-30 (G7, D61): About's one offer link and the two service pages' offer blocks changed.
-  {path: '/about', priority: 0.6, changeFrequency: 'monthly', lastmod: '2026-12-02'},
-  {path: '/services/custom-software-development-greece', priority: 0.8, changeFrequency: 'monthly', lastmod: '2026-12-02'},
-  {path: '/services/data-analysis-greece', priority: 0.8, changeFrequency: 'monthly', lastmod: '2026-12-02'},
+  {path: '/about', priority: 0.6, changeFrequency: 'monthly', lastmod: '2026-12-28'},
+  {path: '/services/custom-software-development-greece', priority: 0.8, changeFrequency: 'monthly', lastmod: '2026-12-28'},
+  {path: '/services/data-analysis-greece', priority: 0.8, changeFrequency: 'monthly', lastmod: '2026-12-28'},
   // 2026-11-30 (G7, legacy-replacement QA round 7): the retired prototype/sprint sentences left howPriced and the FAQ.
-  {path: '/services/snowflake-consulting-greece', priority: 0.8, changeFrequency: 'monthly', lastmod: '2026-12-02'},
+  {path: '/services/snowflake-consulting-greece', priority: 0.8, changeFrequency: 'monthly', lastmod: '2026-12-28'},
   // 2026-10-21 (offer-os gtm/seo-loop-2026-10 S14): the spreadsheet check, linked from QuickLinks and
   // from a cta block in the two niche posts (SL-D63). Set lastmod to the deploy date if it lands later.
   // 2026-11-30 (G7, D61): its offer link goes to the new entry offer.
-  {path: '/tools/spreadsheet-check', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-12-02'},
+  {path: '/tools/spreadsheet-check', priority: 0.7, changeFrequency: 'monthly', lastmod: '2026-12-28'},
   // 2026-10-22 (offer-os gtm/broad-home-2026-10 BR-G06): the projects index and one route per project, from
   // src/data/projects.ts, each with that project's own lastmod. Set the dates to the deploy date if BR-G08 lands
   // later.

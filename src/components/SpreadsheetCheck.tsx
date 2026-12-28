@@ -77,8 +77,8 @@ const COPY: Record<string, Text> = {
     // «εγκρίνεις» (03-copy.md S18 CTA block 2 and the form microcopy).
     // 2026-11-30 (legacy-replacement QA round 7, critic F14): re-synced to the D78-trimmed S18 CTA block 1, which struck
     // ~~", and by the end you know whether this fits"~~ / ~~«, και στο τέλος ξέρεις αν σου ταιριάζει»~~.
-    en: 'On the 30-minute call you show us where the work lives today. You pay nothing before you approve your demo.',
-    el: 'Στην κλήση των 30 λεπτών μας δείχνεις πού γίνεται σήμερα η δουλειά. Δεν πληρώνεις τίποτα πριν εγκρίνεις το demo σου.',
+    en: 'On the 30-minute call you show us where the work lives today. You pay nothing before you have seen your demo and we have signed.',
+    el: 'Στην κλήση των 30 λεπτών μας δείχνεις πού γίνεται σήμερα η δουλειά. Δεν πληρώνεις τίποτα πριν δεις το demo σου και υπογράψουμε.',
   },
   // ~~en 'More on the prototype and the finished app:', el «Περισσότερα για το πρωτότυπο και την τελική εφαρμογή:»~~
   // 2026-11-30 (D61): the link now goes to /offers/replace-old-software, so the line above it is that page's H1,

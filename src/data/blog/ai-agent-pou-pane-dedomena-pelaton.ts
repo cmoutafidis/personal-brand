@@ -18,7 +18,7 @@ const post: BlogPost = {
   metaTitle: 'AI agent και δεδομένα πελατών: πού πάνε; | Fiji Solutions',
   excerpt: 'Πού τρέχει ο AI agent, τι βλέπει, ποιος τον ελέγχει και τι συμφωνείται γραπτά πριν επεξεργαστεί δεδομένα πελατών.',
   publishedAt: '2026-10-20',
-  updatedAt: '2026-12-02',
+  updatedAt: '2026-12-28',
   readingTime: 5,
   tags: ['AI agent', 'δεδομένα πελατών', 'GDPR', 'AWS'],
   hero: 'ai-agent-pou-pane-dedomena-pelaton-diadromi',

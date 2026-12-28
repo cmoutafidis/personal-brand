@@ -31,7 +31,7 @@ const post: BlogPost = {
   metaTitle: 'Cost to turn a spreadsheet into an app | Fiji Solutions',
   excerpt: 'What drives the price of turning a shared spreadsheet into an app, the ways you can be charged, and how to read any quote you get.',
   publishedAt: '2026-10-12',
-  updatedAt: '2026-12-02',
+  updatedAt: '2026-12-28',
   readingTime: 6, // round(bodyWords / 140); body is ~783 words
   tags: ['Spreadsheet to app', 'Pricing'],
   hero: 'how-much-does-it-cost-to-turn-a-spreadsheet-into-an-app-what-moves-the-price',

@@ -31,7 +31,7 @@ const post: BlogPost = {
   metaTitle: 'AppSheet, Glide or a developer? | Fiji Solutions',
   excerpt: 'Three ways to turn a shared spreadsheet into an app: a no-code tool, a developer, or a service that builds it for you. When each one fits.',
   publishedAt: '2026-10-12',
-  updatedAt: '2026-12-02',
+  updatedAt: '2026-12-28',
   readingTime: 7, // round(bodyWords / 140); body is ~1028 words since the D5 table (2026-10-29)
   tags: ['Spreadsheet to app', 'No-code tools'],
   hero: 'appsheet-glide-or-a-developer-three-routes',

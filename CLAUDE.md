@@ -445,6 +445,9 @@ dropping it.
    history. `/offers/replace-old-software` is the priced offer page now**: EUR 7,500 plus VAT and its parts, in S07,
    S12 and the S19 close only, in euros on both locales, never in the hero, an FAQ answer, metadata, alt text or
    JSON-LD (its 02-architecture.md).
+   **2026-12-28: the page carries no build price now.** It moved to the standard client offer (offer-os
+   `companies/fiji-solutions/client-offer/`), which prices each project in a written offer after a free demo. Its only
+   figures are Care EUR 290 and Evolve EUR 690 a month plus VAT, in S12.
    **Dated exception, 2026-09-30, ~~for two pages only~~: `/en/offers/sheet-to-app` and
    `/el/offers/sheet-to-app`.** Charis, 2026-09-27, in his words: *"If you want to make the prices
    public and the whole plan public on the website, you can do that if you want."* Asked whether the
