@@ -97,7 +97,7 @@ export const HOME: Record<Language, HomeCopy> = {
         {title: 'Free 30-minute call', line: 'You tell us what you want to build, and you talk directly to the engineer who builds it.'},
         {title: 'Scope and price in writing', line: 'We agree in writing what we build and what it costs, before the work starts.'},
         {title: 'Build', line: 'We build what we agreed, and you see it take shape as we go.'},
-        {title: 'Launch, then care', line: 'Once it is live, we keep it running for you, or you take it over on the terms we agreed in writing.'},
+        {title: 'Launch, then care', line: 'Once it is live, we keep it running for you, on the terms we agreed in writing.'},
       ],
     },
     faq: {
@@ -189,7 +189,7 @@ export const HOME: Record<Language, HomeCopy> = {
         {title: 'Δωρεάν κλήση 30 λεπτών', line: 'Μας λες τι θέλεις να φτιάξεις, και μιλάς απευθείας με τον μηχανικό που το φτιάχνει.'},
         {title: 'Αντικείμενο και τιμή γραπτά', line: 'Συμφωνούμε γραπτά τι φτιάχνουμε και πόσο κοστίζει, πριν ξεκινήσει η δουλειά.'},
         {title: 'Υλοποίηση', line: 'Φτιάχνουμε ό,τι συμφωνήσαμε, και το βλέπεις να παίρνει μορφή στην πορεία.'},
-        {title: 'Παράδοση, και μετά φροντίδα', line: 'Μόλις μπει σε λειτουργία, το φροντίζουμε εμείς ή το αναλαμβάνεις εσύ, με τους όρους που συμφωνήσαμε γραπτά.'},
+        {title: 'Παράδοση, και μετά φροντίδα', line: 'Μόλις μπει σε λειτουργία, το φροντίζουμε εμείς, με τους όρους που συμφωνήσαμε γραπτά.'},
       ],
     },
     faq: {

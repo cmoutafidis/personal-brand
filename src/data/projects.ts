@@ -187,7 +187,7 @@ export const PROJECTS: readonly Project[] = [
     // ~~'offers/sheet-to-app'~~ 2026-11-30 (offer-os gtm/smb-go-to-2026-12 D34, D61): the new entry offer, whose S09
     // tells this project's story.
     relatedOffer: 'offers/replace-old-software',
-    period: {start: '2026-07', live: '2026-09'},
+    period: {start: '2026-07', end: '2026-12'},
     images: [
       // Drawn diagram of what was built, every label from this page's own text, English in every locale (his answer of
       // 2026-11-03, IMG-6, D-142); source design/project-diagrams/pap-center.svg, rendered at 1440 by 900.
@@ -206,17 +206,16 @@ export const PROJECTS: readonly Project[] = [
     factSource: 'offer-os companies/fiji-solutions/proof/2026-10-pap-center-crm.md, F-D20, D77; rewritten from the D1 facts in offer-os seo-plan D2 (D-87 to D-91)',
     facts: [
       {key: 'location', value: {en: 'Thessaloniki, Greece', el: 'Θεσσαλονίκη, Ελλάδα'}, source: 'client\'s own contact page, read 2026-10-29 (D1 facts)'},
-      {key: 'period', value: {en: 'July 2026 to today', el: 'Ιούλιος 2026 έως σήμερα'}, source: 'offer-os proof record F-D20; git log 2026-W27 to 2026-W44 (D1 facts)'},
-      {key: 'status', value: {en: 'Live since September 2026', el: 'Σε λειτουργία από τον Σεπτέμβριο του 2026'}, source: 'Charis, F-D20, 2026-10-07'},
+      {key: 'period', value: {en: 'July to December 2026', el: 'Ιούλιος έως Δεκέμβριος 2026'}, source: 'offer-os proof record F-D20; git log 2026-W27 to 2026-W44 (D1 facts)'},
       {key: 'platforms', value: {en: 'Web app, Greek interface', el: 'Web εφαρμογή, στα ελληνικά'}, source: 'D1 facts, What was built'},
       {key: 'stack', value: both('Next.js, Bun, PostgreSQL, AWS, Vercel'), source: 'D1 facts, Stack (our project README stack table; commit 2026-07-03)'},
     ],
     text: {
       en: {
         metaTitle: 'PAP Center: custom CRM for a hair-loss centre | Fiji Solutions',
-        metaDescription: 'We built a custom CRM for PAP Center, a hair-loss and hair prosthetics centre in Thessaloniki: customers, stock, expenses, reports. Live since September 2026.',
+        metaDescription: 'We built a custom CRM for PAP Center, a hair-loss and hair prosthetics centre in Thessaloniki: customers, stock, expenses, reports.',
         h1: 'PAP Center: a custom CRM for a hair-loss centre in Thessaloniki',
-        cardLine: 'Custom CRM for a hair-loss centre in Thessaloniki. Live since September 2026, used daily by the staff.',
+        cardLine: 'Custom CRM for a hair-loss centre in Thessaloniki, built to replace a program made for Windows XP.',
         situation: [
           'PAP Center is a hair-loss centre in Thessaloniki. By its own account it was founded in the early 1980s. It specialises in thickening thin hair for women and men with hair prosthetics, fits wigs, and sells hair and wig care products.',
           'The centre kept its customers, stock, expenses and reports in an old program built for Windows XP. That program no longer worked properly on current Windows, and the team was afraid it would stop working altogether.',
@@ -228,20 +227,19 @@ export const PROJECTS: readonly Project[] = [
           'Each customer card reads like a bank statement. Every entry is one movement that carries both the charge and the amount paid, with a running balance in red or green. Everything saved in one go shows as one entry. A movement can be products, services, an advance payment, a payment on account or a no-stock entry, and each one records how it was paid.',
           'Inventory holds products and services, categories such as wigs, hairpieces and care products, purchase and sale prices, purchases from suppliers, product photos and stock per location. Barcodes can be scanned with a keyboard-wedge scanner. Expenses carry their uploaded receipts, and the reports show outstanding balances and income, expenses and net per month or year.',
           'An admin creates every account, and each user is a viewer, a writer or an admin. Both the screens and the backend enforce those roles.',
-          'A front-end demo on mock data came first, in June 2026. Building the production app on a real backend began in July 2026, keeping the demo\'s look and feel. Data from the old program is entered by hand.',
-          'The owner decides what changes, and each decision becomes a Jira ticket. AI agents implement and review the change, and each approved change deploys to staging first, then to production, with database migrations running before each rollout.',
+          'A front-end demo on mock data came first, in June 2026. Building the production app on a real backend began in July 2026, keeping the demo\'s look and feel.',
+          'The owner decided what changed, and each decision became a Jira ticket. AI agents implemented and reviewed the change, and each approved change went to staging first, then to production, with database migrations running before each rollout.',
           'The frontend is Next.js with TypeScript and Tailwind, hosted on Vercel, with sign-in through Amazon Cognito. The backend runs Bun, Elysia and Drizzle ORM on PostgreSQL. Backend and data run on AWS, with private S3 storage for product photos and receipts. GitHub Actions runs the pipeline.',
         ],
         result: [
-          'The CRM replaced the old Windows program. It went live in September 2026, and the staff use it every day.',
-          'We have shipped changes every week since July 2026, and the work continues.',
+          'We built the CRM to replace the old Windows program. The build started in July 2026.',
         ],
       },
       el: {
         metaTitle: 'PAP Center: CRM στα μέτρα κέντρου τριχόπτωσης | Fiji Solutions',
-        metaDescription: 'CRM στα μέτρα του PAP Center, κέντρου τριχόπτωσης και προσθετικής μαλλιών στη Θεσσαλονίκη: πελάτες, αποθήκη, έξοδα. Λειτουργεί από τον Σεπτέμβριο του 2026.',
+        metaDescription: 'CRM στα μέτρα του PAP Center, κέντρου τριχόπτωσης και προσθετικής μαλλιών στη Θεσσαλονίκη: πελάτες, αποθήκη, έξοδα.',
         h1: 'PAP Center: CRM στα μέτρα ενός κέντρου τριχόπτωσης στη Θεσσαλονίκη',
-        cardLine: 'CRM στα μέτρα ενός κέντρου τριχόπτωσης στη Θεσσαλονίκη. Σε λειτουργία από τον Σεπτέμβριο του 2026. Το προσωπικό το χρησιμοποιεί κάθε μέρα.',
+        cardLine: 'CRM στα μέτρα ενός κέντρου τριχόπτωσης στη Θεσσαλονίκη, για να αντικαταστήσει ένα πρόγραμμα φτιαγμένο για Windows XP.',
         situation: [
           'Το PAP Center είναι κέντρο τριχόπτωσης στη Θεσσαλονίκη. Σύμφωνα με τον ιστότοπό του, ιδρύθηκε στις αρχές της δεκαετίας του ’80. Ειδικεύεται στην πύκνωση μαλλιών για γυναίκες και άνδρες με προσθετική, εφαρμόζει περούκες και πουλά προϊόντα περιποίησης για μαλλιά και περούκες.',
           'Για πελάτες, αποθήκη, έξοδα και αναφορές, το κέντρο χρησιμοποιούσε ένα παλιό πρόγραμμα φτιαγμένο για Windows XP. Το πρόγραμμα δεν δούλευε πια σωστά στα σημερινά Windows και η ομάδα φοβόταν ότι θα σταματούσε εντελώς.',
@@ -253,13 +251,12 @@ export const PROJECTS: readonly Project[] = [
           'Η καρτέλα του πελάτη διαβάζεται σαν αντίγραφο κίνησης τραπεζικού λογαριασμού. Κάθε εγγραφή είναι μία κίνηση με τη χρέωση και την πληρωμή μαζί. Το τρέχον υπόλοιπο φαίνεται με κόκκινο ή πράσινο. Ό,τι καταχωρίζεται με μία αποθήκευση εμφανίζεται ως μία εγγραφή. Μια κίνηση μπορεί να είναι προϊόντα, υπηρεσίες, προκαταβολή, πληρωμή έναντι ή εγγραφή χωρίς απόθεμα και καθεμία καταγράφει τον τρόπο πληρωμής.',
           'Η αποθήκη έχει προϊόντα και υπηρεσίες, κατηγορίες όπως περούκες, πρόσθετα και προϊόντα περιποίησης, τιμές αγοράς και πώλησης, αγορές από προμηθευτές, φωτογραφίες προϊόντων και απόθεμα ανά σημείο. Τα barcode σαρώνονται με σαρωτή τύπου πληκτρολογίου. Στα έξοδα επισυνάπτονται οι αποδείξεις. Οι αναφορές δείχνουν ανεξόφλητα υπόλοιπα και έσοδα, έξοδα και καθαρό αποτέλεσμα ανά μήνα ή έτος.',
           'Λογαριασμούς ανοίγει μόνο διαχειριστής και κάθε χρήστης έχει ρόλο αναγνώστη, συντάκτη ή διαχειριστή. Οι ρόλοι ισχύουν τόσο στις οθόνες όσο και στο backend.',
-          'Πρώτα, τον Ιούνιο του 2026, φτιάξαμε ένα demo του frontend με δοκιμαστικά δεδομένα. Τον Ιούλιο του 2026 ξεκίνησε η κατασκευή της εφαρμογής παραγωγής, σε πραγματικό backend και με την ίδια όψη. Τα παλιά δεδομένα περνιούνται με το χέρι.',
-          'Ο ιδιοκτήτης αποφασίζει τι αλλάζει και κάθε απόφαση γίνεται ticket στο Jira. Την αλλαγή την υλοποιούν και την ελέγχουν AI agents. Κάθε εγκεκριμένη αλλαγή περνά πρώτα στο staging και μετά στην παραγωγή. Τα migrations της βάσης τρέχουν πριν από κάθε deploy.',
+          'Πρώτα, τον Ιούνιο του 2026, φτιάξαμε ένα demo του frontend με δοκιμαστικά δεδομένα. Τον Ιούλιο του 2026 ξεκίνησε η κατασκευή της εφαρμογής παραγωγής, σε πραγματικό backend και με την ίδια όψη.',
+          'Ο ιδιοκτήτης αποφάσιζε τι θα αλλάξει και κάθε απόφαση γινόταν ticket στο Jira. Την αλλαγή την υλοποιούσαν και την έλεγχαν AI agents. Κάθε εγκεκριμένη αλλαγή περνούσε πρώτα στο staging και μετά στην παραγωγή. Τα migrations της βάσης έτρεχαν πριν από κάθε deploy.',
           'Το frontend είναι σε Next.js με TypeScript και Tailwind, φιλοξενείται στο Vercel και η σύνδεση γίνεται μέσω Amazon Cognito. Το backend, σε Bun, Elysia και Drizzle ORM με PostgreSQL, φιλοξενείται μαζί με τα δεδομένα στο AWS. Οι φωτογραφίες προϊόντων και οι αποδείξεις μένουν σε ιδιωτικό χώρο στο S3. Το pipeline τρέχει σε GitHub Actions.',
         ],
         result: [
-          'Το CRM αντικατέστησε το παλιό πρόγραμμα των Windows. Μπήκε σε λειτουργία τον Σεπτέμβριο του 2026 και το προσωπικό το χρησιμοποιεί κάθε μέρα.',
-          'Από τον Ιούλιο του 2026 παραδίδουμε αλλαγές κάθε εβδομάδα και η δουλειά συνεχίζεται.',
+          'Φτιάξαμε το CRM για να αντικαταστήσει το παλιό πρόγραμμα των Windows. Η κατασκευή ξεκίνησε τον Ιούλιο του 2026.',
         ],
       },
     },

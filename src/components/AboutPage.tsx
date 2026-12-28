@@ -96,7 +96,7 @@ const COPY: Record<Language, AboutCopy> = {
     and: ' and ',
     builtH2: 'What we have built',
     built: [
-      'PAP Center, a hair-loss and hair prosthetics centre in Thessaloniki, ran on an old program built for Windows XP that no longer worked properly on current Windows, and feared it would stop working. We built the centre a custom CRM. We started in July 2026 and have shipped changes every week since. It went live in September 2026, and the staff use it every day.',
+      'PAP Center, a hair-loss and hair prosthetics centre in Thessaloniki, ran on an old program built for Windows XP that no longer worked properly on current Windows, and feared it would stop working. We built the centre a custom CRM. We started in July 2026.',
       'New Era Learning is an online education company in the United Arab Emirates. We helped build its learning platform and built a Snowflake data setup that turns its data into customer and revenue insights.'
     ],
     checkH2: 'How to check us',
@@ -140,7 +140,7 @@ const COPY: Record<Language, AboutCopy> = {
     and: ' και ',
     builtH2: 'Τι έχουμε φτιάξει',
     built: [
-      'Το PAP Center, ένα κέντρο τριχόπτωσης και προσθετικής μαλλιών στη Θεσσαλονίκη, δούλευε με ένα παλιό πρόγραμμα φτιαγμένο για Windows XP, που δεν λειτουργούσε πια σωστά στα σημερινά Windows, και φοβόταν μήπως σταματήσει να λειτουργεί. Φτιάξαμε για το κέντρο ένα CRM στα μέτρα του. Ξεκινήσαμε τον Ιούλιο του 2026 και από τότε παραδίδουμε αλλαγές κάθε βδομάδα. Μπήκε σε λειτουργία τον Σεπτέμβριο του 2026, και το προσωπικό το χρησιμοποιεί κάθε μέρα.',
+      'Το PAP Center, ένα κέντρο τριχόπτωσης και προσθετικής μαλλιών στη Θεσσαλονίκη, δούλευε με ένα παλιό πρόγραμμα φτιαγμένο για Windows XP, που δεν λειτουργούσε πια σωστά στα σημερινά Windows, και φοβόταν μήπως σταματήσει να λειτουργεί. Φτιάξαμε για το κέντρο ένα CRM στα μέτρα του. Ξεκινήσαμε τον Ιούλιο του 2026.',
       'Η New Era Learning είναι εταιρεία διαδικτυακής εκπαίδευσης στα Ηνωμένα Αραβικά Εμιράτα. Βοηθήσαμε να χτιστεί η πλατφόρμα μάθησής της και στήσαμε στη Snowflake ένα σύστημα που μετατρέπει τα δεδομένα της σε εικόνα για τους πελάτες και τα έσοδά της.'
     ],
     checkH2: 'Πώς μπορείς να μας ελέγξεις',
