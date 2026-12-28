@@ -31,7 +31,7 @@ const CookieConsent: React.FC = () => {
   }, []);
 
   // While the bar is open, <html> carries data-consent-open and --consent-h (the bar's height), so
-  // globals.css can lift the Vapi chat bubble above it and it never covers Accept (ONP-1; offer-os
+  // the chat button (VapiChatWidget.tsx) sits above it and never covers Accept (ONP-1; offer-os
   // seo-plan-2026-10 C3, D-66, 2026-10-28).
   useEffect(() => {
     const bar = barRef.current;

@@ -55,7 +55,7 @@ const STATIC_PATHS = [
 ];
 
 // 2026-10-28 (offer-os gtm/seo-plan-2026-10 C5, TECH-6): three security headers on every response. No
-// Content-Security-Policy: the chat widget loads from unpkg.com and calls Vapi, GA4 and the Meta pixel load
+// Content-Security-Policy: the chat window calls Vapi, GA4 and the Meta pixel load
 // on consent, and a CSP that misses one host breaks it silently. SAMEORIGIN, not DENY, so the site can still
 // frame its own pages.
 const SECURITY_HEADERS = [

@@ -60,7 +60,7 @@ as the hook is history, kept for the record.
   navbar of Services, Projects, Atlas, About, Contact and a "Book a free call" button (BR-D5), `serviceType` read
   from `src/data/services.ts` (BR-D4), and ~~`HOMEPAGE_VOICE_ON = false` until the Vapi script is made broad
   (BR-G10)~~ `HOMEPAGE_VOICE_ON = true` again since 2026-10-25 (BR-G10): the Vapi assistant runs the broad script
-  of offer-os `companies/fiji-solutions/site/vapi-assistant-script.md` (version v7).
+  of offer-os `companies/fiji-solutions/site/vapi-assistant-script.md` (version v7). Since 2026-12-28 the chat window is the site's own (`VapiChatWidget.tsx`, `src/lib/vapiChat.ts`), with no script from unpkg; the voice button still uses `@vapi-ai/web`.
 - **About, Contact and `/portfolio` are broad** (2026-10-22, BR-G07). About carries the broad intro and links
   `/projects` and the home's ways to start, and keeps its one sheet-to-app link (F-D130); both H1s are unchanged
   byte for byte. Contact titles lead with the action ("Book a free 30-minute call"), and its form sends no
