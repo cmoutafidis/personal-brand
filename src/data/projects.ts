@@ -207,7 +207,7 @@ export const PROJECTS: readonly Project[] = [
     facts: [
       {key: 'location', value: {en: 'Thessaloniki, Greece', el: 'Θεσσαλονίκη, Ελλάδα'}, source: 'client\'s own contact page, read 2026-10-29 (D1 facts)'},
       {key: 'period', value: {en: 'July to December 2026', el: 'Ιούλιος έως Δεκέμβριος 2026'}, source: 'offer-os proof record F-D20; git log 2026-W27 to 2026-W44 (D1 facts)'},
-      {key: 'status', value: {en: 'Delivered in December 2026, in daily use', el: 'Παραδόθηκε τον Δεκέμβριο του 2026, σε καθημερινή χρήση'}, source: 'Charis, 2026-12-28: "PAP Center project is delivered and they use it every day"'},
+      {key: 'status', value: {en: 'Delivered in December 2026, in daily use', el: 'Παραδόθηκε τον Δεκέμβριο του 2026 και χρησιμοποιείται κάθε μέρα'}, source: 'Charis, 2026-12-28: "PAP Center project is delivered and they use it every day"'},
       {key: 'platforms', value: {en: 'Web app, Greek interface', el: 'Web εφαρμογή, στα ελληνικά'}, source: 'D1 facts, What was built'},
       {key: 'stack', value: both('Next.js, Bun, PostgreSQL, AWS, Vercel'), source: 'D1 facts, Stack (our project README stack table; commit 2026-07-03)'},
     ],
@@ -257,7 +257,7 @@ export const PROJECTS: readonly Project[] = [
           'Το frontend είναι σε Next.js με TypeScript και Tailwind, φιλοξενείται στο Vercel και η σύνδεση γίνεται μέσω Amazon Cognito. Το backend, σε Bun, Elysia και Drizzle ORM με PostgreSQL, φιλοξενείται μαζί με τα δεδομένα στο AWS. Οι φωτογραφίες προϊόντων και οι αποδείξεις μένουν σε ιδιωτικό χώρο στο S3. Το pipeline τρέχει σε GitHub Actions.',
         ],
         result: [
-          'Φτιάξαμε το CRM για να αντικαταστήσει το παλιό πρόγραμμα των Windows. Η κατασκευή ξεκίνησε τον Ιούλιο του 2026, και παραδώσαμε το CRM τον Δεκέμβριο του 2026. Το προσωπικό το χρησιμοποιεί κάθε μέρα.',
+          'Φτιάξαμε το CRM για να αντικαταστήσει το παλιό πρόγραμμα των Windows. Ξεκινήσαμε τον Ιούλιο του 2026 και το παραδώσαμε τον Δεκέμβριο του 2026. Το προσωπικό το χρησιμοποιεί κάθε μέρα.',
         ],
       },
     },
