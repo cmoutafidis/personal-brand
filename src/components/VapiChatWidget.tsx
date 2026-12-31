@@ -12,6 +12,11 @@ import {linkParts, streamChat, type ChatInput} from '@/lib/vapiChat';
 // (@vapi-ai/client-sdk-react from unpkg), which kept its English labels on the Greek pages, was a
 // fixed 28rem panel that globals.css squeezed onto phones, and showed "Assistant is typing..." for
 // ever when Vapi refused a message. The assistant behind it is the same one, over the same endpoint.
+interface VapiChatWidgetProps {
+  apiKey: string;
+  assistantId: string;
+}
+
 interface Message {
   role: 'user' | 'assistant';
   text: string;
@@ -19,7 +24,7 @@ interface Message {
 
 const MAX_LENGTH = 1000;
 
-const VapiChatWidget: React.FC = () => {
+const VapiChatWidget: React.FC<VapiChatWidgetProps> = ({apiKey, assistantId}) => {
   const {language} = useLanguage();
   const t = createTranslationFunction(language);
   const suppressed = isChatSuppressedPath(usePathname());
@@ -187,6 +192,8 @@ const VapiChatWidget: React.FC = () => {
       : [{role: 'assistant', content: greeting}, ...history.map((m) => ({role: m.role, content: m.text}))];
     try {
       const answer = await streamChat({
+        apiKey,
+        assistantId,
         input,
         sessionId: sessionRef.current,
         signal: controller.signal,

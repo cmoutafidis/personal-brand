@@ -4,6 +4,8 @@
 export type ChatInput = string | {role: 'user' | 'assistant'; content: string}[];
 
 interface StreamOptions {
+  apiKey: string;
+  assistantId: string;
   input: ChatInput;
   sessionId?: string;
   signal: AbortSignal;
@@ -16,18 +18,20 @@ interface StreamOptions {
 const SILENCE_MS = 30_000;
 
 export async function streamChat(options: StreamOptions): Promise<string> {
-  const {input, sessionId, signal, onSession, onText} = options;
+  const {apiKey, assistantId, input, sessionId, signal, onSession, onText} = options;
   const silence = new AbortController();
   let timer = setTimeout(() => silence.abort(), SILENCE_MS);
   const stop = () => silence.abort();
   signal.addEventListener('abort', stop);
   try {
-    // No key in the browser: this calls the site's own server route (src/app/api/vapi-chat), which
-    // adds the Vapi private key and assistant id and forwards to Vapi. (2026-12-31)
-    const response = await fetch('/api/vapi-chat', {
+    // /chat/web authenticates with the Vapi PUBLIC key, sent from the browser — the supported pattern
+    // for web chat (the private key is rejected here). The key is origin-locked to this site and comes
+    // from NEXT_PUBLIC_VAPI_PUBLIC_KEY; it is NOT hardcoded in the repo. The old key committed here was
+    // the one Vapi revoked. (2026-12-31)
+    const response = await fetch('https://api.vapi.ai/chat/web', {
       method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({input, ...(sessionId ? {sessionId} : {})}),
+      headers: {Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json'},
+      body: JSON.stringify({assistantId, input, stream: true, ...(sessionId ? {sessionId} : {})}),
       signal: silence.signal,
     });
     if (!response.ok || !response.body) throw new Error(`Vapi answered ${response.status}`);

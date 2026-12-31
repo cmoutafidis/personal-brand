@@ -14,8 +14,8 @@ export const languages: LanguageConfig[] = [
 
 export const assistantId = "d6683411-62fe-42cb-ad6f-54dc1eb9eeb7";
 
-// Vapi PUBLIC key for the client-side voice SDK (safe to expose). Set in Vercel as
-// NEXT_PUBLIC_VAPI_PUBLIC_KEY. The PRIVATE key is NEVER in the browser: the chat window calls the
-// server route /api/vapi-chat, which holds VAPI_PRIVATE_KEY. (2026-12-31, after the old private key
-// was hardcoded here, shipped to every visitor, and auto-revoked by Vapi.)
+// Vapi PUBLIC key, origin-locked to this site. Used client-side by BOTH the voice SDK and the chat
+// window — Vapi's /chat/web endpoint authenticates with the PUBLIC key (the private key is rejected
+// there). Comes from NEXT_PUBLIC_VAPI_PUBLIC_KEY, never hardcoded here: the key previously committed
+// in this file was the one Vapi revoked for being exposed. (2026-12-31)
 export const vapiPublicKey = process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY ?? "";

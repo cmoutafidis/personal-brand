@@ -7,7 +7,7 @@ import React from 'react';
 import VapiChatWidget from '@/components/VapiChatWidget';
 import CookieConsent from '@/components/CookieConsent';
 import Analytics from '@/components/Analytics';
-import {Language} from '@/types/language';
+import {Language, assistantId, vapiPublicKey} from '@/types/language';
 import {PERSON_REF, ORGANISATION_ID} from '@/lib/person';
 import {jsonLd} from '@/lib/jsonLd';
 import {SERVICE_TYPES} from '@/data/services';
@@ -384,7 +384,10 @@ export default function RootShell({
             {children}
 
             {/* Global Chat Widget - visible on all pages */}
-            <VapiChatWidget />
+            <VapiChatWidget
+              apiKey={vapiPublicKey}
+              assistantId={assistantId}
+            />
           </main>
           {/* Leadsy + Google Ads + Google Analytics load from here, and ONLY after consent. See Analytics.tsx. */}
           <Analytics/>
