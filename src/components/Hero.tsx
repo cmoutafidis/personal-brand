@@ -2,7 +2,7 @@ import React from 'react';
 import {ArrowRight} from 'lucide-react';
 import VapiWidget from './VapiWidget';
 import TrackedLink from '@/components/TrackedLink';
-import {assistantId, vapiApiKey} from '@/types/language';
+import {assistantId, vapiPublicKey} from '@/types/language';
 import type {Language} from '@/types/language';
 import {HOMEPAGE_VOICE_ON} from '@/lib/landing';
 import {BOOKING_URL} from '@/lib/booking';
@@ -79,7 +79,7 @@ export default function Hero({language}: {language: Language}) {
             </a>
             {HOMEPAGE_VOICE_ON && (
               <VapiWidget
-                apiKey={vapiApiKey}
+                apiKey={vapiPublicKey}
                 assistantId={assistantId}
                 className="px-7 py-3.5 text-base"
                 buttonText={translations[language]['hero.talk']}

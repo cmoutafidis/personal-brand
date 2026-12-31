@@ -4,8 +4,6 @@
 export type ChatInput = string | {role: 'user' | 'assistant'; content: string}[];
 
 interface StreamOptions {
-  apiKey: string;
-  assistantId: string;
   input: ChatInput;
   sessionId?: string;
   signal: AbortSignal;
@@ -18,16 +16,18 @@ interface StreamOptions {
 const SILENCE_MS = 30_000;
 
 export async function streamChat(options: StreamOptions): Promise<string> {
-  const {apiKey, assistantId, input, sessionId, signal, onSession, onText} = options;
+  const {input, sessionId, signal, onSession, onText} = options;
   const silence = new AbortController();
   let timer = setTimeout(() => silence.abort(), SILENCE_MS);
   const stop = () => silence.abort();
   signal.addEventListener('abort', stop);
   try {
-    const response = await fetch('https://api.vapi.ai/chat/web', {
+    // No key in the browser: this calls the site's own server route (src/app/api/vapi-chat), which
+    // adds the Vapi private key and assistant id and forwards to Vapi. (2026-12-31)
+    const response = await fetch('/api/vapi-chat', {
       method: 'POST',
-      headers: {Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json'},
-      body: JSON.stringify({assistantId, input, stream: true, ...(sessionId ? {sessionId} : {})}),
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({input, ...(sessionId ? {sessionId} : {})}),
       signal: silence.signal,
     });
     if (!response.ok || !response.body) throw new Error(`Vapi answered ${response.status}`);
